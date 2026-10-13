@@ -50,7 +50,7 @@ export async function SiteFooter() {
   const social = [...site.social].sort((a, b) => socialOrder.indexOf(a.label) - socialOrder.indexOf(b.label));
 
   return (
-    <footer className="tone-night">
+    <footer className="tone-night compact">
       <div className="wrap grid gap-10 py-10 md:grid-cols-2 lg:py-12 min-[90rem]:flex min-[90rem]:justify-between min-[90rem]:gap-8">
         <div className="min-[90rem]:max-w-[19rem]">
           {/* The brand row shares the headings' height, so every column starts on one line. */}

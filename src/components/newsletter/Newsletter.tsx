@@ -9,7 +9,7 @@ import { MailmunchForm } from "./MailmunchForm";
  */
 export function Newsletter() {
   return (
-    <section aria-labelledby="newsletter-title" className="relative isolate overflow-hidden">
+    <section aria-labelledby="newsletter-title" className="compact relative isolate overflow-hidden">
       <Image
         src="/images/home/newsletter-garden.jpg"
         alt=""

@@ -5,7 +5,7 @@ import { Frame, HeroContent, HeroDrift, Reveal, ScrollMarquee, ScrubScale, WordR
 import { Newsletter } from "@/components/newsletter/Newsletter";
 import { Button, CtaLink } from "@/components/ui/links";
 import { Photo } from "@/components/ui/Photo";
-import { SectionTitle, Split } from "@/components/ui/sections";
+import { SectionTitle } from "@/components/ui/sections";
 import { PostLink } from "@/components/writing/PostLink";
 import { courses, upcomingOptions } from "@/content/courses";
 import { wpImage } from "@/lib/images";
@@ -133,63 +133,79 @@ export default async function HomePage() {
         </Frame>
       </section>
 
-      {/* Current news: classes at Gayatri */}
-      <Split
-        labelledBy="ongoing-title"
-        side="left"
-        image={{ src: "2020/03/shala-2.jpg", alt: "Students in seated postures during Mysore practice in the shala" }}
-      >
-        <h2 id="ongoing-title" className="text-t2">
-          Ongoing Mysore classes
-        </h2>
-        <p className="muted mt-5">
-          As of April 1, 2025, we have relocated to our new shala at Gayatri in Ubud, Bali. Iain and Allen are both
-          currently teaching. All schedule, pricing and registration details are on the schedule page.
-        </p>
-        <Reveal as="dl" stagger delay={0.15} className="hairline mt-8 border-t">
-          {practiceFacts.map((f) => (
-            <div key={f.term} className="hairline grid gap-1 border-b py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-              <dt className="text-fine font-medium">{f.term}</dt>
-              <dd className="muted">{f.detail}</dd>
+      {/* Current news: classes at Gayatri. Photo and text sit inside the page grid, like the sections around them. */}
+      <section aria-labelledby="ongoing-title" className="wrap block-y">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <Photo
+            src="2020/03/shala-2.jpg"
+            alt="Students in seated postures during Mysore practice in the shala"
+            ratio="4 / 3"
+            motion="parallax"
+            sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, 100vw"
+            className="lg:col-span-7"
+          />
+          <Reveal className="lg:col-span-5 lg:pl-8">
+            <h2 id="ongoing-title" className="text-t2">
+              Ongoing Mysore classes
+            </h2>
+            <p className="muted mt-5">
+              As of April 1, 2025, we have relocated to our new shala at Gayatri in Ubud, Bali. Iain and Allen are both
+              currently teaching. All schedule, pricing and registration details are on the schedule page.
+            </p>
+            <Reveal as="dl" stagger delay={0.15} className="hairline mt-8 border-t">
+              {practiceFacts.map((f) => (
+                <div key={f.term} className="hairline grid gap-1 border-b py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <dt className="text-fine font-medium">{f.term}</dt>
+                  <dd className="muted">{f.detail}</dd>
+                </div>
+              ))}
+            </Reveal>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Button href="/morning-class-schedule">Schedule, tuition & first day</Button>
+              <CtaLink href={site.venue.mapsUrl}>Find Gayatri</CtaLink>
             </div>
-          ))}
-        </Reveal>
-        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Button href="/morning-class-schedule">Schedule, tuition & first day</Button>
-          <CtaLink href={site.venue.mapsUrl}>Find Gayatri</CtaLink>
+          </Reveal>
         </div>
-      </Split>
+      </section>
 
-      {/* The Mysore room, in Iain's words, beside the room itself */}
-      <Split
-        labelledBy="mysore-title"
-        side="right"
-        tone="night"
-        image={{ src: "2020/03/shala-1.jpg", alt: "Rows of students practising in the shala in the morning light", position: "50% 40%" }}
-      >
-        <h2 id="mysore-title" className="text-t2 mb-8">
-          The Mysore room
-        </h2>
-        <blockquote>
-          <p className="font-display text-t3">
-            “Each individual practices the Ashtanga sequence independently according to their own level and natural pace.
-            The room is generally silent, except for the sound of ujjayi breathing.”
-          </p>
-        </blockquote>
-        <p className="muted mt-6">
-          The instructor monitors the room and gives each student one-on-one guidance. New postures are taught when the
-          teacher sees that the student is ready. These classes are true “all level” classes, from a complete beginner to
-          very advanced.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href="/morning-mysore-practice" variant="light">
-            How Mysore style works
-          </Button>
-          <Button href="/morning-mysore-practice#guidelines" variant="outline-light">
-            Practice guidelines
-          </Button>
+      {/* The Mysore room, in Iain's words, beside the room itself, on its own night band */}
+      <section aria-labelledby="mysore-title" className="tone-night">
+        <div className="wrap block-y grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+          <Reveal className="lg:col-span-5 lg:pr-8">
+            <h2 id="mysore-title" className="text-t2 mb-8">
+              The Mysore room
+            </h2>
+            <blockquote>
+              <p className="font-display text-t3">
+                “Each individual practices the Ashtanga sequence independently according to their own level and natural
+                pace. The room is generally silent, except for the sound of ujjayi breathing.”
+              </p>
+            </blockquote>
+            <p className="muted mt-6">
+              The instructor monitors the room and gives each student one-on-one guidance. New postures are taught when
+              the teacher sees that the student is ready. These classes are true “all level” classes, from a complete
+              beginner to very advanced.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/morning-mysore-practice" variant="light">
+                How Mysore style works
+              </Button>
+              <Button href="/morning-mysore-practice#guidelines" variant="outline-light">
+                Practice guidelines
+              </Button>
+            </div>
+          </Reveal>
+          <Photo
+            src="2020/03/shala-1.jpg"
+            alt="Rows of students practising in the shala in the morning light"
+            ratio="4 / 3"
+            position="50% 40%"
+            motion="parallax"
+            sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, 100vw"
+            className="lg:col-span-7 max-lg:order-first"
+          />
         </div>
-      </Split>
+      </section>
 
       <ScrollMarquee
         words={["Mysore style", "Ashtanga Yoga", "Ubud, Bali", "Every morning at 6:30", "Breath, posture, gaze"]}

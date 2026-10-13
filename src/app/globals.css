@@ -134,6 +134,21 @@
     padding-inline: var(--edge);
   }
 
+  /*
+   * Compact closing sections (newsletter, footer): on desktop they render at
+   * 80% scale. The container is widened by the same factor so their content
+   * still lines up with the page edges above.
+   */
+  @media (min-width: 64rem) {
+    .compact {
+      zoom: 0.8;
+    }
+    .compact .wrap {
+      max-width: calc(90rem / 0.8);
+      padding-inline: calc(var(--edge) / 0.8);
+    }
+  }
+
   .block-y {
     padding-block: var(--space-block);
   }
