@@ -51,7 +51,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="tone-night">
-      <div className="wrap grid gap-10 py-10 md:grid-cols-2 lg:py-12 min-[90rem]:flex min-[90rem]:justify-between min-[90rem]:gap-8">
+      <div className="wrap grid gap-10 pt-8 pb-6 md:grid-cols-2 lg:pt-9 lg:pb-6 min-[90rem]:flex min-[90rem]:justify-between min-[90rem]:gap-8">
         <div className="min-[90rem]:max-w-[19rem]">
           {/* The brand row shares the headings' height, so every column starts on one line. */}
           <Link href="/" className="inline-flex h-8 items-center gap-3" aria-label={`${site.name}, home`}>
@@ -124,7 +124,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="wrap">
-        <div className="hairline flex flex-col gap-4 border-t py-3 text-fine md:flex-row md:items-center md:justify-between">
+        <div className="hairline flex flex-col gap-4 border-t py-1.5 text-fine md:flex-row md:items-center md:justify-between">
           <p>
             © 2013–{year} {site.name}
           </p>
