@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { YouTube } from "@/components/media/YouTube";
-import { HeroContent, HeroDrift, Reveal, ScrollMarquee, WordReveal } from "@/components/motion/Motion";
+import { Frame, HeroContent, HeroDrift, Reveal, ScrollMarquee, WordReveal } from "@/components/motion/Motion";
 import { Newsletter } from "@/components/newsletter/Newsletter";
 import { Button, CtaLink } from "@/components/ui/links";
 import { Photo } from "@/components/ui/Photo";
@@ -103,16 +103,33 @@ export default async function HomePage() {
         </HeroContent>
       </section>
 
-      {/* Statement */}
-      <section aria-label="About Iain’s teaching" className="wrap block-y grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
-        <WordReveal
-          className="text-statement max-w-[36ch] font-display lg:col-span-9"
-          text="Iain practices and teaches Mysore style Ashtanga in accordance with the guidance and standards of his teacher, Sharath Jois. He is Authorized Level 2 by the Sharath Yoga Center in Mysore, India."
-        />
-        <Reveal className="hairline flex flex-wrap gap-x-10 gap-y-1 border-t pt-4 lg:col-span-3 lg:flex-col lg:items-start">
-          <CtaLink href="/iain-grysak">About Iain</CtaLink>
-          <CtaLink href="/allen-enrique">About Allen</CtaLink>
-        </Reveal>
+      {/* Statement, set against a sunlit wall and garden that fades into the canvas */}
+      <section aria-label="About Iain’s teaching" className="relative overflow-hidden">
+        <div className="wrap block-y relative z-10 max-lg:pb-0 lg:grid lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-6">
+            <WordReveal
+              className="text-statement max-w-[36ch] font-display"
+              text="Iain practices and teaches Mysore style Ashtanga in accordance with the guidance and standards of his teacher, Sharath Jois. He is Authorized Level 2 by the Sharath Yoga Center in Mysore, India."
+            />
+            <Reveal className="mt-10">
+              <span aria-hidden="true" className="block h-px w-14 bg-rule-strong" />
+              <div className="mt-5 flex flex-wrap gap-x-10 gap-y-1">
+                <CtaLink href="/iain-grysak">About Iain</CtaLink>
+                <CtaLink href="/allen-enrique">About Allen</CtaLink>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+        <Frame motion="parallax" className="statement-media aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[54%]">
+          <Image
+            src="/images/home/garden-wall.jpg"
+            alt=""
+            fill
+            quality={80}
+            sizes="(min-width: 1024px) 54vw, 100vw"
+            className="object-cover object-[55%_50%]"
+          />
+        </Frame>
       </section>
 
       {/* Current news: classes at Gayatri */}

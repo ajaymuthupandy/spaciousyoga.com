@@ -181,6 +181,21 @@
     }
   }
 
+  /*
+   * Home statement: the garden photo dissolves into the canvas on the side
+   * facing the text, so the two read as one sunlit wall.
+   */
+  .statement-media {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%);
+    mask-image: linear-gradient(to bottom, transparent, #000 40%);
+  }
+  @media (min-width: 64rem) {
+    .statement-media {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+      mask-image: linear-gradient(to right, transparent, #000 45%);
+    }
+  }
+
   /* Sideways-scrolling bars fade at the right edge so hidden items are discoverable. */
   .scroll-fade {
     scroll-snap-type: x proximity;
