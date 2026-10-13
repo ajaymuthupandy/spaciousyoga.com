@@ -51,20 +51,20 @@ export async function SiteFooter() {
 
   return (
     <footer className="tone-night">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-2 lg:py-20 min-[90rem]:flex min-[90rem]:justify-between min-[90rem]:gap-8">
+      <div className="wrap grid gap-10 py-10 md:grid-cols-2 lg:py-12 min-[90rem]:flex min-[90rem]:justify-between min-[90rem]:gap-8">
         <div className="min-[90rem]:max-w-[19rem]">
           {/* The brand row shares the headings' height, so every column starts on one line. */}
           <Link href="/" className="inline-flex h-8 items-center gap-3" aria-label={`${site.name}, home`}>
             <Image src="/brand/lotus.png" alt="" width={188} height={134} className="h-8 w-auto brightness-0 invert" />
             <span className="text-[1.5rem] leading-none font-medium">{site.name}</span>
           </Link>
-          <p className="mt-4 max-w-[30ch]">Daily Mysore style Ashtanga practice at {site.venue.name}, Ubud, Bali.</p>
-          <address className="mt-4 text-[1rem] leading-relaxed not-italic">
+          <p className="mt-3 max-w-[30ch]">Daily Mysore style Ashtanga practice at {site.venue.name}, Ubud, Bali.</p>
+          <address className="mt-3 text-[1rem] leading-relaxed not-italic">
             {site.venue.street}
             <br />
             {site.venue.locality}, {site.venue.country}
           </address>
-          <AnyLink href={site.venue.mapsUrl} className="mt-3 inline-flex min-h-10 items-center gap-3 text-[1rem]">
+          <AnyLink href={site.venue.mapsUrl} className="mt-1 inline-flex min-h-10 items-center gap-3 text-[1rem]">
             <Icon className="h-5 w-5">
               <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
               <circle cx="12" cy="10" r="2.3" />
@@ -73,18 +73,18 @@ export async function SiteFooter() {
           </AnyLink>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:order-last md:col-span-2 min-[90rem]:order-none min-[90rem]:flex min-[90rem]:gap-10">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 md:order-last md:col-span-2 min-[90rem]:order-none min-[90rem]:flex min-[90rem]:gap-10">
           {footerNav.map((group) => (
             <div key={group.label}>
               <h2 className="flex h-8 items-center font-sans text-[0.875rem] font-medium tracking-[0.12em] text-sindoor-light uppercase">
                 {group.label}
               </h2>
-              <ul className="mt-2 space-y-0.5">
+              <ul className="mt-1">
                 {group.items.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="inline-flex min-h-10 items-center text-[1rem] leading-snug text-on-night min-[90rem]:whitespace-nowrap transition-colors duration-300 hover:text-sindoor-light"
+                      className="inline-flex min-h-9 items-center text-[1rem] leading-snug text-on-night min-[90rem]:whitespace-nowrap transition-colors duration-300 hover:text-sindoor-light"
                     >
                       {item.label}
                     </Link>
@@ -95,9 +95,9 @@ export async function SiteFooter() {
           ))}
         </nav>
 
-        <div className="hairline min-[90rem]:shrink-0 min-[90rem]:self-start min-[90rem]:border-l min-[90rem]:pb-6 min-[90rem]:pl-10">
+        <div className="hairline min-[90rem]:shrink-0 min-[90rem]:self-start min-[90rem]:border-l min-[90rem]:pb-2 min-[90rem]:pl-10">
           <h2 className="flex h-8 items-center text-[1rem]">Follow along</h2>
-          <ul className="mt-3 -ml-2 flex items-center gap-5">
+          <ul className="mt-1 -ml-2 flex items-center gap-5">
             {social.map((s) => (
               <li key={s.href}>
                 <AnyLink
@@ -112,7 +112,7 @@ export async function SiteFooter() {
           </ul>
           <a
             href={`mailto:${site.email}`}
-            className="mt-5 inline-flex min-h-10 items-center gap-3 text-[1rem] transition-colors duration-300 hover:text-sindoor-light"
+            className="mt-2 inline-flex min-h-10 items-center gap-3 text-[1rem] transition-colors duration-300 hover:text-sindoor-light"
           >
             <Icon>
               <rect x="3" y="5" width="18" height="14" rx="1.5" />
@@ -124,7 +124,7 @@ export async function SiteFooter() {
       </div>
 
       <div className="wrap">
-        <div className="hairline flex flex-col gap-4 border-t py-6 text-fine md:flex-row md:items-center md:justify-between">
+        <div className="hairline flex flex-col gap-4 border-t py-3 text-fine md:flex-row md:items-center md:justify-between">
           <p>
             © 2013–{year} {site.name}
           </p>
