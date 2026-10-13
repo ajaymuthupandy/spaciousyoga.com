@@ -6,7 +6,7 @@ type Gsap = typeof import("gsap").gsap;
 
 /** GSAP + ScrollTrigger load on demand so they stay out of the hydration bundle. */
 let gsapPromise: Promise<Gsap> | undefined;
-function loadGsap() {
+export function loadGsap() {
   gsapPromise ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
     gsap.registerPlugin(ScrollTrigger);
     // Late-loading fonts and images can shift trigger positions; recalculate once settled.
@@ -17,7 +17,7 @@ function loadGsap() {
   return gsapPromise;
 }
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Runs a GSAP setup scoped to an element with gsap.context(), reverted on unmount.
@@ -46,7 +46,7 @@ function useGsap<T extends HTMLElement>(setup: (gsap: Gsap, el: T) => void, deps
 }
 
 /** True when the element is already on screen at load: those are never hidden. */
-const inView = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight * 0.9;
+export const inView = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight * 0.9;
 
 /** Fade and rise into place as the block scrolls into view. `stagger` animates direct children in turn. */
 export function Reveal({
@@ -120,6 +120,15 @@ export function Frame({
           { yPercent: -8 },
           { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
         );
+        if (!inView(el)) {
+          gsap.from(el, {
+            clipPath: "inset(0% 0% 100% 0%)",
+            duration: 1.6,
+            ease: "expo.out",
+            clearProps: "clipPath",
+            scrollTrigger: { trigger: el, start: "top 85%", once: true },
+          });
+        }
         return;
       }
       if (motion === "reveal" && !inView(el)) {
@@ -143,12 +152,12 @@ export function WordReveal({ text, as: Tag = "p", className }: { text: string; a
   const ref = useGsap<HTMLElement>((gsap, el) => {
     gsap.fromTo(
       el.querySelectorAll("[data-word]"),
-      { opacity: 0.6 },
+      { opacity: 0.18 },
       {
         opacity: 1,
         ease: "none",
         stagger: 0.12,
-        scrollTrigger: { trigger: el, start: "top 85%", end: "center 60%", scrub: 0.6 },
+        scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 55%", scrub: 0.6 },
       },
     );
   });
@@ -186,6 +195,52 @@ export function HeroDrift({ children, className = "" }: { children: ReactNode; c
   return (
     <div ref={ref} className={`absolute inset-0 origin-top ${className}`}>
       {children}
+    </div>
+  );
+}
+
+/** Hero copy that lifts away and fades as the visitor scrolls past the opening photograph. */
+export function HeroContent({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useGsap<HTMLDivElement>((gsap, el) => {
+    gsap.to(el, {
+      yPercent: -18,
+      autoAlpha: 0,
+      ease: "none",
+      scrollTrigger: { trigger: el.parentElement, start: "top top", end: "70% top", scrub: true },
+    });
+  });
+  return (
+    <div ref={ref} className={className}>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * A band of words that slides sideways as the page scrolls, faster with a
+ * quicker scroll. Decorative, so it is hidden from assistive technology.
+ */
+export function ScrollMarquee({ words, className = "" }: { words: string[]; className?: string }) {
+  const ref = useGsap<HTMLDivElement>((gsap, el) => {
+    const track = el.firstElementChild as HTMLElement | null;
+    if (!track) return;
+    gsap.fromTo(
+      track,
+      { xPercent: 0 },
+      { xPercent: -25, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 } },
+    );
+  });
+  const run = [...words, ...words, ...words, ...words];
+  return (
+    <div ref={ref} aria-hidden="true" className={`overflow-hidden ${className}`}>
+      <div className="flex w-max items-center whitespace-nowrap">
+        {run.map((w, i) => (
+          <span key={i} className="flex items-center">
+            <span>{w}</span>
+            <span className="mx-[0.6em] inline-block size-[0.18em] rotate-45 bg-sindoor" />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }

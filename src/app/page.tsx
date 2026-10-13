@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { YouTube } from "@/components/media/YouTube";
-import { HeroDrift, Reveal, WordReveal } from "@/components/motion/Motion";
+import { HeroContent, HeroDrift, Reveal, ScrollMarquee, WordReveal } from "@/components/motion/Motion";
 import { Newsletter } from "@/components/newsletter/Newsletter";
 import { Button, CtaLink } from "@/components/ui/links";
 import { Photo } from "@/components/ui/Photo";
@@ -81,7 +81,7 @@ export default async function HomePage() {
           />
         </HeroDrift>
         <div className="absolute inset-0 bg-night/45" />
-        <div className="wrap relative flex h-full flex-col justify-end pb-[clamp(2.5rem,6vw,5rem)]">
+        <HeroContent className="wrap relative flex h-full flex-col justify-end pb-[clamp(2.5rem,6vw,5rem)]">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
             <h1 id="hero-title" className="rise text-hero text-white lg:col-span-7" style={{ "--rise-delay": "150ms" } as React.CSSProperties}>
               Ashtanga Yoga in Bali with Iain Grysak
@@ -100,6 +100,11 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+        </HeroContent>
+        {/* Scroll cue, paced like a slow breath */}
+        <div aria-hidden="true" className="rise absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/70 lg:flex" style={{ "--rise-delay": "900ms" } as React.CSSProperties}>
+          <span className="text-fine tracking-[0.08em]">Scroll</span>
+          <span className="breath-line block h-12 w-px bg-white/70" />
         </div>
       </section>
 
@@ -175,13 +180,20 @@ export default async function HomePage() {
         </div>
       </Split>
 
+      <ScrollMarquee
+        words={["Mysore style", "Ashtanga Yoga", "Ubud, Bali", "Every morning at 6:30", "Breath, posture, gaze"]}
+        className="hairline border-y py-5 font-display text-t1 text-ink/85"
+      />
+
       {/* Teachers: an even pair. Subgrid rows keep photo, name, bio and link level across both. */}
       <section aria-labelledby="teachers-title" className="wrap block-y">
         <SectionTitle id="teachers-title" eyebrow="Teachers" title="Two Level 2 Authorized teachers, one room" />
         <Reveal stagger className="mt-stack grid gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-0">
           {teachers.map((t) => (
-            <article key={t.href} className="grid content-start md:row-span-4 md:grid-rows-subgrid">
-              <Photo src={t.photo} alt={t.alt} ratio="4 / 3" motion="none" sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" />
+            <article key={t.href} className="group grid content-start md:row-span-4 md:grid-rows-subgrid">
+              <div className="overflow-hidden">
+                <Photo src={t.photo} alt={t.alt} ratio="4 / 3" sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" className="zoom-on-hover" />
+              </div>
               <div className="mt-6">
                 <p className="muted text-fine">{t.label}</p>
                 <h3 className="mt-1 text-t2">{t.name}</h3>
@@ -209,8 +221,10 @@ export default async function HomePage() {
               const upcoming = upcomingOptions(course, today);
               const img = courseImages[course.slug];
               return (
-                <article key={course.slug} className="grid content-start md:row-span-5 md:grid-rows-subgrid">
-                  <Photo src={img.src} alt={img.alt} ratio="4 / 3" position={img.position} motion="none" sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" />
+                <article key={course.slug} className="group grid content-start md:row-span-5 md:grid-rows-subgrid">
+                  <div className="overflow-hidden">
+                    <Photo src={img.src} alt={img.alt} ratio="4 / 3" position={img.position} sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" className="zoom-on-hover" />
+                  </div>
                   <div className="mt-6">
                     <p className="text-fine text-sindoor-light">{course.length}</p>
                     <h3 className="mt-1 text-t2">{course.title}</h3>
