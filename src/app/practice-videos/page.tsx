@@ -28,34 +28,32 @@ export default function PracticeVideosPage() {
       </PageIntro>
       <Jump items={practiceCollections.map((c) => ({ id: slug(c.title), label: c.title }))} />
 
-      {practiceCollections.map((collection, i) => (
+      {practiceCollections.map((collection) => (
         <section
           key={collection.title}
           id={slug(collection.title)}
           aria-labelledby={`${slug(collection.title)}-title`}
-          className={i > 0 ? "hairline border-t" : ""}
+          className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8"
         >
-          <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-4">
-              <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-                <h2 id={`${slug(collection.title)}-title`} className="text-t2">
-                  {collection.title}
-                </h2>
-                <div className="muted copy mt-6">
-                  {collection.intro.map((p) => (
-                    <p key={p.slice(0, 32)}>{p}</p>
-                  ))}
-                </div>
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+              <h2 id={`${slug(collection.title)}-title`} className="text-t2">
+                {collection.title}
+              </h2>
+              <div className="muted copy mt-6">
+                {collection.intro.map((p) => (
+                  <p key={p.slice(0, 32)}>{p}</p>
+                ))}
               </div>
             </div>
-            <div className="space-y-20 lg:col-span-8">
-              {collection.groups.map((group) => (
-                <Reveal key={group.title}>
-                  <h3 className="hairline mb-8 border-b pb-4 text-t3">{group.title}</h3>
-                  <VideoGrid videos={group.videos} />
-                </Reveal>
-              ))}
-            </div>
+          </div>
+          <div className="space-y-20 lg:col-span-8">
+            {collection.groups.map((group) => (
+              <Reveal key={group.title}>
+                <h3 className="hairline mb-8 border-b pb-4 text-t3">{group.title}</h3>
+                <VideoGrid videos={group.videos} />
+              </Reveal>
+            ))}
           </div>
         </section>
       ))}

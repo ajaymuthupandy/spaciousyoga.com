@@ -97,93 +97,91 @@ export default function MorningMysorePracticePage() {
         </div>
       </section>
 
-      <section id="benefits" aria-labelledby="benefits-title" className="hairline border-t">
-        <div className="wrap block-y">
-          <SectionTitle id="benefits-title" title="The benefits of learning Mysore-style" align="center" />
-          <WordReveal
-            as="p"
-            className="text-statement mx-auto mt-16 max-w-[28ch] text-center font-display"
-            text="“In this way, slowly but surely the Ashtanga sequence reshapes the student, one step at a time.”"
-          />
-          <Reveal className="rich mx-auto mt-16 max-w-[44rem]">
-            <p>
-              In order to experience the maximum benefits of this practice, one should ideally commit to practicing the
-              sequence that their teacher has prescribed to them five to six days per week, taking Saturdays and the New and
-              Full Moon days as rest. While it is not an absolute requirement to attend class every day, it will provide the
-              most benefit. As a minimum, one should try to commit to at least 3-4 days per week of practice in the
-              beginning.
-            </p>
-            <p>
-              On top of the prescription of daily or regular practice, new students are also sometimes daunted by the fact
-              that the sequence practiced is the exact same every day and students are expected to learn how to remember and
-              practice the sequence independently.
-            </p>
-            <p>
-              Some wonder why they should come to class, when they could just practice the same thing independently every
-              day at home for free.
-            </p>
-            <h3>Why learn in a Mysore room</h3>
-            <p>
-              There are numerous benefits to this form of learning, which have been lost in the modern trend of practicing
-              yoga by attending various styles of verbally led classes at various times.
-            </p>
-            <p>
-              The Ashtanga Vinyasa method is particularly deep and powerful, and the Mysore method is the safest and most
-              sustainable way to learn and integrate it because it enables the student to learn one posture at a time on an
-              individual basis. In this way each student can progress at their own pace, learning the particularities of the
-              sequence and postures in a way that suits their own body and mind.
-            </p>
-            <p>
-              An experienced teacher of this method will apply different teaching techniques to different students,
-              depending on their individual nature. Each student receives maximum benefit from the system in this way.
-              Students develop independence and self-reliance while at the same time also developing their own unique long
-              term relationship with the guiding teacher. This style of learning is meant to be a long term commitment on the
-              part of both teacher and student.
-            </p>
-            <h3>How the sequence reshapes you</h3>
-            <p>
-              The Ashtanga sequences are designed to restructure the body, nerves and mind in a systematic way. Each posture
-              and vinyasa sequence has its own effect. When practiced every day, this sequence will effect a change on the
-              very structure and framework of the body/mind. Over time, and when the practitioner does this daily, the new
-              body/mind structure that emerges will stabilize.
-            </p>
-            <p>
-              When the teacher sees that each student is ready to integrate a new posture, then a new posture is given. In
-              this way, slowly but surely the Ashtanga sequence reshapes the student, one step at a time.
-            </p>
-            <p>
-              It is important to have an experienced teacher monitor and direct this process. An over-eager student may try
-              to bite off more than they can chew. Too many inputs all at once can overwhelm the body/mind and instead of
-              shifting in a stable way, it can break down. Other students may be hesitant to try new things and will need the
-              teacher to guide them forward to experience the benefits that they are ready for. A good teacher will be able to
-              see the student’s current capacity to integrate, and will direct the process accordingly.
-            </p>
-            <h3>Why daily practice</h3>
-            <p>
-              Daily practice is ideal. The restructuring effects of the practice are competing against deeply ingrained
-              negative habit patterns in the body/mind. Daily application is necessary for the new patterns to take root and
-              eventually eradicate the old, unhealthy patterns.
-            </p>
-            <p>
-              Daily practice of the same sequence independently and silently also has a very positive effect of
-              concentrating and focusing the mind. Yoga practice then becomes a tool to help remove distraction from our
-              lives, instead of increasing it – as the modern trend of spontaneous practice in different styles of
-              creatively imagined sequences designed to entertain the student tends to do.
-            </p>
-            {/* Pull quote repeats the text above, so it is hidden from screen readers. */}
-            <blockquote aria-hidden="true" className="my-12">
-              Yoga practice then becomes a tool to help remove distraction from our lives, instead of increasing it.
-            </blockquote>
-            <p>
-              This style of learning suits those who wish to truly undertake a deep and long-term exploration of the layers
-              of body, breath and mind via commitment to systematic process and method. For the dedicated practitioner,
-              Mysore style Ashtanga gradually reveals and transforms all the physical and mental tendencies lying below the
-              surface of conscious awareness, rather than providing yet another form of distracted entertainment. This is
-              deeply challenging, and even more deeply rewarding to one who undertakes the journey.
-            </p>
-            <p className="font-medium">Iain Grysak</p>
-          </Reveal>
-        </div>
+      <section id="benefits" aria-labelledby="benefits-title" className="wrap block-y">
+        <SectionTitle id="benefits-title" title="The benefits of learning Mysore-style" align="center" />
+        <WordReveal
+          as="p"
+          className="text-statement mx-auto mt-stack max-w-[28ch] text-center font-display"
+          text="“In this way, slowly but surely the Ashtanga sequence reshapes the student, one step at a time.”"
+        />
+        <Reveal className="rich mx-auto mt-stack max-w-[44rem]">
+          <p>
+            In order to experience the maximum benefits of this practice, one should ideally commit to practicing the
+            sequence that their teacher has prescribed to them five to six days per week, taking Saturdays and the New and
+            Full Moon days as rest. While it is not an absolute requirement to attend class every day, it will provide the
+            most benefit. As a minimum, one should try to commit to at least 3-4 days per week of practice in the
+            beginning.
+          </p>
+          <p>
+            On top of the prescription of daily or regular practice, new students are also sometimes daunted by the fact
+            that the sequence practiced is the exact same every day and students are expected to learn how to remember and
+            practice the sequence independently.
+          </p>
+          <p>
+            Some wonder why they should come to class, when they could just practice the same thing independently every
+            day at home for free.
+          </p>
+          <h3>Why learn in a Mysore room</h3>
+          <p>
+            There are numerous benefits to this form of learning, which have been lost in the modern trend of practicing
+            yoga by attending various styles of verbally led classes at various times.
+          </p>
+          <p>
+            The Ashtanga Vinyasa method is particularly deep and powerful, and the Mysore method is the safest and most
+            sustainable way to learn and integrate it because it enables the student to learn one posture at a time on an
+            individual basis. In this way each student can progress at their own pace, learning the particularities of the
+            sequence and postures in a way that suits their own body and mind.
+          </p>
+          <p>
+            An experienced teacher of this method will apply different teaching techniques to different students,
+            depending on their individual nature. Each student receives maximum benefit from the system in this way.
+            Students develop independence and self-reliance while at the same time also developing their own unique long
+            term relationship with the guiding teacher. This style of learning is meant to be a long term commitment on the
+            part of both teacher and student.
+          </p>
+          <h3>How the sequence reshapes you</h3>
+          <p>
+            The Ashtanga sequences are designed to restructure the body, nerves and mind in a systematic way. Each posture
+            and vinyasa sequence has its own effect. When practiced every day, this sequence will effect a change on the
+            very structure and framework of the body/mind. Over time, and when the practitioner does this daily, the new
+            body/mind structure that emerges will stabilize.
+          </p>
+          <p>
+            When the teacher sees that each student is ready to integrate a new posture, then a new posture is given. In
+            this way, slowly but surely the Ashtanga sequence reshapes the student, one step at a time.
+          </p>
+          <p>
+            It is important to have an experienced teacher monitor and direct this process. An over-eager student may try
+            to bite off more than they can chew. Too many inputs all at once can overwhelm the body/mind and instead of
+            shifting in a stable way, it can break down. Other students may be hesitant to try new things and will need the
+            teacher to guide them forward to experience the benefits that they are ready for. A good teacher will be able to
+            see the student’s current capacity to integrate, and will direct the process accordingly.
+          </p>
+          <h3>Why daily practice</h3>
+          <p>
+            Daily practice is ideal. The restructuring effects of the practice are competing against deeply ingrained
+            negative habit patterns in the body/mind. Daily application is necessary for the new patterns to take root and
+            eventually eradicate the old, unhealthy patterns.
+          </p>
+          <p>
+            Daily practice of the same sequence independently and silently also has a very positive effect of
+            concentrating and focusing the mind. Yoga practice then becomes a tool to help remove distraction from our
+            lives, instead of increasing it – as the modern trend of spontaneous practice in different styles of
+            creatively imagined sequences designed to entertain the student tends to do.
+          </p>
+          {/* Pull quote repeats the text above, so it is hidden from screen readers. */}
+          <blockquote aria-hidden="true" className="my-12">
+            Yoga practice then becomes a tool to help remove distraction from our lives, instead of increasing it.
+          </blockquote>
+          <p>
+            This style of learning suits those who wish to truly undertake a deep and long-term exploration of the layers
+            of body, breath and mind via commitment to systematic process and method. For the dedicated practitioner,
+            Mysore style Ashtanga gradually reveals and transforms all the physical and mental tendencies lying below the
+            surface of conscious awareness, rather than providing yet another form of distracted entertainment. This is
+            deeply challenging, and even more deeply rewarding to one who undertakes the journey.
+          </p>
+          <p className="font-medium">Iain Grysak</p>
+        </Reveal>
       </section>
 
       <section id="guidelines" aria-labelledby="guidelines-title" className="wrap block-y">
@@ -192,7 +190,7 @@ export default function MorningMysorePracticePage() {
           title="Practice guidelines"
           intro={<p>Please read these before your first morning in the shala.</p>}
         />
-        <div className="mt-16">
+        <div className="mt-stack">
           <RuledRows items={guidelines} numbered />
         </div>
       </section>

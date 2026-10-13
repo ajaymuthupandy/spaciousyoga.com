@@ -82,7 +82,7 @@ export function SessionPair({ sessions }: { sessions: { title: string; meta: str
     <section aria-labelledby="sessions-title" className="tone-night">
       <div className="wrap block-y">
         <SectionTitle id="sessions-title" title="How the days run" />
-        <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-8">
+        <div className="mt-stack grid gap-14 md:grid-cols-2 md:gap-8">
           {sessions.map((s) => (
             <Reveal as="article" key={s.title} className="hairline border-t pt-8 md:pr-8">
               <h3 className="text-t3">{s.title}</h3>

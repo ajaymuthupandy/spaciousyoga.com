@@ -141,31 +141,29 @@ export default async function PranayamaCoursePage() {
         </div>
       </section>
 
-      <section aria-label="Who should join and accommodation" className="wrap">
-        <div className="hairline grid gap-12 border-t py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <h2 className="text-t3">Who should join</h2>
-            <div className="muted copy mt-5">
-              <p>This course is open to all levels of practitioner, including beginners.</p>
-              <p>Daily Mysore style Ashtanga practice for the duration of the course is required.</p>
-            </div>
-          </Reveal>
-          <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
-            <h2 className="text-t3">Accommodation</h2>
-            <p className="muted mt-5">
-              This is a non-residential course. Participants are responsible for finding their own accommodation in Ubud.
-              There are a variety of options to suit all budgets and styles.{" "}
-              <AnyLink href={site.venue.website} className="link-line text-ink">
-                Gayatri
-              </AnyLink>
-              , where our yoga shala is located, provides a peaceful and convenient option and is highly recommended. Booking
-              of rooms at Gayatri should be made directly with the hotel itself.
-            </p>
-          </Reveal>
-        </div>
+      <section aria-label="Who should join and accommodation" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-4">
+          <h2 className="text-t3">Who should join</h2>
+          <div className="muted copy mt-5">
+            <p>This course is open to all levels of practitioner, including beginners.</p>
+            <p>Daily Mysore style Ashtanga practice for the duration of the course is required.</p>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
+          <h2 className="text-t3">Accommodation</h2>
+          <p className="muted mt-5">
+            This is a non-residential course. Participants are responsible for finding their own accommodation in Ubud.
+            There are a variety of options to suit all budgets and styles.{" "}
+            <AnyLink href={site.venue.website} className="link-line text-ink">
+              Gayatri
+            </AnyLink>
+            , where our yoga shala is located, provides a peaceful and convenient option and is highly recommended. Booking
+            of rooms at Gayatri should be made directly with the hotel itself.
+          </p>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="tuition-title" className="split split-left hairline border-t">
+      <section aria-labelledby="tuition-title" className="split split-left">
         <div className="split-media">
           <Photo
             src="2020/03/ashtanga-pranayama-courses.jpg"

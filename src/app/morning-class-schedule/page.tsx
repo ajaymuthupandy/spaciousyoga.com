@@ -191,40 +191,38 @@ export default async function MorningClassSchedulePage() {
         </div>
       </section>
 
-      <section id="tuition" aria-labelledby="tuition-title" className="hairline border-t">
-        <div className="wrap block-y">
-          <SectionTitle id="tuition-title" title="Tuition" align="center" />
-          {/* Cells share 1px rules drawn by the grid gap, so the price grid has no loose edges. */}
-          <Reveal stagger className="mt-16 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {tuition.map((t) => (
-              <div key={t.period} className="flex flex-col justify-between gap-10 bg-canvas p-8 lg:min-h-[15rem]">
-                <p className="font-medium">
-                  {t.period}
-                  {"footnote" in t && <span aria-hidden="true">*</span>}
-                </p>
-                <p>
-                  <span className="block text-[1.75rem] leading-tight font-medium whitespace-nowrap tabular-nums">{t.fee}</span>
-                  <span className="muted mt-1 block text-fine">{"unit" in t ? t.unit : " "}</span>
-                </p>
-              </div>
-            ))}
-          </Reveal>
-          <ul className="muted mx-auto mt-12 grid max-w-[60rem] gap-x-10 gap-y-3 md:grid-cols-2">
-            {tuitionNotes.map((note, i) => (
-              <li key={note} className="flex gap-3">
-                <span aria-hidden="true" className="w-3 shrink-0 text-sindoor">
-                  {i === 0 ? "*" : "–"}
-                </span>
-                <span>{note}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section id="tuition" aria-labelledby="tuition-title" className="wrap block-y">
+        <SectionTitle id="tuition-title" title="Tuition" align="center" />
+        {/* Cells share 1px rules drawn by the grid gap, so the price grid has no loose edges. */}
+        <Reveal stagger className="mt-stack grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {tuition.map((t) => (
+            <div key={t.period} className="flex flex-col justify-between gap-10 bg-canvas p-8 lg:min-h-[15rem]">
+              <p className="font-medium">
+                {t.period}
+                {"footnote" in t && <span aria-hidden="true">*</span>}
+              </p>
+              <p>
+                <span className="block text-[1.75rem] leading-tight font-medium whitespace-nowrap tabular-nums">{t.fee}</span>
+                <span className="muted mt-1 block text-fine">{"unit" in t ? t.unit : " "}</span>
+              </p>
+            </div>
+          ))}
+        </Reveal>
+        <ul className="muted mx-auto mt-12 grid max-w-[60rem] gap-x-10 gap-y-3 md:grid-cols-2">
+          {tuitionNotes.map((note, i) => (
+            <li key={note} className="flex gap-3">
+              <span aria-hidden="true" className="w-3 shrink-0 text-sindoor">
+                {i === 0 ? "*" : "–"}
+              </span>
+              <span>{note}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section id="location" aria-labelledby="location-title" className="split split-left hairline border-t">
-        <div className="split-media flex items-center justify-center bg-canvas p-[var(--edge)] max-lg:aspect-auto">
-          <AnyLink href={site.venue.mapsUrl} className="block w-full max-w-[23rem] transition-opacity duration-300 hover:opacity-85">
+      <section id="location" aria-labelledby="location-title" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="lg:col-span-5">
+          <AnyLink href={site.venue.mapsUrl} className="mx-auto block w-full max-w-[23rem] transition-opacity duration-300 hover:opacity-85">
             <Photo
               src="2025/03/Gayatri-map-cropped.jpg"
               alt="Hand-drawn map: Gayatri sits on Jl. Monkey Forest, south of Ubud Market and Ubud Palace"
@@ -232,27 +230,25 @@ export default async function MorningClassSchedulePage() {
             />
           </AnyLink>
         </div>
-        <Reveal className="split-text">
-          <div className="max-w-[34rem]">
-            <SectionTitle id="location-title" title="Location" />
-            <address className="mt-8 font-display text-t3 not-italic">
-              Classes take place at {site.venue.name}, {site.venue.street}, {site.venue.locality}.
-            </address>
-            <ul className="mt-8">
-              <li>
-                <CtaLink href={site.venue.mapsUrl}>Google Maps location of Gayatri</CtaLink>
-              </li>
-              <li>
-                <CtaLink href="/morning-mysore-practice">Learn more about Mysore style</CtaLink>
-              </li>
-              <li>
-                <CtaLink href="/iain-grysak#teachingstyle">Learn more about how Iain teaches</CtaLink>
-              </li>
-              <li>
-                <CtaLink href="/resources#ubud">Arriving in Ubud: visas, transport, housing</CtaLink>
-              </li>
-            </ul>
-          </div>
+        <Reveal className="lg:col-span-6 lg:col-start-7">
+          <SectionTitle id="location-title" title="Location" />
+          <address className="mt-8 max-w-[34rem] font-display text-t3 not-italic">
+            Classes take place at {site.venue.name}, {site.venue.street}, {site.venue.locality}.
+          </address>
+          <ul className="mt-8">
+            <li>
+              <CtaLink href={site.venue.mapsUrl}>Google Maps location of Gayatri</CtaLink>
+            </li>
+            <li>
+              <CtaLink href="/morning-mysore-practice">Learn more about Mysore style</CtaLink>
+            </li>
+            <li>
+              <CtaLink href="/iain-grysak#teachingstyle">Learn more about how Iain teaches</CtaLink>
+            </li>
+            <li>
+              <CtaLink href="/resources#ubud">Arriving in Ubud: visas, transport, housing</CtaLink>
+            </li>
+          </ul>
         </Reveal>
       </section>
 

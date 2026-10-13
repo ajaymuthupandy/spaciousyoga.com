@@ -157,8 +157,11 @@
     padding-block: var(--space-block-sm);
   }
 
-  /* Two plain sections in a row share one gap instead of stacking two. */
-  section.block-y:not([class*="tone-"]) + section.block-y:not([class*="tone-"]) {
+  /*
+   * Two plain sections in a row share one gap instead of stacking two, as on the
+   * home page. Light sections are never separated by a rule as well as a gap.
+   */
+  main > :is(.block-y, .block-y-sm):not([class*="tone-"]) + :is(.block-y, .block-y-sm):not([class*="tone-"]) {
     padding-top: 0;
   }
 

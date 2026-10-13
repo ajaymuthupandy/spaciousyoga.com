@@ -38,7 +38,7 @@ export default function InstructionalVideosPage() {
         </div>
       )}
 
-      <div className="wrap block-y-sm space-y-20">
+      <div className="wrap block-y space-y-20">
         {instructionalGroups.map((group) => {
           const id = `${group.title}-h`.replace(/\s+/g, "-");
           return (

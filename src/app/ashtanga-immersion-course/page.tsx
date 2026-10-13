@@ -123,82 +123,78 @@ export default async function ImmersionCoursePage() {
         </div>
       </section>
 
-      <section aria-label="Who should join, accommodation and meals" className="wrap">
-        <div className="hairline grid gap-12 border-t py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-4">
-            <h2 id="who-title" className="text-t3">
-              Who should join
-            </h2>
-            <div className="muted copy mt-5">
-              <p>
-                This course is open to practitioners of all levels, including beginners. Everyone will gain insight and input
-                into their own personal practice, no matter what stage they are currently at.
-              </p>
-              <p>
-                The course requires a significant investment of time, awareness and energy. If you are interested, please
-                consider whether you have the time and energy to commit to the intensive daily program.
-              </p>
-              <p>
-                A basic understanding of how to practice Mysore style in the traditional Ashtanga Vinyasa system is
-                recommended. Those with no experience in the Ashtanga system who are very keen to join, should contact Iain to
-                discuss their options. As with all Ashtanga practice, individual guidance will be given to all levels, from
-                beginner to very experienced.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
-            <h2 className="text-t3">Accommodation and meals</h2>
-            <div className="muted copy mt-5">
-              <p>
-                This is a non-residential course. Participants are responsible for finding their own accommodation in Ubud.
-                There are a variety of options to suit all budgets and styles. See the{" "}
-                <Link href="/resources#accommodation" className="text-ink">
-                  Ubud accommodation notes
-                </Link>
-                .
-              </p>
-              <p>
-                Participants are responsible for their own meals. There are plenty of restaurants serving healthy food in
-                Ubud. Participants who rent a house with kitchen facilities can also self cater with the abundant fresh and
-                organic locally grown food.
-              </p>
-            </div>
-          </Reveal>
-        </div>
+      <section aria-label="Who should join, accommodation and meals" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <Reveal className="lg:col-span-4">
+          <h2 id="who-title" className="text-t3">
+            Who should join
+          </h2>
+          <div className="muted copy mt-5">
+            <p>
+              This course is open to practitioners of all levels, including beginners. Everyone will gain insight and input
+              into their own personal practice, no matter what stage they are currently at.
+            </p>
+            <p>
+              The course requires a significant investment of time, awareness and energy. If you are interested, please
+              consider whether you have the time and energy to commit to the intensive daily program.
+            </p>
+            <p>
+              A basic understanding of how to practice Mysore style in the traditional Ashtanga Vinyasa system is
+              recommended. Those with no experience in the Ashtanga system who are very keen to join, should contact Iain to
+              discuss their options. As with all Ashtanga practice, individual guidance will be given to all levels, from
+              beginner to very experienced.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
+          <h2 className="text-t3">Accommodation and meals</h2>
+          <div className="muted copy mt-5">
+            <p>
+              This is a non-residential course. Participants are responsible for finding their own accommodation in Ubud.
+              There are a variety of options to suit all budgets and styles. See the{" "}
+              <Link href="/resources#accommodation" className="text-ink">
+                Ubud accommodation notes
+              </Link>
+              .
+            </p>
+            <p>
+              Participants are responsible for their own meals. There are plenty of restaurants serving healthy food in
+              Ubud. Participants who rent a house with kitchen facilities can also self cater with the abundant fresh and
+              organic locally grown food.
+            </p>
+          </div>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="tuition-title" className="hairline border-t">
-        <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <SectionTitle id="tuition-title" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />
-            <p className="muted mt-6 text-fine">Prices as last published. Please confirm current tuition with Iain when you register.</p>
-          </div>
-          <Reveal className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:col-start-6">
-            <FeeTable
-              caption="4 weeks"
-              rows={[
-                { label: "Full price", fee: "rp 14 550 000" },
-                { label: "Early registration", fee: "rp 13 100 000" },
-                { label: "Early registration, regular students*", fee: "rp 11 600 000", emphasis: true },
-              ]}
-            />
-            <FeeTable
-              caption="2 weeks"
-              rows={[
-                { label: "Full price", fee: "rp 9 700 000" },
-                { label: "Early registration", fee: "rp 8 600 000" },
-                { label: "Early registration, regular students*", fee: "rp 7 500 000", emphasis: true },
-              ]}
-            />
-            <p className="muted text-fine sm:col-span-2">
-              *Regular students must purchase at least two additional months of Mysore practice with Iain to qualify for the
-              special price.
-            </p>
-            <div className="sm:col-span-2">
-              <RegisterLinks course={course} />
-            </div>
-          </Reveal>
+      <section aria-labelledby="tuition-title" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-4">
+          <SectionTitle id="tuition-title" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />
+          <p className="muted mt-6 text-fine">Prices as last published. Please confirm current tuition with Iain when you register.</p>
         </div>
+        <Reveal className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:col-start-6">
+          <FeeTable
+            caption="4 weeks"
+            rows={[
+              { label: "Full price", fee: "rp 14 550 000" },
+              { label: "Early registration", fee: "rp 13 100 000" },
+              { label: "Early registration, regular students*", fee: "rp 11 600 000", emphasis: true },
+            ]}
+          />
+          <FeeTable
+            caption="2 weeks"
+            rows={[
+              { label: "Full price", fee: "rp 9 700 000" },
+              { label: "Early registration", fee: "rp 8 600 000" },
+              { label: "Early registration, regular students*", fee: "rp 7 500 000", emphasis: true },
+            ]}
+          />
+          <p className="muted text-fine sm:col-span-2">
+            *Regular students must purchase at least two additional months of Mysore practice with Iain to qualify for the
+            special price.
+          </p>
+          <div className="sm:col-span-2">
+            <RegisterLinks course={course} />
+          </div>
+        </Reveal>
       </section>
 
       <Closing

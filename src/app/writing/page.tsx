@@ -33,27 +33,25 @@ export default function WritingPage() {
         </div>
       </PageIntro>
 
-      <section aria-label="Latest essay" className="wrap block-y-sm">
+      <section aria-label="Latest essay" className="wrap block-y">
         <Reveal>
           <PostLink post={lead} variant="lead" headingLevel="h2" sizes="(min-width: 1440px) 780px, (min-width: 1024px) 55vw, 100vw" />
         </Reveal>
       </section>
 
-      <section aria-label="All essays by year" className="hairline border-t">
-        <div className="wrap block-y-sm">
-          {years.map((year) => (
-            <div key={year} className="grid gap-2 pb-12 last:pb-0 lg:grid-cols-12 lg:gap-8">
-              <div className="lg:col-span-3">
-                <h2 className="font-display text-t1 text-sindoor lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:pt-6">{year}</h2>
-              </div>
-              <Reveal stagger className="lg:col-span-9">
-                {byYear[year].map((post) => (
-                  <PostLink key={post.slug} post={post} variant="row" />
-                ))}
-              </Reveal>
+      <section aria-label="All essays by year" className="wrap block-y">
+        {years.map((year) => (
+          <div key={year} className="grid gap-2 pb-12 last:pb-0 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-3">
+              <h2 className="font-display text-t1 text-sindoor lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:pt-6">{year}</h2>
             </div>
-          ))}
-        </div>
+            <Reveal stagger className="lg:col-span-9">
+              {byYear[year].map((post) => (
+                <PostLink key={post.slug} post={post} variant="row" />
+              ))}
+            </Reveal>
+          </div>
+        ))}
       </section>
     </>
   );

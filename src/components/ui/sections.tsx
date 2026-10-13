@@ -208,8 +208,8 @@ export function Closing({
 }) {
   const dark = tone === "night";
   return (
-    <section className={dark ? toneClass[tone] : "hairline border-t"}>
-      <Reveal className="wrap block-y text-center">
+    <section className={dark ? toneClass[tone] : "wrap block-y text-center"}>
+      <Reveal className={dark ? "wrap block-y text-center" : ""}>
         <h2 className="text-t1 mx-auto max-w-[16ch]">{title}</h2>
         {children && <div className="muted mx-auto mt-8 max-w-[52ch] text-intro">{children}</div>}
         <div className="mt-12 flex flex-wrap justify-center gap-4">

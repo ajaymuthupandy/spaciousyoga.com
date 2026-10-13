@@ -62,44 +62,42 @@ export default function AllenEnriquePage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="story-title" className="hairline border-t">
-        <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
-            <h2 id="story-title" className="text-t2 max-w-[14ch] lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-              From the climbing wall to the Mysore room
-            </h2>
-          </div>
-          <Reveal className="lg:col-span-7 lg:col-start-6">
-            <div className="rich">
-              <p>
-                Allen stumbled upon Ashtanga Yoga in 2005 after being an avid professional rock climber and member of the
-                Philippine National Climbing team since 2003. She found Ashtanga to be effective as a tool to relieve her
-                finger & shoulder injuries. The portability of the Mysore practice suited her perfectly for travelling during
-                climbing competitions. Yoga practice helped her with focus, mindfulness and handling fears in competitions
-                and rock climbs.
-              </p>
-              <p>
-                Allen helped to cultivate a dedicated Ashtanga community in the Philippines. She started teaching at
-                different yoga studios in Manila in 2009 and facilitated workshops in other locations around the country. In
-                2010 she took her first trip to Mysore, India and began studying directly under the guidance of R. Sharath
-                Jois. After practicing with Sharathji in Mysore on three occasions, she received Level 2 Authorization in 2015
-                and she assisted Sharathji in the KPJAYI shala in October 2016. She has now practiced with Sharathji in Mysore
-                6 times and has begun working on Advanced A series with him.
-              </p>
-              <p>
-                Allen taught a daily Mysore program for over 2 years in Jakarta, Indonesia and has led Mysore style programs
-                in Manila, Cebu and El Nido in the Philippines and Shanghai, China.
-              </p>
-              <p>
-                In other disciplines, she was one of the teachers who started Antigravity Aerial Yoga in the Philippines and
-                she is a trained barre teacher of the Physique57 method.
-              </p>
-            </div>
-            <CtaLink href="/iain-grysak" className="mt-10">
-              Meet Iain Grysak
-            </CtaLink>
-          </Reveal>
+      <section aria-labelledby="story-title" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-4">
+          <h2 id="story-title" className="text-t2 max-w-[14ch] lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+            From the climbing wall to the Mysore room
+          </h2>
         </div>
+        <Reveal className="lg:col-span-7 lg:col-start-6">
+          <div className="rich">
+            <p>
+              Allen stumbled upon Ashtanga Yoga in 2005 after being an avid professional rock climber and member of the
+              Philippine National Climbing team since 2003. She found Ashtanga to be effective as a tool to relieve her
+              finger & shoulder injuries. The portability of the Mysore practice suited her perfectly for travelling during
+              climbing competitions. Yoga practice helped her with focus, mindfulness and handling fears in competitions
+              and rock climbs.
+            </p>
+            <p>
+              Allen helped to cultivate a dedicated Ashtanga community in the Philippines. She started teaching at
+              different yoga studios in Manila in 2009 and facilitated workshops in other locations around the country. In
+              2010 she took her first trip to Mysore, India and began studying directly under the guidance of R. Sharath
+              Jois. After practicing with Sharathji in Mysore on three occasions, she received Level 2 Authorization in 2015
+              and she assisted Sharathji in the KPJAYI shala in October 2016. She has now practiced with Sharathji in Mysore
+              6 times and has begun working on Advanced A series with him.
+            </p>
+            <p>
+              Allen taught a daily Mysore program for over 2 years in Jakarta, Indonesia and has led Mysore style programs
+              in Manila, Cebu and El Nido in the Philippines and Shanghai, China.
+            </p>
+            <p>
+              In other disciplines, she was one of the teachers who started Antigravity Aerial Yoga in the Philippines and
+              she is a trained barre teacher of the Physique57 method.
+            </p>
+          </div>
+          <CtaLink href="/iain-grysak" className="mt-10">
+            Meet Iain Grysak
+          </CtaLink>
+        </Reveal>
       </section>
 
       <Closing

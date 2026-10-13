@@ -150,35 +150,33 @@ export default function IainGrysakPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="journey-title" className="hairline border-t">
-        <div className="wrap block-y">
-          <SectionTitle id="journey-title" title="A path through practice" />
-          <ol className="hairline mt-16 border-t">
-            {milestones.map((m) => (
-              <li key={m.year} className="hairline grid gap-8 border-b py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
-                <Reveal className="lg:col-span-2">
-                  <p className="font-display text-t1 text-sindoor">
-                    <span className="sr-only">Year </span>
-                    {m.year}
-                  </p>
-                </Reveal>
-                <Reveal className={m.image ? "lg:col-span-5" : "lg:col-span-7"} delay={0.05}>
-                  <h3 className="text-t3">{m.title}</h3>
-                  <div className="muted mt-5 space-y-4">
-                    {m.body.map((p, j) => (
-                      <p key={j}>{p}</p>
-                    ))}
-                  </div>
-                </Reveal>
-                {m.image && (
-                  <div className="lg:col-span-4 lg:col-start-9">
-                    <Photo src={m.image.path} alt={m.image.alt} sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, 100vw" />
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section aria-labelledby="journey-title" className="wrap block-y">
+        <SectionTitle id="journey-title" title="A path through practice" />
+        <ol className="hairline mt-stack border-t">
+          {milestones.map((m) => (
+            <li key={m.year} className="hairline grid gap-8 border-b py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+              <Reveal className="lg:col-span-2">
+                <p className="font-display text-t1 text-sindoor">
+                  <span className="sr-only">Year </span>
+                  {m.year}
+                </p>
+              </Reveal>
+              <Reveal className={m.image ? "lg:col-span-5" : "lg:col-span-7"} delay={0.05}>
+                <h3 className="text-t3">{m.title}</h3>
+                <div className="muted mt-5 space-y-4">
+                  {m.body.map((p, j) => (
+                    <p key={j}>{p}</p>
+                  ))}
+                </div>
+              </Reveal>
+              {m.image && (
+                <div className="lg:col-span-4 lg:col-start-9">
+                  <Photo src={m.image.path} alt={m.image.alt} sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, 100vw" />
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="teachingstyle" aria-labelledby="teaching-title" className="tone-night">
