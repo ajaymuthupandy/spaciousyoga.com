@@ -9,13 +9,14 @@ export async function SiteFooter() {
 
   return (
     <footer className="tone-night">
-      <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-20">
-        <div className="md:col-span-4">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name}, home`}>
+      <div className="wrap grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+        <div className="lg:col-span-5">
+          {/* The brand row shares the headings' height, so both columns start on one line. */}
+          <Link href="/" className="inline-flex h-8 items-center gap-3" aria-label={`${site.name}, home`}>
             <Image src="/brand/lotus.png" alt="" width={188} height={134} className="h-8 w-auto brightness-0 invert" />
             <span className="text-[1.5rem] leading-none font-medium">{site.name}</span>
           </Link>
-          <p className="muted mt-6 max-w-[30ch]">Daily Mysore style Ashtanga practice at {site.venue.name}, Ubud, Bali.</p>
+          <p className="muted mt-4 max-w-[30ch]">Daily Mysore style Ashtanga practice at {site.venue.name}, Ubud, Bali.</p>
           <address className="muted mt-6 text-[1rem] leading-relaxed not-italic">
             {site.venue.street}
             <br />
@@ -31,10 +32,14 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:col-span-8">
+        {/* Columns spread to the right page edge, matching the legal row below. */}
+        <nav
+          aria-label="Footer"
+          className="grid grid-cols-2 gap-x-8 gap-y-10 sm:flex sm:justify-between sm:gap-8 lg:col-span-7"
+        >
           {footerNav.map((group) => (
             <div key={group.label}>
-              <h2 className="font-sans text-[0.875rem] font-medium tracking-[0.12em] text-sindoor-light uppercase">{group.label}</h2>
+              <h2 className="flex h-8 items-center font-sans text-[0.875rem] font-medium tracking-[0.12em] text-sindoor-light uppercase">{group.label}</h2>
               <ul className="mt-4 space-y-1">
                 {group.items.map((item) => (
                   <li key={item.href}>
