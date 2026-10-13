@@ -1,0 +1,191 @@
+"use client";
+
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+
+type Gsap = typeof import("gsap").gsap;
+
+/** GSAP + ScrollTrigger load on demand so they stay out of the hydration bundle. */
+let gsapPromise: Promise<Gsap> | undefined;
+function loadGsap() {
+  gsapPromise ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
+    gsap.registerPlugin(ScrollTrigger);
+    // Late-loading fonts and images can shift trigger positions; recalculate once settled.
+    if (document.readyState !== "complete") window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    return gsap;
+  });
+  return gsapPromise;
+}
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * Runs a GSAP setup scoped to an element with gsap.context(), reverted on unmount.
+ * Content is always rendered visible on the server; animation only starts once
+ * GSAP has loaded, so nothing is lost if scripts fail or motion is reduced.
+ */
+function useGsap<T extends HTMLElement>(setup: (gsap: Gsap, el: T) => void, deps: unknown[] = []) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion()) return;
+    let revert: (() => void) | undefined;
+    let cancelled = false;
+    loadGsap().then((gsap) => {
+      if (cancelled || !ref.current) return;
+      const ctx = gsap.context(() => setup(gsap, el), el);
+      revert = () => ctx.revert();
+    });
+    return () => {
+      cancelled = true;
+      revert?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+  return ref;
+}
+
+/** True when the element is already on screen at load: those are never hidden. */
+const inView = (el: HTMLElement) => el.getBoundingClientRect().top < window.innerHeight * 0.9;
+
+/** Fade and rise into place as the block scrolls into view. `stagger` animates direct children in turn. */
+export function Reveal({
+  children,
+  as: Tag = "div",
+  className,
+  stagger = false,
+  delay = 0,
+  id,
+  style,
+  ...aria
+}: {
+  children: ReactNode;
+  as?: ElementType;
+  className?: string;
+  stagger?: boolean;
+  delay?: number;
+  id?: string;
+  style?: CSSProperties;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+}) {
+  const ref = useGsap<HTMLElement>(
+    (gsap, el) => {
+      if (inView(el)) return;
+      const targets = stagger ? Array.from(el.children) : [el];
+      gsap.from(targets, {
+        autoAlpha: 0,
+        y: 32,
+        duration: 1,
+        delay,
+        ease: "expo.out",
+        stagger: stagger ? 0.12 : 0,
+        clearProps: "transform,opacity,visibility",
+        scrollTrigger: { trigger: el, start: "top 86%", once: true },
+      });
+    },
+    [stagger, delay],
+  );
+  return (
+    <Tag ref={ref} className={className} id={id} style={style} {...aria}>
+      {children}
+    </Tag>
+  );
+}
+
+/**
+ * Frame for a photograph. "reveal" uncovers the frame from the bottom while the
+ * image settles from a slight zoom; "parallax" drifts the image inside a fixed
+ * frame as the page scrolls. The image layer overscans the frame by 12% on each
+ * side in parallax mode, so its edges never show.
+ */
+export function Frame({
+  children,
+  motion = "reveal",
+  className = "",
+  style,
+}: {
+  children: ReactNode;
+  motion?: "reveal" | "parallax" | "none";
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const ref = useGsap<HTMLDivElement>(
+    (gsap, el) => {
+      const layer = el.firstElementChild as HTMLElement | null;
+      if (!layer) return;
+      if (motion === "parallax") {
+        gsap.fromTo(
+          layer,
+          { yPercent: -8 },
+          { yPercent: 8, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+        );
+        return;
+      }
+      if (motion === "reveal" && !inView(el)) {
+        gsap
+          .timeline({ scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+          .from(el, { clipPath: "inset(100% 0% 0% 0%)", duration: 1.5, ease: "expo.out", clearProps: "clipPath" })
+          .from(layer, { scale: 1.2, duration: 1.8, ease: "expo.out", clearProps: "transform" }, 0);
+      }
+    },
+    [motion],
+  );
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className}`} style={style}>
+      <div className={motion === "parallax" ? "absolute inset-x-0 -top-[12%] -bottom-[12%]" : "absolute inset-0"}>{children}</div>
+    </div>
+  );
+}
+
+/** Statement text whose words brighten one after another as it scrolls through the viewport. */
+export function WordReveal({ text, as: Tag = "p", className }: { text: string; as?: ElementType; className?: string }) {
+  const ref = useGsap<HTMLElement>((gsap, el) => {
+    gsap.fromTo(
+      el.querySelectorAll("[data-word]"),
+      { opacity: 0.6 },
+      {
+        opacity: 1,
+        ease: "none",
+        stagger: 0.12,
+        scrollTrigger: { trigger: el, start: "top 85%", end: "center 60%", scrub: 0.6 },
+      },
+    );
+  });
+  const words = text.split(" ");
+  return (
+    <Tag ref={ref} className={className}>
+      {words.map((w, i) => (
+        <span key={i} data-word>
+          {w}
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/**
+ * A full-screen hero image that sinks and slowly enlarges as the page scrolls
+ * past it. It starts at rest (matching the server render), and the exposed top
+ * edge always stays above the viewport, so no gap ever shows.
+ */
+export function HeroDrift({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useGsap<HTMLDivElement>((gsap, el) => {
+    gsap.fromTo(
+      el,
+      { scale: 1, yPercent: 0 },
+      {
+        scale: 1.08,
+        yPercent: 18,
+        ease: "none",
+        scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom top", scrub: true },
+      },
+    );
+  });
+  return (
+    <div ref={ref} className={`absolute inset-0 origin-top ${className}`}>
+      {children}
+    </div>
+  );
+}

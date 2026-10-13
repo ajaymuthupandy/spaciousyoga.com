@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "./icons";
 
 const isExternal = (href: string) => /^(https?:)?\/\//.test(href);
 const isSpecial = (href: string) => /^(mailto|tel):/.test(href);
@@ -11,6 +10,7 @@ type AnyLinkProps = {
   children: ReactNode;
   "aria-label"?: string;
   "aria-current"?: "page" | undefined;
+  onClick?: () => void;
 };
 
 /** Internal links use next/link; external links open in a new tab with safe rel. */
@@ -37,52 +37,32 @@ export function AnyLink({ href, children, ...rest }: AnyLinkProps) {
   );
 }
 
-type Variant = "primary" | "secondary" | "light" | "ghost-light";
+type Variant = "solid" | "outline" | "light" | "outline-light";
 
-const variants: Record<Variant, string> = {
-  primary: "bg-forest text-on-forest hover:bg-forest-deep",
-  secondary: "border border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper",
-  light: "bg-on-forest text-forest-deep hover:bg-paper-raised",
-  "ghost-light": "border border-line-forest text-on-forest hover:border-on-forest",
-};
-
-export function ButtonLink({
+/** Rectangular button link. One solid button per block; pair it with an outline or a text link. */
+export function Button({
   href,
   children,
-  variant = "primary",
+  variant = "solid",
   className = "",
-  icon = "arrow",
 }: {
   href: string;
   children: ReactNode;
   variant?: Variant;
   className?: string;
-  icon?: "arrow" | "none";
 }) {
-  const external = isExternal(href);
   return (
-    <AnyLink
-      href={href}
-      className={`group inline-flex min-h-12 items-center justify-center gap-3 rounded-[2px] px-6 py-3 text-[0.9375rem] font-semibold tracking-[0.01em] transition-colors duration-200 ease-out-soft ${variants[variant]} ${className}`}
-    >
-      <span>{children}</span>
-      {icon === "arrow" &&
-        (external ? (
-          <ArrowUpRight className="transition-transform duration-200 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        ) : (
-          <ArrowRight className="transition-transform duration-200 ease-out-soft group-hover:translate-x-1" />
-        ))}
+    <AnyLink href={href} className={`btn btn-${variant} ${className}`}>
+      {children}
     </AnyLink>
   );
 }
 
-/** Understated text call-to-action with an arrow. */
-export function ArrowLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
-  const external = isExternal(href);
+/** Understated text call to action, ruled underneath. */
+export function CtaLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <AnyLink href={href} className={`link-arrow ${className}`}>
+    <AnyLink href={href} className={`link-cta ${className}`}>
       <span>{children}</span>
-      {external ? <ArrowUpRight /> : <ArrowRight />}
     </AnyLink>
   );
 }

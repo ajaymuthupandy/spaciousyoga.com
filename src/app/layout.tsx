@@ -1,22 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Fira_Sans, Fira_Sans_Condensed } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Latin subset only: the few latin-ext glyphs in the essays (e.g. ā, ṣ) fall back to Georgia,
-// which keeps the font payload small on slow mobile connections.
-const newsreader = Newsreader({
+// The original spaciousyoga.com typefaces: Fira Sans for everything, Fira Sans Condensed
+// for navigation. Latin subset keeps the payload small on slow mobile connections.
+const fira = Fira_Sans({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-fira",
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
+const firaCondensed = Fira_Sans_Condensed({
   subsets: ["latin"],
-  variable: "--font-hanken",
+  weight: ["400", "500", "600"],
+  variable: "--font-fira-condensed",
   display: "swap",
 });
 
@@ -42,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4efe6",
+  themeColor: "#fafaf7",
 };
 
 const organizationJsonLd = {
@@ -59,16 +61,16 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${hanken.variable}`}>
+    <html lang="en" className={`${fira.variable} ${firaCondensed.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="sr-only z-50 bg-forest px-4 py-3 font-semibold text-on-forest focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="sr-only z-[60] bg-ink px-4 py-3 font-medium text-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 pt-[var(--header-h)] outline-none">
           {children}
         </main>
         <SiteFooter />

@@ -70,13 +70,13 @@ export function MailmunchForm() {
     <div>
       <div ref={ref} className="min-h-[7.5rem]" aria-busy={state === "loading"}>
         <div className={`mailmunch-forms-short-code mailmunch-forms-widget-${site.mailmunchWidgetId}`} style={{ display: "none" }} />
-        {state === "loading" && <p className="text-small text-on-forest-soft">Loading the signup form…</p>}
+        {state === "loading" && <p className="muted text-fine">Loading the signup form…</p>}
       </div>
       {state === "failed" && (
-        <p className="text-on-forest-soft" role="status">
+        <p className="muted" role="status">
           The signup form could not load (sometimes a content blocker prevents it).{" "}
           <a
-            className="text-on-forest underline underline-offset-4"
+            className="underline underline-offset-4"
             href={mailto(site.email, "Newsletter signup", "Please add me to the Spacious Yoga newsletter.\n\nName:\n")}
           >
             Email Iain to join the list

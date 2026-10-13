@@ -29,9 +29,9 @@ export function ContactForm() {
 
   if (state.status === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-l-2 border-success bg-paper-raised px-6 py-8 outline-none">
-        <p className="font-display text-[1.75rem] leading-tight">Thank you, your message has been sent.</p>
-        <p className="mt-3 text-ink-soft">Iain will reply to the email address you gave.</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="border-l border-success bg-stone px-8 py-10 outline-none">
+        <p className="font-display text-t3">Thank you, your message has been sent.</p>
+        <p className="muted mt-3">Iain will reply to the email address you gave.</p>
       </div>
     );
   }
@@ -39,22 +39,22 @@ export function ContactForm() {
   const v = state.values ?? {};
   const fallbackHref = mailto(site.email, v.subject || `Message from ${v.name ?? "the website"}`, v.message);
   const inputClass = (invalid: boolean) =>
-    `mt-2 block w-full rounded-[2px] border bg-paper-raised px-4 py-3 text-[1rem] text-ink transition-colors placeholder:text-ink-soft/60 focus:border-forest focus:outline-2 focus:outline-offset-2 focus:outline-ochre ${
-      invalid ? "border-error" : "border-line-strong hover:border-ink-soft"
+    `mt-2 block w-full border-0 border-b bg-transparent px-0 py-3 text-[1.0625rem] text-ink transition-colors duration-300 focus:border-ink focus:shadow-[0_1px_0_0_var(--color-ink)] focus:outline-none ${
+      invalid ? "border-error" : "border-rule-strong hover:border-ink"
     }`;
 
   return (
-    <form ref={formRef} action={action} noValidate className="space-y-6" aria-describedby="form-note">
+    <form ref={formRef} action={action} noValidate className="space-y-8" aria-describedby="form-note">
       {(state.status === "unavailable" || state.status === "error") && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="border-l-2 border-error bg-paper-raised px-5 py-4 outline-none">
-          <p className="font-semibold">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="border-l border-error bg-stone px-6 py-5 outline-none">
+          <p className="font-medium">
             {state.status === "unavailable"
               ? "The contact form isn’t able to send messages right now."
               : "Something went wrong and your message wasn’t sent."}
           </p>
-          <p className="mt-1 text-ink-soft">
+          <p className="muted mt-1">
             Your message is still below.{" "}
-            <a href={fallbackHref} className="font-semibold text-ink underline underline-offset-4">
+            <a href={fallbackHref} className="font-medium text-ink underline underline-offset-4">
               Send it from your email app instead
             </a>{" "}
             (it opens with your message filled in), or write to {site.email}.
@@ -62,18 +62,18 @@ export function ContactForm() {
         </div>
       )}
 
-      <p id="form-note" className="text-small text-ink-soft">
+      <p id="form-note" className="muted text-fine">
         All fields are required unless marked optional.
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         {fields.map((f) => {
           const error = state.errors?.[f.name];
           return (
             <div key={f.name} className={f.name === "subject" ? "sm:col-span-2" : ""}>
-              <label htmlFor={`contact-${f.name}`} className="font-semibold">
+              <label htmlFor={`contact-${f.name}`} className="text-fine font-medium">
                 {f.label}
-                {!f.required && <span className="font-normal text-ink-soft"> (optional)</span>}
+                {!f.required && <span className="muted font-normal"> (optional)</span>}
               </label>
               <input
                 id={`contact-${f.name}`}
@@ -87,12 +87,12 @@ export function ContactForm() {
                 className={inputClass(Boolean(error))}
               />
               {f.hint && (
-                <p id={`contact-${f.name}-hint`} className="mt-1.5 text-small text-ink-soft">
+                <p id={`contact-${f.name}-hint`} className="muted mt-2 text-fine">
                   {f.hint}
                 </p>
               )}
               {error && (
-                <p id={`contact-${f.name}-error`} className="mt-1.5 text-small font-medium text-error">
+                <p id={`contact-${f.name}-error`} className="mt-2 text-fine font-medium text-error">
                   {error}
                 </p>
               )}
@@ -102,7 +102,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="contact-message" className="font-semibold">
+        <label htmlFor="contact-message" className="text-fine font-medium">
           Your message
         </label>
         <textarea
@@ -116,7 +116,7 @@ export function ContactForm() {
           className={`${inputClass(Boolean(state.errors?.message))} resize-y`}
         />
         {state.errors?.message && (
-          <p id="contact-message-error" className="mt-1.5 text-small font-medium text-error">
+          <p id="contact-message-error" className="mt-2 text-fine font-medium text-error">
             {state.errors.message}
           </p>
         )}
@@ -131,7 +131,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 items-center justify-center bg-forest px-7 font-semibold text-on-forest transition-colors hover:bg-forest-deep disabled:cursor-progress disabled:opacity-70"
+        className="btn btn-solid disabled:cursor-progress disabled:opacity-70"
       >
         {pending ? "Sending…" : "Send message"}
       </button>

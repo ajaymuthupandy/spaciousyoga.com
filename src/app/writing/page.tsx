@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/motion/Reveal";
-import { PageHeader } from "@/components/ui/headings";
-import { ArrowLink } from "@/components/ui/links";
+import { Reveal } from "@/components/motion/Motion";
+import { CtaLink } from "@/components/ui/links";
+import { PageIntro } from "@/components/ui/sections";
 import { PostLink } from "@/components/writing/PostLink";
 import { getAllPosts } from "@/lib/posts";
 
@@ -24,35 +24,32 @@ export default function WritingPage() {
 
   return (
     <>
-      <PageHeader
-        kicker={`${posts.length} essays · 2014 – ${lead.date.slice(0, 4)}`}
+      <PageIntro
+        eyebrow={`${posts.length} essays, 2014 – ${lead.date.slice(0, 4)}`}
         title="Writing"
         lede="Reflections on practice, bandha and breath, embodiment and the non-human world, and trips to Mysore."
       >
         <div className="mt-8">
-          <ArrowLink href="/feed">Subscribe via RSS</ArrowLink>
+          <CtaLink href="/feed">Subscribe via RSS</CtaLink>
         </div>
-      </PageHeader>
+      </PageIntro>
 
-      <section aria-label="Latest essay" className="container-site pb-20">
-        <div className="grid gap-10 border-t border-line pt-10 lg:grid-cols-12">
-          <p className="label text-ochre lg:col-span-2">Latest</p>
-          <div className="lg:col-span-10">
-            <PostLink post={lead} variant="feature" headingLevel="h2" sizes="(min-width: 1024px) 75vw, 100vw" />
-          </div>
-        </div>
+      <section aria-label="Latest essay" className="wrap block-y-sm">
+        <Reveal>
+          <PostLink post={lead} variant="lead" headingLevel="h2" sizes="(min-width: 1440px) 780px, (min-width: 1024px) 55vw, 100vw" />
+        </Reveal>
       </section>
 
-      <section aria-label="All essays by year" className="bg-paper-deep/60">
-        <div className="container-site section-tight">
+      <section aria-label="All essays by year" className="tone-stone">
+        <div className="wrap block-y-sm">
           {years.map((year) => (
-            <div key={year} className="grid gap-4 py-6 lg:grid-cols-12 lg:gap-10">
-              <h2 className="font-display text-[2.5rem] leading-none text-ochre lg:col-span-2 lg:pt-6">{year}</h2>
-              <Reveal stagger className="lg:col-span-10">
+            <div key={year} className="grid gap-2 pb-12 last:pb-0 lg:grid-cols-12 lg:gap-8">
+              <div className="lg:col-span-3">
+                <h2 className="font-display text-t1 text-sindoor lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:pt-6">{year}</h2>
+              </div>
+              <Reveal stagger className="lg:col-span-9">
                 {byYear[year].map((post) => (
-                  <div key={post.slug} data-reveal-item>
-                    <PostLink post={post} variant="row" />
-                  </div>
+                  <PostLink key={post.slug} post={post} variant="row" />
                 ))}
               </Reveal>
             </div>

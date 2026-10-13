@@ -2,32 +2,42 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, CloseIcon } from "@/components/ui/icons";
+import { Reveal } from "@/components/motion/Motion";
 
-export type GalleryImage = { src: string; width: number; height: number; alt: string };
+export type GalleryImage = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Mosaic only: "tall" spans two rows, "feature" spans two rows and two columns. */
+  span?: "tall" | "feature";
+};
 
 /**
- * Photo grid with an accessible lightbox built on the native <dialog> element
- * (focus containment, Escape to close and focus return come from the platform).
- * Arrow keys move between photos.
+ * Edge-to-edge photo grid with an accessible lightbox on the native <dialog>
+ * (focus containment, Escape and focus return come from the platform; arrow
+ * keys move between photos).
+ *
+ * Tiles sit flush with no gutters. In a mosaic every tile is a multiple of one
+ * 4:3 cell (tall 2:3, feature 4:3 across 2×2), so rows always line up exactly.
  */
 export function Gallery({
   images,
   label,
-  layout = "masonry",
   columns = 4,
+  ratio = "4 / 5",
+  mosaic = false,
 }: {
   images: GalleryImage[];
   label: string;
-  layout?: "masonry" | "row";
   columns?: 3 | 4;
+  /** Tile shape for a plain grid. */
+  ratio?: string;
+  mosaic?: boolean;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
 
-  const open = (i: number) => setIndex(i);
-
-  // Open the dialog after its contents have rendered so focus lands on the close button.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (index !== null && dialog && !dialog.open) dialog.showModal();
@@ -55,98 +65,84 @@ export function Gallery({
   }, [step]);
 
   const current = index === null ? null : images[index];
+  const cols = columns === 3 ? "grid-cols-3" : "grid-cols-2 sm:grid-cols-4";
+
+  const tile = (img: GalleryImage) => {
+    if (!mosaic) return { className: "", style: { aspectRatio: ratio } };
+    if (img.span === "feature") return { className: "col-span-2 row-span-2", style: { aspectRatio: "4 / 3" } };
+    if (img.span === "tall") return { className: "row-span-2", style: { aspectRatio: "2 / 3" } };
+    return { className: "", style: { aspectRatio: "4 / 3" } };
+  };
 
   return (
     <>
-      <ul
-        aria-label={label}
-        className={
-          layout === "masonry"
-            ? "columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4 [&>li]:mb-3 sm:[&>li]:mb-4"
-            : `grid grid-cols-2 gap-3 sm:gap-4 ${columns === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`
-        }
-      >
-        {images.map((img, i) => (
-          <li key={img.src} className="break-inside-avoid">
-            <button
-              type="button"
-              onClick={() => open(i)}
-              className="group block w-full overflow-hidden bg-paper-deep"
-              aria-label={`View larger: ${img.alt || `photo ${i + 1}`}`}
-            >
-              <Image
-                src={img.src}
-                alt=""
-                width={img.width}
-                height={img.height}
-                sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
-                className={`w-full transition-transform duration-500 ease-out-soft group-hover:scale-[1.025] ${
-                  layout === "row" ? "aspect-[4/5] object-cover" : "h-auto"
-                }`}
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Reveal as="ul" aria-label={label} className={`grid ${cols} ${mosaic ? "grid-flow-dense" : ""}`}>
+        {images.map((img, i) => {
+          const t = tile(img);
+          return (
+            <li key={img.src} className={`relative overflow-hidden bg-stone ${t.className}`} style={t.style}>
+              <button
+                type="button"
+                onClick={() => setIndex(i)}
+                className="group absolute inset-0 block h-full w-full"
+                aria-label={`View larger: ${img.alt || `photo ${i + 1}`}`}
+              >
+                <Image
+                  src={img.src}
+                  alt=""
+                  fill
+                  sizes={
+                    img.span === "feature"
+                      ? "(min-width: 640px) 46vw, 100vw"
+                      : columns === 3
+                        ? "(min-width: 1440px) 480px, 34vw"
+                        : "(min-width: 640px) 23vw, 50vw"
+                  }
+                  className="object-cover transition-transform duration-[1200ms] ease-glide group-hover:scale-[1.05]"
+                />
+                <span className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/15" />
+              </button>
+            </li>
+          );
+        })}
+      </Reveal>
 
       <dialog
         ref={dialogRef}
         aria-label={current ? current.alt || "Photo" : "Photo viewer"}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-forest-deep/96 p-0 text-on-forest backdrop:bg-forest-deep/80"
+        className="tone-night m-0 h-dvh max-h-none w-screen max-w-none p-0 backdrop:bg-night/90"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
         {current && (
           <div className="flex h-full flex-col">
-            <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-              <p className="text-small text-on-forest-soft" aria-live="polite">
-                {index! + 1} / {images.length}
-                {current.alt && <span className="ml-3 text-on-forest">{current.alt}</span>}
+            <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between gap-4 px-[var(--edge)]">
+              <p className="text-fine" aria-live="polite">
+                <span className="tabular-nums">
+                  {index! + 1} / {images.length}
+                </span>
+                {current.alt && <span className="muted ml-4">{current.alt}</span>}
               </p>
-              <button
-                type="button"
-                onClick={close}
-                className="flex size-11 items-center justify-center rounded-full hover:bg-white/10"
-                aria-label="Close photo viewer"
-                autoFocus
-              >
-                <CloseIcon size={22} />
+              <button type="button" onClick={close} autoFocus className="-mr-2 flex min-h-11 items-center px-2 text-[0.9375rem] font-medium">
+                Close
               </button>
             </div>
-            <div className="relative min-h-0 flex-1 px-2 pb-2 sm:px-16 sm:pb-8">
+            <div className="relative min-h-0 flex-1 px-[var(--edge)] pb-[var(--edge)]">
               <div className="relative h-full w-full">
-                <Image
-                  key={current.src}
-                  src={current.src}
-                  alt={current.alt}
-                  fill
-                  sizes="100vw"
-                  quality={80}
-                  className="object-contain"
-                />
+                <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" quality={80} className="object-contain" />
               </div>
-              {images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => step(-1)}
-                    className="absolute top-1/2 left-2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-forest-deep/70 hover:bg-forest-deep sm:left-4"
-                    aria-label="Previous photo"
-                  >
-                    <ArrowLeft size={22} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => step(1)}
-                    className="absolute top-1/2 right-2 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-forest-deep/70 hover:bg-forest-deep sm:right-4"
-                    aria-label="Next photo"
-                  >
-                    <ArrowRight size={22} />
-                  </button>
-                </>
-              )}
             </div>
+            {images.length > 1 && (
+              <div className="hairline grid shrink-0 grid-cols-2 border-t">
+                <button type="button" onClick={() => step(-1)} className="hairline min-h-14 border-r text-[0.9375rem] font-medium transition-colors hover:bg-night-raised">
+                  Previous
+                </button>
+                <button type="button" onClick={() => step(1)} className="min-h-14 text-[0.9375rem] font-medium transition-colors hover:bg-night-raised">
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         )}
       </dialog>

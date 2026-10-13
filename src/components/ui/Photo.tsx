@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Frame } from "@/components/motion/Motion";
 import { wpImage } from "@/lib/images";
 
 type PhotoProps = {
@@ -7,19 +8,24 @@ type PhotoProps = {
   /** Describe what matters in the photo; pass "" for purely decorative images. */
   alt: string;
   sizes: string;
-  /** Crop to an aspect ratio (CSS value such as "4 / 5"). Omit to show the whole photo. */
+  /**
+   * How the photo is placed:
+   * - a CSS aspect ratio such as "4 / 5" crops to that shape,
+   * - "fill" covers whatever box the parent gives it (the parent sets the size),
+   * - omitted shows the whole photo at its own proportions.
+   */
   ratio?: string;
-  /** object-position used when cropping, e.g. "50% 30%". */
+  /** object-position for cropped photos, e.g. "50% 30%". */
   position?: string;
+  motion?: "reveal" | "parallax" | "none";
   preload?: boolean;
   className?: string;
-  imgClassName?: string;
   quality?: 70 | 80;
 };
 
 /**
- * Responsive photograph with reserved space. Cropped photos use `fill` inside an
- * aspect-ratio box so composition is set deliberately per placement.
+ * Responsive photograph that always reserves its space, so nothing shifts as
+ * images load. Cropped photos fill their frame edge to edge with object-cover.
  */
 export function Photo({
   src,
@@ -27,16 +33,21 @@ export function Photo({
   sizes,
   ratio,
   position = "50% 50%",
+  motion = "reveal",
   preload = false,
   className = "",
-  imgClassName = "",
   quality = 70,
 }: PhotoProps) {
   const img = wpImage(src);
 
   if (ratio) {
+    const fill = ratio === "fill";
     return (
-      <div className={`relative overflow-hidden bg-paper-deep ${className}`} style={{ aspectRatio: ratio }}>
+      <Frame
+        motion={motion}
+        className={`bg-stone ${fill ? "h-full w-full" : ""} ${className}`}
+        style={fill ? undefined : { aspectRatio: ratio }}
+      >
         <Image
           src={img.src}
           alt={alt}
@@ -44,23 +55,16 @@ export function Photo({
           sizes={sizes}
           preload={preload}
           quality={quality}
-          className={`object-cover ${imgClassName}`}
+          className="object-cover"
           style={{ objectPosition: position }}
         />
-      </div>
+      </Frame>
     );
   }
 
   return (
-    <Image
-      src={img.src}
-      alt={alt}
-      width={img.width}
-      height={img.height}
-      sizes={sizes}
-      preload={preload}
-      quality={quality}
-      className={`h-auto w-full bg-paper-deep ${className} ${imgClassName}`}
-    />
+    <Frame motion={motion === "parallax" ? "reveal" : motion} className={`bg-stone ${className}`} style={{ aspectRatio: `${img.width} / ${img.height}` }}>
+      <Image src={img.src} alt={alt} fill sizes={sizes} preload={preload} quality={quality} className="object-cover" />
+    </Frame>
   );
 }

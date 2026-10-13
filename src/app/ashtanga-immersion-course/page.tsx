@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CourseHero, FeeTable, RegisterLinks, SessionPair, WeeklyTimetable } from "@/components/courses/CourseParts";
-import { Reveal } from "@/components/motion/Reveal";
-import { CtaBand } from "@/components/ui/blocks";
-import { SectionHeading } from "@/components/ui/headings";
+import { CourseAbout, CourseIntro, FeeTable, RegisterLinks, SessionPair, WeeklyTimetable } from "@/components/courses/CourseParts";
+import { Reveal } from "@/components/motion/Motion";
+import { Closing, SectionTitle } from "@/components/ui/sections";
 import { immersionCourse as course } from "@/content/courses";
 import { mailto, site } from "@/lib/site";
 import { getBaliToday } from "@/lib/today";
@@ -20,14 +19,16 @@ export default async function ImmersionCoursePage() {
 
   return (
     <>
-      <CourseHero
+      <CourseIntro
         course={course}
         today={today}
         image={{ src: "2020/03/iain-with-students-2.jpg", alt: "Course participants seated on their mats facing the front of the shala", position: "50% 50%" }}
-      >
+      />
+
+      <CourseAbout>
         <p>
-          This 2 or 4 week course is designed to deepen practitioners’ experiential understanding of the internal threads
-          of sensation, breath and bandha and how this experience relates to yoga philosophy and our everyday lives.
+          This 2 or 4 week course is designed to deepen practitioners’ experiential understanding of the internal threads of
+          sensation, breath and bandha and how this experience relates to yoga philosophy and our everyday lives.
         </p>
         <p>
           When practicing with awareness of these internal threads, a deeper layer of intuitive intelligence gradually
@@ -36,16 +37,16 @@ export default async function ImmersionCoursePage() {
           asana and pranayama will help bring practitioners towards this experience.
         </p>
         <p>
-          The theme of “authentic practice” will be used to draw together the asana, pranayama and philosophy into a
-          unified process which deepens our relationship with ourselves and our practices through the field of felt
-          experience and sensation.
+          The theme of “authentic practice” will be used to draw together the asana, pranayama and philosophy into a unified
+          process which deepens our relationship with ourselves and our practices through the field of felt experience and
+          sensation.
         </p>
         <p>
-          Those who have time are encouraged to register for the 4 week option, as this will give the deepest
-          understanding and integration of the course material. Those who cannot commit to 4 weeks due to time
-          constraints are welcome to register for the 2 week option.
+          Those who have time are encouraged to register for the 4 week option, as this will give the deepest understanding
+          and integration of the course material. Those who cannot commit to 4 weeks due to time constraints are welcome to
+          register for the 2 week option.
         </p>
-      </CourseHero>
+      </CourseAbout>
 
       <SessionPair
         sessions={[
@@ -65,24 +66,24 @@ export default async function ImmersionCoursePage() {
             body: (
               <>
                 <p>
-                  There will be 4 afternoon sessions per week on Monday-Thursdays. We will practice non strenuous exercises
-                  to help deepen our understanding of the energetic movement of bandha which informs the movements of the
-                  breath and the body from the inside. This will evolve into a structured pranayama practice over the
-                  duration of the course. The afternoon sessions are structured to complement the morning Mysore practice.
+                  There will be 4 afternoon sessions per week on Monday-Thursdays. We will practice non strenuous exercises to
+                  help deepen our understanding of the energetic movement of bandha which informs the movements of the breath
+                  and the body from the inside. This will evolve into a structured pranayama practice over the duration of the
+                  course. The afternoon sessions are structured to complement the morning Mysore practice.
                 </p>
                 <p>
                   Afternoon sessions will also include time for discussion where we will look more deeply at the links
                   between asana, pranayama, lifestyle, philosophy and the intentional state of self-observation to each
-                  moment of our daily life. In order to facilitate this inquiry, we will examine the traditional teachings
-                  of Patanjali, the Buddha and the modern Ashtanga Vinyasa system.
+                  moment of our daily life. In order to facilitate this inquiry, we will examine the traditional teachings of
+                  Patanjali, the Buddha and the modern Ashtanga Vinyasa system.
                 </p>
                 <p>
                   We will attempt to understand the core essence of these teachings, while removing the dross of
                   authoritarian dogma and ideology which can distract practitioners from the essence. We’ll move towards
-                  practice becoming a continuous and contiguous process into the nature of ourselves and our relationship
-                  to the world. This is the full immersion that a long term practitioner gradually integrates with their
-                  entire life. Participants will be encouraged to submit questions or topics that they wish to delve into in
-                  these sessions.
+                  practice becoming a continuous and contiguous process into the nature of ourselves and our relationship to
+                  the world. This is the full immersion that a long term practitioner gradually integrates with their entire
+                  life. Participants will be encouraged to submit questions or topics that they wish to delve into in these
+                  sessions.
                 </p>
               </>
             ),
@@ -90,17 +91,16 @@ export default async function ImmersionCoursePage() {
         ]}
       />
 
-      <section aria-labelledby="schedule-title" className="section">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <SectionHeading
-              id="schedule-title"
-              kicker="Schedule details"
-              title="Weekly schedule"
-              intro={<p>Next course dates to be announced.</p>}
-            />
-          </div>
-          <div className="lg:col-span-7 lg:col-start-6">
+      <section aria-labelledby="schedule-title" className="wrap block-y">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <SectionTitle
+            id="schedule-title"
+            eyebrow="Schedule details"
+            title="Weekly schedule"
+            intro={<p>Next course dates to be announced.</p>}
+            className="lg:col-span-4"
+          />
+          <Reveal className="lg:col-span-7 lg:col-start-6">
             <WeeklyTimetable
               groups={[
                 {
@@ -116,24 +116,24 @@ export default async function ImmersionCoursePage() {
                 },
               ]}
             />
-            <p className="mt-8 border-l-2 border-ochre pl-5 text-ink-soft">
+            <p className="muted mt-10 border-l border-sindoor pl-6">
               The previous Immersion was held at The Seeds of Life Raw Food Cafe and Tonic Bar, Jalan Goutama, Ubud. Daily
               classes now take place at Gayatri. Please check the venue for the next course with Iain.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <section aria-labelledby="who-title" className="section-tight border-t border-line">
-        <div className="container-site grid gap-12 md:grid-cols-2 md:gap-16">
-          <Reveal>
-            <h2 id="who-title" className="text-h3">
+      <section aria-label="Who should join, accommodation and meals" className="wrap">
+        <div className="hairline grid gap-12 border-t py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-4">
+            <h2 id="who-title" className="text-t3">
               Who should join
             </h2>
-            <div className="mt-4 space-y-3 text-ink-soft">
+            <div className="muted copy mt-5">
               <p>
-                This course is open to practitioners of all levels, including beginners. Everyone will gain insight and
-                input into their own personal practice, no matter what stage they are currently at.
+                This course is open to practitioners of all levels, including beginners. Everyone will gain insight and input
+                into their own personal practice, no matter what stage they are currently at.
               </p>
               <p>
                 The course requires a significant investment of time, awareness and energy. If you are interested, please
@@ -141,19 +141,19 @@ export default async function ImmersionCoursePage() {
               </p>
               <p>
                 A basic understanding of how to practice Mysore style in the traditional Ashtanga Vinyasa system is
-                recommended. Those with no experience in the Ashtanga system who are very keen to join, should contact Iain
-                to discuss their options. As with all Ashtanga practice, individual guidance will be given to all levels,
-                from beginner to very experienced.
+                recommended. Those with no experience in the Ashtanga system who are very keen to join, should contact Iain to
+                discuss their options. As with all Ashtanga practice, individual guidance will be given to all levels, from
+                beginner to very experienced.
               </p>
             </div>
           </Reveal>
-          <Reveal>
-            <h2 className="text-h3">Accommodation and meals</h2>
-            <div className="mt-4 space-y-3 text-ink-soft">
+          <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
+            <h2 className="text-t3">Accommodation and meals</h2>
+            <div className="muted copy mt-5">
               <p>
-                This is a non-residential course. Participants are responsible for finding their own accommodation in
-                Ubud. There are a variety of options to suit all budgets and styles. See the{" "}
-                <Link href="/resources#accommodation" className="link-quiet text-ink">
+                This is a non-residential course. Participants are responsible for finding their own accommodation in Ubud.
+                There are a variety of options to suit all budgets and styles. See the{" "}
+                <Link href="/resources#accommodation" className="text-ink">
                   Ubud accommodation notes
                 </Link>
                 .
@@ -168,20 +168,13 @@ export default async function ImmersionCoursePage() {
         </div>
       </section>
 
-      <section aria-labelledby="tuition-title" className="section bg-paper-deep/60">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
+      <section aria-labelledby="tuition-title" className="tone-stone">
+        <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHeading
-              id="tuition-title"
-              kicker="Indonesian rupiah"
-              title="Tuition"
-              intro={<p>Deposit with registration: rp 2 650 000</p>}
-            />
-            <p className="mt-6 text-small text-ink-soft">
-              Prices as last published. Please confirm current tuition with Iain when you register.
-            </p>
+            <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />
+            <p className="muted mt-6 text-fine">Prices as last published. Please confirm current tuition with Iain when you register.</p>
           </div>
-          <div className="grid gap-12 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          <Reveal className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:col-start-6">
             <FeeTable
               caption="4 weeks"
               rows={[
@@ -198,24 +191,24 @@ export default async function ImmersionCoursePage() {
                 { label: "Early registration, regular students*", fee: "rp 7 500 000", emphasis: true },
               ]}
             />
-            <p className="text-small text-ink-soft sm:col-span-2">
-              *Regular students must purchase at least two additional months of Mysore practice with Iain to qualify for
-              the special price.
+            <p className="muted text-fine sm:col-span-2">
+              *Regular students must purchase at least two additional months of Mysore practice with Iain to qualify for the
+              special price.
             </p>
             <div className="sm:col-span-2">
               <RegisterLinks course={course} />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <CtaBand
+      <Closing
         title="Interested in the next Immersion?"
         primary={{ href: mailto(site.email, `${course.title}: next dates`), label: "Ask Iain about dates" }}
         secondary={{ href: "/ashtanga-pranayama-course", label: "Breath, Bandha & Pranayama" }}
       >
         <p>The newsletter carries Iain’s teaching schedule, or you can write to him directly.</p>
-      </CtaBand>
+      </Closing>
     </>
   );
 }

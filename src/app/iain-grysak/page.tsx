@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Gallery } from "@/components/media/Gallery";
-import { Reveal } from "@/components/motion/Reveal";
-import { CtaBand } from "@/components/ui/blocks";
-import { SectionHeading } from "@/components/ui/headings";
+import { Gallery, type GalleryImage } from "@/components/media/Gallery";
+import { Reveal } from "@/components/motion/Motion";
 import { Photo } from "@/components/ui/Photo";
+import { Closing, PageIntro, SectionTitle } from "@/components/ui/sections";
 import { wpImage } from "@/lib/images";
 import { site } from "@/lib/site";
 
@@ -86,55 +85,51 @@ const milestones: Milestone[] = [
   },
 ];
 
-const asanas = [
-  ["2020/03/Upward-Dog.jpg", "Urdhva Mukha Svanasana (upward dog)"],
-  ["2020/03/Mayurasana.jpg", "Mayurasana"],
-  ["2020/03/Natarajasana.jpg", "Natarajasana on a summit above the clouds"],
-  ["2020/03/Koundinyasana.jpg", "Koundinyasana"],
-  ["2020/03/Padmasana-inhlae.jpg", "Padmasana, inhaling"],
-  ["2020/03/Tittibhasana.jpg", "Tittibhasana"],
-  ["2020/03/Yukon_Valley.jpg", "A Yukon valley"],
-  ["2020/03/Kapilasana.jpg", "Kapilasana"],
-].map(([path, alt]) => ({ ...wpImage(path), alt }));
+/** Mosaic order: features and tall tiles are placed so the 4-column grid closes with no holes. */
+const asanas: GalleryImage[] = (
+  [
+    ["2020/03/Koundinyasana.jpg", "Koundinyasana", "feature"],
+    ["2020/05/Sayanasana.jpg", "Sayanasana", "tall"],
+    ["2020/03/Upward-Dog.jpg", "Urdhva Mukha Svanasana (upward dog)"],
+    ["2020/03/Mayurasana.jpg", "Mayurasana"],
+    ["2020/05/Purna-Matsyendrasana.jpg", "Purna Matsyendrasana"],
+    ["2020/03/Tittibhasana.jpg", "Tittibhasana", "tall"],
+    ["2020/03/Yukon_Valley.jpg", "A Yukon valley", "feature"],
+    ["2020/03/Kapilasana.jpg", "Kapilasana"],
+  ] as [string, string, GalleryImage["span"]?][]
+).map(([path, alt, span]) => ({ ...wpImage(path), alt, span }));
 
 export default function IainGrysakPage() {
   return (
     <>
-      <header className="container-site grid gap-10 pt-14 pb-16 sm:pt-20 lg:grid-cols-12 lg:items-end lg:pt-24">
-        <div className="lg:col-span-7">
-          <p className="label mb-6 text-ochre">Teacher · Sharath Yoga Center Level 2 Authorized</p>
-          <h1 className="text-display text-forest">Iain Grysak</h1>
-          <p className="mt-8 max-w-[52ch] text-lede text-ink-soft">
+      <PageIntro
+        eyebrow="Sharath Yoga Center Level 2 Authorized"
+        title="Iain Grysak"
+        lede={
+          <p>
             It’s difficult to pinpoint where my true yoga journey began, but to choose an arbitrary place to begin
             describing my yoga experiences; I am a 44 year old Canadian who has been practicing asana based yoga for 21
             years and teaching for 20 years.
           </p>
-        </div>
-        <div className="lg:col-span-4 lg:col-start-9">
-          <Photo
-            src="2020/03/iain-1.jpg"
-            alt="Iain Grysak in a seated twist on a rocky summit, clouds and mountains below"
-            ratio="4 / 5"
-            position="60% 50%"
-            sizes="(min-width: 1024px) 30vw, 100vw"
-            preload
-          />
-        </div>
-      </header>
+        }
+        image={{ src: "2020/03/Padmasana-inhlae.jpg", alt: "Iain Grysak seated in Padmasana, inhaling", position: "50% 45%" }}
+      />
 
-      <section aria-labelledby="approach-title" className="section-tight border-t border-line">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
-          <h2 id="approach-title" className="label text-ochre lg:col-span-3">
+      <section aria-labelledby="approach-title" className="wrap block-y">
+        <Reveal className="mx-auto max-w-[44rem]">
+          <h2 id="approach-title" className="text-t2 text-center">
             Practice & teaching
           </h2>
-          <div className="prose-essay max-w-[64ch] lg:col-span-8 lg:col-start-5">
+          <div className="rich mt-12 [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">
             <p>
               My present yoga teaching mirrors my practice of the traditional Ashtanga method. I teach the Mysore style
-              method, because my own experience is that this is what really works. Long term Mysore style practice is the
-              only way to truly experience the unfolding of this method in the body, mind and nervous system in a
-              sustainable and fully integrated way. I do also enjoy verbally teaching the subtleties of the practice in
-              guided classes and workshops and I do offer these types of classes and courses which are intended to
-              supplement a long term Mysore style practice.
+              method, because my own experience is that this is what really works.
+            </p>
+            <p>
+              Long term Mysore style practice is the only way to truly experience the unfolding of this method in the body,
+              mind and nervous system in a sustainable and fully integrated way. I do also enjoy verbally teaching the
+              subtleties of the practice in guided classes and workshops and I do offer these types of classes and courses
+              which are intended to supplement a long term Mysore style practice.
             </p>
             <p>
               My approach is one that emphasizes alignment, meditative focus and self-exploration via the Ashtanga
@@ -148,39 +143,38 @@ export default function IainGrysakPage() {
               I am also a long-term meditator in the Vipassana technique. I have sat over 20 meditation retreats and
               annually sit a longer retreat of 30-60 days. Although I don’t give formal meditation instruction in my yoga
               courses, the deeper process of penetration into the nature of reality via self-observation encompasses
-              everything I do in life, including the practice and teaching of yoga asana and breathing. For me, yoga is
-              just another tool in this process. Yoga is about truly and honestly encountering oneself with the intention
-              of self-understanding and self-evolution.
+              everything I do in life, including the practice and teaching of yoga asana and breathing. For me, yoga is just
+              another tool in this process. Yoga is about truly and honestly encountering oneself with the intention of
+              self-understanding and self-evolution.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
-      <section aria-labelledby="journey-title" className="section bg-paper-deep/60">
-        <div className="container-site">
-          <SectionHeading id="journey-title" kicker="1998 – 2016" title="A path through practice" />
-          <ol className="mt-16">
-            {milestones.map((m, i) => (
-              <li key={m.year} className="grid gap-6 border-t border-line-strong py-12 md:grid-cols-12 md:gap-10 md:py-16">
-                <p className="font-display text-[3.5rem] leading-none text-ochre md:col-span-2 md:text-[4.5rem]">
-                  <span className="sr-only">Year </span>
-                  {m.year}
-                </p>
-                <Reveal className={m.image ? "md:col-span-5 md:col-start-4" : "md:col-span-7 md:col-start-4"}>
-                  <h3 className="text-h3">{m.title}</h3>
-                  <div className="mt-5 space-y-4 text-ink-soft">
+      <section aria-labelledby="journey-title" className="tone-stone">
+        <div className="wrap block-y">
+          <SectionTitle id="journey-title" eyebrow="1998 – 2016" title="A path through practice" />
+          <ol className="hairline mt-16 border-t">
+            {milestones.map((m) => (
+              <li key={m.year} className="hairline grid gap-8 border-b py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
+                <Reveal className="lg:col-span-2">
+                  <p className="font-display text-t1 text-sindoor">
+                    <span className="sr-only">Year </span>
+                    {m.year}
+                  </p>
+                </Reveal>
+                <Reveal className={m.image ? "lg:col-span-5" : "lg:col-span-7"} delay={0.05}>
+                  <h3 className="text-t3">{m.title}</h3>
+                  <div className="muted mt-5 space-y-4">
                     {m.body.map((p, j) => (
                       <p key={j}>{p}</p>
                     ))}
                   </div>
                 </Reveal>
                 {m.image && (
-                  <Reveal
-                    variant="image"
-                    className={`md:col-span-4 md:col-start-9 ${i % 2 ? "md:mt-16" : ""}`}
-                  >
-                    <Photo src={m.image.path} alt={m.image.alt} sizes="(min-width: 768px) 30vw, 100vw" />
-                  </Reveal>
+                  <div className="lg:col-span-4 lg:col-start-9">
+                    <Photo src={m.image.path} alt={m.image.alt} sizes="(min-width: 1440px) 420px, (min-width: 1024px) 30vw, 100vw" />
+                  </div>
                 )}
               </li>
             ))}
@@ -188,56 +182,58 @@ export default function IainGrysakPage() {
         </div>
       </section>
 
-      <section id="teachingstyle" aria-labelledby="teaching-title" className="section">
-        <div className="container-site grid gap-12 lg:grid-cols-12">
+      <section id="teachingstyle" aria-labelledby="teaching-title" className="tone-night">
+        <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionHeading id="teaching-title" kicker="How Iain teaches" title="About Ashtanga Yoga as I practice and teach it" />
+            <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
+              <SectionTitle id="teaching-title" eyebrow="How Iain teaches" title="About Ashtanga Yoga as I practice and teach it" />
+            </div>
           </div>
-          <div className="prose-essay max-w-[64ch] lg:col-span-7 lg:col-start-6">
+          <Reveal className="rich muted lg:col-span-7 lg:col-start-6">
             <p>
-              The Sanskrit term Ashtanga means eight (ashto) limbs (anga) and is claimed to have been codified by the
-              ancient sage Patanjali around 2,500 years ago in the classic text, The Yoga Sutras. Here, Patanjali outlined
-              the eight limbs of yogic practice: Yama (ethical principles), Niyama (spiritual attitudes), Asana (postures),
-              Pranayama (breath expansion and harnessing), Pratyahara (inward gazing), Dharana (concentration), Dhyana
-              (meditation) and Samadhi (meditative absorption). Each of these practices, when used as tools to encounter
-              and develop relationship with one’s own accumulated patterns of reactive habits, can be a great aid on the
-              path to inner freedom.
+              The Sanskrit term Ashtanga means eight (ashto) limbs (anga) and is claimed to have been codified by the ancient
+              sage Patanjali around 2,500 years ago in the classic text, The Yoga Sutras. Here, Patanjali outlined the eight
+              limbs of yogic practice: Yama (ethical principles), Niyama (spiritual attitudes), Asana (postures), Pranayama
+              (breath expansion and harnessing), Pratyahara (inward gazing), Dharana (concentration), Dhyana (meditation)
+              and Samadhi (meditative absorption). Each of these practices, when used as tools to encounter and develop
+              relationship with one’s own accumulated patterns of reactive habits, can be a great aid on the path to inner
+              freedom.
             </p>
             <p>
-              Ashtanga Yoga, as taught by Sri K Pattabhi Jois of Mysore, India for 70 years, is an asana-based practice
-              that coordinates deep breathing with flowing movements into and out of bodily postures in a particular
-              sequence. When body, breath and mind are all aligned correctly in these movements, bandha (a dynamic balance
-              of opposing forces) and meditative focus are experienced, and a very deep internal transformation occurs.
-              There are six sequences or series in the Ashtanga system which gradually take one on a progressive journey
-              of restructuring of the body, nervous system and mind.
+              Ashtanga Yoga, as taught by Sri K Pattabhi Jois of Mysore, India for 70 years, is an asana-based practice that
+              coordinates deep breathing with flowing movements into and out of bodily postures in a particular sequence.
+              When body, breath and mind are all aligned correctly in these movements, bandha (a dynamic balance of opposing
+              forces) and meditative focus are experienced, and a very deep internal transformation occurs. There are six
+              sequences or series in the Ashtanga system which gradually take one on a progressive journey of restructuring
+              of the body, nervous system and mind.
             </p>
             <p>
               With long term practice, strength and flexibility are developed and internal blockages, which contribute to
-              chronic physical and mental tensions, are gradually removed. One becomes more centered, aligned and balanced
-              at all levels of being and one’s relationship with oneself and the world becomes much deeper, authentic and
+              chronic physical and mental tensions, are gradually removed. One becomes more centered, aligned and balanced at
+              all levels of being and one’s relationship with oneself and the world becomes much deeper, authentic and
               functional.
             </p>
             <p>
               I teach the sequences of Ashtanga in accordance with the standard being taught by Sharath Jois in Mysore,
               India. I am dedicated to the traditional system, but also careful to place the well being of the individual
-              above the physical dogma and ideology of the system. I have years of experience in working with
-              practitioners who have various types of injuries, health conditions, or start the practice later in life
-              and I make this practice accessible to people of all ages and states of health.
+              above the physical dogma and ideology of the system. I have years of experience in working with practitioners
+              who have various types of injuries, health conditions, or start the practice later in life and I make this
+              practice accessible to people of all ages and states of health.
             </p>
-          </div>
-        </div>
-        <div className="container-site mt-20">
-          <Gallery images={asanas} label="Photographs of Iain’s practice" layout="masonry" />
+          </Reveal>
         </div>
       </section>
 
-      <CtaBand
+      <Gallery images={asanas} label="Photographs of Iain’s practice" mosaic />
+
+      <Closing
+        tone="stone"
         title="Practice with Iain in Ubud"
         primary={{ href: "/morning-class-schedule", label: "Schedule & tuition" }}
         secondary={{ href: `mailto:${site.email}`, label: "Email Iain" }}
       >
         <p>Daily Mysore style practice at Gayatri, Sunday to Thursday, with led primary on Fridays.</p>
-      </CtaBand>
+      </Closing>
     </>
   );
 }

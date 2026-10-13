@@ -27,69 +27,49 @@ export const site = {
 
 export type NavLink = { label: string; href: string; description?: string };
 export type NavGroup = { label: string; items: NavLink[] };
-export type NavEntry = NavLink | NavGroup;
-
-export const isGroup = (entry: NavEntry): entry is NavGroup => "items" in entry;
-
 /**
- * Primary navigation. Labels describe destinations rather than mirroring the old
- * all-caps menu; the old "IAIN" duplicate entry is folded into Teachers.
+ * Groups shown in the full-screen site menu. Descriptions are not shown; the
+ * menu is a plain index so every destination is one tap away.
  */
-export const primaryNav: NavEntry[] = [
+export const menuGroups: NavGroup[] = [
   {
-    label: "Mysore practice",
+    label: "Practice",
     items: [
-      {
-        label: "Morning Mysore practice",
-        href: "/morning-mysore-practice",
-        description: "How the method works, why daily practice, and guidelines",
-      },
-      {
-        label: "Schedule & tuition",
-        href: "/morning-class-schedule",
-        description: "Class times, moon days, fees and your first day",
-      },
+      { label: "Morning Mysore practice", href: "/morning-mysore-practice" },
+      { label: "Schedule & tuition", href: "/morning-class-schedule" },
     ],
   },
   {
     label: "Courses",
     items: [
-      {
-        label: "Breath, Bandha & Pranayama",
-        href: "/ashtanga-pranayama-course",
-        description: "One or two weeks of breath, bandha and pranayama",
-      },
-      {
-        label: "Ashtanga Immersion",
-        href: "/ashtanga-immersion-course",
-        description: "Two or four weeks of practice, pranayama and discussion",
-      },
+      { label: "Breath, Bandha & Pranayama", href: "/ashtanga-pranayama-course" },
+      { label: "Ashtanga Immersion", href: "/ashtanga-immersion-course" },
     ],
   },
   {
     label: "Teachers",
     items: [
-      { label: "Iain Grysak", href: "/iain-grysak", description: "Practising since 2003, teaching since 1999" },
-      { label: "Allen Enrique", href: "/allen-enrique", description: "Level 2 Authorized, practising since 2005" },
+      { label: "Iain Grysak", href: "/iain-grysak" },
+      { label: "Allen Enrique", href: "/allen-enrique" },
     ],
   },
-  { label: "Writing", href: "/writing" },
   {
-    label: "Media",
+    label: "Read & watch",
     items: [
-      { label: "Practice videos", href: "/practice-videos", description: "Unedited footage of real practice" },
-      {
-        label: "Instructional videos",
-        href: "/instructional-videos",
-        description: "Posture demonstrations and mini workshops",
-      },
-      { label: "Asanas and more", href: "/asanas-and-more", description: "Photographs of practice and landscape" },
+      { label: "Writing", href: "/writing" },
+      { label: "Practice videos", href: "/practice-videos" },
+      { label: "Instructional videos", href: "/instructional-videos" },
+      { label: "Asanas and more", href: "/asanas-and-more" },
     ],
   },
-  { label: "Resources", href: "/resources" },
+  {
+    label: "Visit",
+    items: [
+      { label: "Resources & Ubud guide", href: "/resources" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
-
-export const contactLink: NavLink = { label: "Contact", href: "/contact" };
 
 export const footerNav: NavGroup[] = [
   {

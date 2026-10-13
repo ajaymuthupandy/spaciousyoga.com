@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Gallery } from "@/components/media/Gallery";
-import { PageHeader } from "@/components/ui/headings";
+import { Gallery, type GalleryImage } from "@/components/media/Gallery";
+import { PageIntro } from "@/components/ui/sections";
 import { wpImage } from "@/lib/images";
 
 export const metadata: Metadata = {
@@ -9,53 +9,58 @@ export const metadata: Metadata = {
   alternates: { canonical: "/asanas-and-more" },
 };
 
-/** Alt text is derived from the posture or place named in each original file name. */
-const photos: [string, string][] = [
-  ["Eka-Pada-Viparita-Dandasana", "Eka Pada Viparita Dandasana"],
+/**
+ * Alt text is derived from the posture or place named in each original file name.
+ * Portrait photographs take tall tiles and three landscapes take feature tiles;
+ * the order is set so the 4-column (and 2-column) mosaic closes with no holes:
+ * 24 single + 4 tall × 2 + 3 feature × 4 = 44 cells = 11 full rows of 4.
+ */
+const photos: [string, string, GalleryImage["span"]?][] = [
+  ["Eka-Pada-Viparita-Dandasana", "Eka Pada Viparita Dandasana", "feature"],
   ["Yukon_Mountainscape_7", "Yukon mountainscape"],
   ["Eka-Pada-Koundinyasana-Behind", "Eka Pada Koundinyasana, from behind"],
   ["Yukon_Mountainscape_3", "Yukon mountainscape"],
   ["Kapilasana-Indoor", "Kapilasana, indoors"],
+  ["Padangusthasana", "Padangusthasana", "tall"],
   ["Yukon_Mountainscape_1", "Yukon mountainscape"],
   ["Koundinyasana-Front", "Koundinyasana, from the front"],
   ["Yukon_River_1", "The Yukon River"],
   ["Marichyasana-A", "Marichyasana A"],
   ["Tombstonevalley", "Tombstone valley, Yukon"],
   ["Mulabandhasana-Indoor", "Mulabandhasana, indoors"],
-  ["nature_uluwatu_bali_", "Coastline at Uluwatu, Bali"],
-  ["Padangusthasana", "Padangusthasana"],
+  ["nature_uluwatu_bali_", "Coastline at Uluwatu, Bali", "feature"],
+  ["Pungu-Kukutasana", "Pungu Kukkutasana", "tall"],
   ["Prasarita-Padottanasana-D", "Prasarita Padottanasana D"],
-  ["Pungu-Kukutasana", "Pungu Kukkutasana"],
   ["Yukon_Valley", "A Yukon valley"],
-  ["Yukon_Wild_Blueberries", "Wild blueberries in the Yukon"],
   ["Purna-Matsyendrasana", "Purna Matsyendrasana"],
   ["Rajakapotasana", "Rajakapotasana"],
+  ["Sayanasana", "Sayanasana", "tall"],
   ["Samuel-glacier-1", "Samuel glacier"],
-  ["Sayanasana", "Sayanasana"],
+  ["Yukon_Wild_Blueberries", "Wild blueberries in the Yukon"],
   ["Yukon_Wild_Mushroom", "A wild mushroom in the Yukon"],
   ["Yukon_Mountainscape_6", "Yukon mountainscape"],
+  ["Viranchyasana", "Viranchyasana", "tall"],
+  ["Yukon_Emerald_Lake", "Emerald Lake, Yukon", "feature"],
   ["Urdhva-Mukha-Svanasana-Indoor", "Urdhva Mukha Svanasana, indoors"],
-  ["Yukon_Emerald_Lake", "Emerald Lake, Yukon"],
   ["Vashisthasana", "Vasisthasana"],
   ["Yukon_Snowscape_1", "Yukon snowscape"],
   ["Yukon_Mountainscape_2", "Yukon mountainscape"],
-  ["Viranchyasana", "Viranchyasana"],
   ["Yukon_Mountainscape_4", "Yukon mountainscape"],
   ["shroom", "A mushroom on the forest floor"],
 ];
 
-const images = photos.map(([file, alt]) => ({ ...wpImage(`2020/05/${file}.jpg`), alt }));
+const images = photos.map(([file, alt, span]) => ({ ...wpImage(`2020/05/${file}.jpg`), alt, span }));
 
 export default function AsanasAndMorePage() {
   return (
     <>
-      <PageHeader
-        kicker="Media"
+      <PageIntro
+        eyebrow="Media"
         title="Asanas and more…"
         lede="Postures from the Ashtanga series, alongside the landscapes of the Yukon and Bali. Select a photograph to see it larger."
       />
-      <div className="container-site pb-24">
-        <Gallery images={images} label="Photographs of asanas and landscapes" />
+      <div className="wrap block-y-sm">
+        <Gallery images={images} label="Photographs of asanas and landscapes" mosaic />
       </div>
     </>
   );

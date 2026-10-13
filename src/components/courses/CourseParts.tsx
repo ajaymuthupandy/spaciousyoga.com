@@ -1,83 +1,91 @@
 import type { ReactNode } from "react";
-import { SectionHeading } from "@/components/ui/headings";
-import { MailIcon } from "@/components/ui/icons";
-import { ArrowLink } from "@/components/ui/links";
+import { Reveal } from "@/components/motion/Motion";
+import { CtaLink } from "@/components/ui/links";
 import { Photo } from "@/components/ui/Photo";
+import { SectionTitle } from "@/components/ui/sections";
 import { upcomingOptions, type Course } from "@/content/courses";
 import { mailto, site } from "@/lib/site";
 
-export function CourseHero({
+/** Course opening: full-bleed photograph, title, and the dates with the way to register. */
+export function CourseIntro({
   course,
   today,
   image,
-  children,
 }: {
   course: Course;
   today: string;
   image: { src: string; alt: string; position?: string };
-  children: ReactNode;
 }) {
   const upcoming = upcomingOptions(course, today);
   return (
-    <header className="container-site grid gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-12 lg:pt-24">
-      <div className="lg:col-span-7">
-        <p className="label mb-6 text-ochre">Special course · {course.length}</p>
-        <h1 className="text-h1 max-w-[16ch] text-forest">{course.title}</h1>
-        <p className="mt-5 font-display text-[1.375rem] leading-snug italic text-ink-soft">{course.subtitle}</p>
-        <div className="prose-essay mt-10 max-w-[62ch]">{children}</div>
+    <header className="split split-right split-intro tone-stone">
+      <div className="split-media">
+        <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
-      <aside aria-label="Course dates and registration" className="lg:col-span-4 lg:col-start-9">
-        <Photo
-          src={image.src}
-          alt={image.alt}
-          ratio="4 / 5"
-          position={image.position}
-          sizes="(min-width: 1024px) 30vw, 100vw"
-          preload
-          className="hidden lg:block"
-        />
-        <div className="border border-line-strong bg-paper-raised p-6 lg:-mt-16 lg:ml-8 lg:relative">
-          <p className="label text-ink-soft">Next session and course dates</p>
-          {upcoming.length ? (
-            <ul className="mt-3 space-y-2">
-              {upcoming.map((o) => (
-                <li key={o.label}>
-                  <span className="block font-display text-[1.375rem] leading-tight">{o.dates}</span>
-                  <span className="text-small text-ink-soft">{o.label}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-3 font-display text-[1.375rem]">To be announced</p>
-          )}
-          <a
-            href={mailto(site.email, `${course.title}: registration`)}
-            className="mt-6 flex min-h-12 items-center justify-center gap-3 bg-forest px-5 font-semibold text-on-forest transition-colors hover:bg-forest-deep"
-          >
-            <MailIcon />
+      <div className="split-text">
+        <p className="eyebrow rise mb-8">Special course, {course.length}</p>
+        <h1 className="rise text-t2 max-w-[16ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
+          {course.title}
+        </h1>
+        <p className="rise muted mt-5 max-w-[42ch] text-intro" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
+          {course.subtitle}
+        </p>
+        <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
+          <a href={mailto(site.email, `${course.title}: registration`)} className="btn btn-solid max-sm:w-full">
             Email Iain to register
           </a>
-          <p className="mt-3 text-small text-ink-soft">
-            Registration is by email: <span className="break-all">{site.email}</span>
-          </p>
+          <span className="muted text-fine break-all">{site.email}</span>
         </div>
-      </aside>
+
+        <dl className="rise hairline mt-10 border-t" style={{ "--rise-delay": "300ms" } as React.CSSProperties}>
+          <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <dt className="muted text-fine sm:pt-0.5">Next course dates</dt>
+            <dd>
+              {upcoming.length ? (
+                <ul className="space-y-1">
+                  {upcoming.map((o) => (
+                    <li key={o.label} className="tabular-nums">
+                      <span className="font-medium">{o.dates}</span> <span className="muted">({o.label.toLowerCase()})</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <span className="font-medium">To be announced</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
     </header>
+  );
+}
+
+/** The course description, set as a single centred reading column. */
+export function CourseAbout({ children }: { children: ReactNode }) {
+  return (
+    <section aria-labelledby="about-title" className="wrap block-y">
+      <Reveal className="mx-auto max-w-[44rem]">
+        <h2 id="about-title" className="text-t2 text-center">
+          About the course
+        </h2>
+        <div className="rich mt-12 [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">{children}</div>
+      </Reveal>
+    </section>
   );
 }
 
 export function SessionPair({ sessions }: { sessions: { title: string; meta: string; body: ReactNode }[] }) {
   return (
-    <section aria-labelledby="sessions-title" className="section bg-paper-deep/60">
-      <div className="container-site">
-        <SectionHeading id="sessions-title" kicker="How the days run" title="Sessions" />
-        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+    <section aria-labelledby="sessions-title" className="tone-night">
+      <div className="wrap block-y">
+        <SectionTitle id="sessions-title" title="How the days run" />
+        <div className="mt-16 grid gap-14 md:grid-cols-2 md:gap-8">
           {sessions.map((s) => (
-            <article key={s.title} className="border-t-2 border-forest pt-6">
-              <h3 className="text-h3">{s.title}</h3>
-              <p className="label mt-3 text-ochre">{s.meta}</p>
-              <div className="mt-5 space-y-4 text-ink-soft">{s.body}</div>
-            </article>
+            <Reveal as="article" key={s.title} className="hairline border-t pt-8 md:pr-8">
+              <h3 className="text-t3">{s.title}</h3>
+              <p className="mt-3 text-fine text-sindoor-light">{s.meta}</p>
+              <div className="muted copy mt-6">{s.body}</div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -94,22 +102,22 @@ export function WeeklyTimetable({
 }) {
   return (
     <div>
-      <div className="grid gap-10 sm:grid-cols-2">
+      <div className="grid gap-12 sm:grid-cols-2 sm:gap-8">
         {groups.map((g) => (
           <div key={g.title}>
-            <h3 className="font-sans text-[1.0625rem] font-semibold">{g.title}</h3>
-            <dl className="mt-4 border-t border-line">
+            <h3 className="font-sans text-copy font-medium">{g.title}</h3>
+            <dl className="hairline mt-4 border-t">
               {g.rows.map((r) => (
-                <div key={r.days + r.time} className="border-b border-line py-4">
-                  <dt className="text-small text-ink-soft">{r.days}</dt>
-                  <dd className="mt-1 font-display text-[1.25rem] leading-snug">{r.time}</dd>
+                <div key={r.days + r.time} className="hairline border-b py-5">
+                  <dt className="muted text-fine">{r.days}</dt>
+                  <dd className="mt-1 text-[1.125rem] leading-snug font-medium tabular-nums">{r.time}</dd>
                 </div>
               ))}
             </dl>
           </div>
         ))}
       </div>
-      {footnote && <div className="mt-6 text-small text-ink-soft">{footnote}</div>}
+      {footnote && <div className="muted mt-6 text-fine">{footnote}</div>}
     </div>
   );
 }
@@ -117,14 +125,14 @@ export function WeeklyTimetable({
 export function FeeTable({ caption, rows }: { caption: string; rows: { label: string; fee: string; emphasis?: boolean }[] }) {
   return (
     <table className="w-full border-collapse text-left">
-      <caption className="pb-3 text-left font-sans text-[1.0625rem] font-semibold">{caption}</caption>
+      <caption className="pb-4 text-left font-sans text-copy font-medium">{caption}</caption>
       <tbody>
         {rows.map((r) => (
-          <tr key={r.label} className="border-t border-line last:border-b">
-            <th scope="row" className="py-4 pr-4 align-baseline font-normal text-ink-soft">
+          <tr key={r.label} className="hairline border-t last:border-b">
+            <th scope="row" className="muted py-5 pr-4 align-baseline font-normal">
               {r.label}
             </th>
-            <td className={`py-4 text-right align-baseline font-display whitespace-nowrap ${r.emphasis ? "text-[1.5rem] text-forest" : "text-[1.25rem]"}`}>
+            <td className={`py-5 text-right align-baseline text-[1.125rem] whitespace-nowrap tabular-nums ${r.emphasis ? "font-semibold text-sindoor" : "font-medium"}`}>
               {r.fee}
             </td>
           </tr>
@@ -136,9 +144,9 @@ export function FeeTable({ caption, rows }: { caption: string; rows: { label: st
 
 export function RegisterLinks({ course }: { course: Course }) {
   return (
-    <div className="flex flex-wrap gap-x-8">
-      <ArrowLink href={mailto(site.email, `${course.title}: registration`)}>Email Iain to register</ArrowLink>
-      <ArrowLink href="/contact">Contact Iain with any questions</ArrowLink>
+    <div className="flex flex-wrap gap-x-10">
+      <CtaLink href={mailto(site.email, `${course.title}: registration`)}>Email Iain to register</CtaLink>
+      <CtaLink href="/contact">Contact Iain with any questions</CtaLink>
     </div>
   );
 }

@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { YouTube } from "@/components/media/YouTube";
-import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
-import { ArrowLink } from "@/components/ui/links";
-import { Photo } from "@/components/ui/Photo";
-import { hasImage } from "@/lib/images";
+import { CtaLink } from "@/components/ui/links";
+import { hasImage, wpImage } from "@/lib/images";
 import { formatDate, getAdjacentPosts, getAllPosts, getPost, type ContentBlock } from "@/lib/posts";
 import { site } from "@/lib/site";
 
@@ -33,23 +32,40 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   };
 }
 
-function Block({ block }: { block: ContentBlock }) {
+/** Photograph shown whole at its own proportions, never taller than most of the screen. */
+function EssayImage({ src, alt, sizes, preload = false }: { src: string; alt: string; sizes: string; preload?: boolean }) {
+  const img = wpImage(src);
+  return (
+    <Image
+      src={img.src}
+      alt={alt}
+      width={img.width}
+      height={img.height}
+      sizes={sizes}
+      preload={preload}
+      className="mx-auto block h-auto max-h-[80vh] w-auto max-w-full bg-stone"
+    />
+  );
+}
+
+function Block({ block, promote }: { block: ContentBlock; promote: boolean }) {
   switch (block.type) {
     case "html":
       // Post HTML was reduced to a small tag whitelist by scripts/import-wordpress.py.
-      return <div className="prose-essay" dangerouslySetInnerHTML={{ __html: block.html }} />;
+      // Essays without any h2 use h3 for their sections; promote them so headings don't skip a level.
+      return <div className="rich" dangerouslySetInnerHTML={{ __html: promote ? block.html.replace(/<(\/?)h3([ >])/g, "<$1h2$2") : block.html }} />;
     case "youtube":
       return (
-        <figure className="my-10 lg:-mr-24">
-          <YouTube id={block.id} title={block.title && block.title !== "YouTube video player" ? block.title : "Video"} sizes="(min-width: 1024px) 760px, 100vw" />
+        <figure className="my-12">
+          <YouTube id={block.id} title={block.title && block.title !== "YouTube video player" ? block.title : "Video"} sizes="(min-width: 768px) 704px, 100vw" />
         </figure>
       );
     case "image":
       if (!hasImage(block.src)) return null;
       return (
-        <figure className="my-10">
-          <Photo src={block.src} alt={block.alt || block.caption || ""} sizes="(min-width: 768px) 720px, 100vw" className="mx-auto max-h-[80vh] w-auto object-contain" />
-          {block.caption && <figcaption className="mt-3 text-small text-ink-soft">{block.caption}</figcaption>}
+        <figure className="my-12">
+          <EssayImage src={block.src} alt={block.alt || block.caption || ""} sizes="(min-width: 768px) 704px, 100vw" />
+          {block.caption && <figcaption className="muted mt-3 text-center text-fine">{block.caption}</figcaption>}
         </figure>
       );
   }
@@ -86,85 +102,86 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
     ...(post.featuredImage ? { image: `${site.url}${post.featuredImage.src}` } : {}),
   };
 
+  const promoteHeadings = !post.blocks.some((b) => b.type === "html" && /<h2[ >]/.test(b.html));
+  const category = post.categories.filter((c) => c !== "Iain Grysak").slice(0, 2).join(", ") || "Essay";
+
   return (
     <article>
-      <header className="container-site pt-12 sm:pt-16 lg:pt-24">
-        <nav aria-label="Breadcrumb" className="mb-10">
-          <Link href="/writing" className="inline-flex min-h-11 items-center gap-2 text-small font-semibold text-ink-soft hover:text-ink">
-            <ArrowLeft size={16} /> Writing
+      <header className="wrap pt-[var(--space-block-sm)] text-center">
+        <nav aria-label="Breadcrumb" className="rise">
+          <Link href="/writing" className="muted inline-flex min-h-11 items-center text-fine font-medium">
+            <span className="link-line">Writing</span>
+            <span aria-hidden="true" className="mx-3">
+              /
+            </span>
+            <span>{category}</span>
           </Link>
         </nav>
-        <div className="max-w-5xl">
-          <p className="label text-ochre">
-            {post.categories.filter((c) => c !== "Iain Grysak").slice(0, 2).join(" · ") || "Essay"}
-          </p>
-          <h1 className="mt-5 text-h1 text-forest">{post.displayTitle}</h1>
-          <p className="mt-8 text-ink-soft">
-            {post.byline ? <span className="font-semibold text-ink">By {author}</span> : null}
-            {post.byline && <span aria-hidden="true"> · </span>}
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span aria-hidden="true"> · </span>
-            {post.readingMinutes} min read
-          </p>
-        </div>
+        <h1 className="rise text-t1 mx-auto mt-8 max-w-[20ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
+          {post.displayTitle}
+        </h1>
+        <p className="rise muted mt-8 text-fine" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
+          {post.byline ? <span className="font-medium text-ink">By {author}</span> : null}
+          {post.byline && (
+            <span aria-hidden="true" className="mx-2">
+              /
+            </span>
+          )}
+          <time dateTime={post.date}>{formatDate(post.date)}</time>
+          <span aria-hidden="true" className="mx-2">
+            /
+          </span>
+          {post.readingMinutes} min read
+        </p>
       </header>
 
       {showFeatured && post.featuredImage && (
-        <div className="container-site mt-12">
-          <Photo
-            src={post.featuredImage.src}
-            alt={post.featuredImage.alt}
-            sizes="(min-width: 1408px) 1300px, 100vw"
-            preload
-            className="mx-auto max-h-[78vh] w-auto object-contain"
-          />
+        <div className="wrap mt-[var(--space-block-sm)]">
+          <EssayImage src={post.featuredImage.src} alt={post.featuredImage.alt} sizes="(min-width: 1440px) 1300px, 100vw" preload />
         </div>
       )}
 
-      <div className="container-site">
-        <div className="mx-auto max-w-[68ch] py-14 md:py-20 lg:ml-[16.666%]">
+      <div className="wrap">
+        <div className="mx-auto max-w-[44rem] py-[var(--space-block-sm)]">
           {post.blocks.map((block, i) => (
             <div key={i} className={i > 0 && block.type === "html" ? "mt-6" : ""}>
-              <Block block={block} />
+              <Block block={block} promote={promoteHeadings} />
             </div>
           ))}
         </div>
       </div>
 
-      <footer className="border-t border-line bg-paper-deep/60">
-        <div className="container-site section-tight grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="label text-ochre">Practice with Iain</p>
-            <p className="mt-4 font-display text-[1.625rem] leading-snug">
-              Daily Mysore style practice and special courses in Ubud, Bali.
-            </p>
-            <div className="mt-6 flex flex-col items-start">
-              <ArrowLink href="/morning-class-schedule">Schedule & tuition</ArrowLink>
-              <ArrowLink href="/ashtanga-pranayama-course">Breath, Bandha & Pranayama course</ArrowLink>
-            </div>
+      <footer>
+        <nav aria-label="More essays" className="tone-stone grid md:grid-cols-2">
+          {older ? (
+            <Link href={`/${older.slug}`} className="group hairline block border-b px-[var(--edge)] py-12 transition-colors duration-500 hover:bg-ink hover:text-canvas md:border-r md:border-b-0 md:py-16">
+              <span className="muted block text-fine transition-colors group-hover:text-canvas/70">Earlier essay</span>
+              <span className="mt-3 block max-w-[24ch] font-display text-t3">{older.displayTitle}</span>
+            </Link>
+          ) : (
+            <Link href="/writing" className="group hairline block border-b px-[var(--edge)] py-12 transition-colors duration-500 hover:bg-ink hover:text-canvas md:border-r md:border-b-0 md:py-16">
+              <span className="muted block text-fine transition-colors group-hover:text-canvas/70">Back to the index</span>
+              <span className="mt-3 block max-w-[24ch] font-display text-t3">All essays</span>
+            </Link>
+          )}
+          {newer ? (
+            <Link href={`/${newer.slug}`} className="group block px-[var(--edge)] py-12 transition-colors duration-500 hover:bg-ink hover:text-canvas md:py-16 md:text-right">
+              <span className="muted block text-fine transition-colors group-hover:text-canvas/70">Later essay</span>
+              <span className="mt-3 block max-w-[24ch] font-display text-t3 md:ml-auto">{newer.displayTitle}</span>
+            </Link>
+          ) : (
+            <Link href="/writing" className="group block px-[var(--edge)] py-12 transition-colors duration-500 hover:bg-ink hover:text-canvas md:py-16 md:text-right">
+              <span className="muted block text-fine transition-colors group-hover:text-canvas/70">Back to the index</span>
+              <span className="mt-3 block max-w-[24ch] font-display text-t3 md:ml-auto">All essays</span>
+            </Link>
+          )}
+        </nav>
+        <div className="wrap block-y-sm text-center">
+          <p className="font-display text-t2 mx-auto max-w-[22ch]">Daily Mysore style practice and special courses in Ubud, Bali.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-x-10">
+            <CtaLink href="/morning-class-schedule">Schedule & tuition</CtaLink>
+            <CtaLink href="/ashtanga-pranayama-course">Breath, Bandha & Pranayama course</CtaLink>
           </div>
-          <nav aria-label="More essays" className="grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
-            {older && (
-              <Link href={`/${older.slug}`} className="group block border-t border-line-strong pt-5">
-                <span className="flex items-center gap-2 text-small font-semibold text-ink-soft">
-                  <ArrowLeft size={16} /> Earlier essay
-                </span>
-                <span className="mt-2 block font-display text-[1.25rem] leading-snug group-hover:underline group-hover:underline-offset-4">
-                  {older.displayTitle}
-                </span>
-              </Link>
-            )}
-            {newer && (
-              <Link href={`/${newer.slug}`} className="group block border-t border-line-strong pt-5 sm:col-start-2 sm:text-right">
-                <span className="flex items-center gap-2 text-small font-semibold text-ink-soft sm:justify-end">
-                  Later essay <ArrowRight size={16} />
-                </span>
-                <span className="mt-2 block font-display text-[1.25rem] leading-snug group-hover:underline group-hover:underline-offset-4">
-                  {newer.displayTitle}
-                </span>
-              </Link>
-            )}
-          </nav>
         </div>
       </footer>
 

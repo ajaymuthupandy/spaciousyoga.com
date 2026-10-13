@@ -1,76 +1,67 @@
-# Spacious Yoga design system
+# Spacious Yoga design system (2026 redesign)
 
-Tokens are defined once in `src/app/globals.css` (`@theme`) and used through Tailwind utilities (`bg-forest`, `text-ink-soft`, `text-h2`, `ease-out-soft`, …).
+Tokens live in `src/app/globals.css` (`@theme`) and are used through Tailwind utilities (`bg-night`, `text-sindoor`, `text-t2`, `ease-glide`, …).
 
 ## Colour
 
-| Token | Value | Use | Contrast |
-| --- | --- | --- | --- |
-| `paper` | `#f4efe6` | Page background (warm limestone) | — |
-| `paper-deep` | `#e8dfcf` | Alternate section surface (used at 60% opacity) | — |
-| `paper-raised` | `#fbf8f2` | Inputs, dropdowns, callouts | — |
-| `ink` | `#17201b` | Primary text | 14.6:1 on paper |
-| `ink-soft` | `#4d564f` | Secondary text | 6.6:1 on paper |
-| `forest` | `#0f3a28` | Brand colour, primary buttons, focal bands (from logo `#004024`) | 11.1:1 on paper |
-| `forest-deep` | `#0a2a1d` | Footer, menu, lightbox | — |
-| `on-forest` / `on-forest-soft` | `#eee7d9` / `#b9c3b7` | Text on forest | 10.3:1 / 7.0:1 |
-| `ochre` | `#8f5a2b` | Accent: kickers, numerals, italic emphasis (from logo `#bf8c60`) | 5.0:1 on paper. **Not for small text on `paper-deep`** (4.3:1) |
-| `ochre-bright` | `#c99464` | Accent on forest | 4.8:1 on forest |
-| `line`, `line-strong`, `line-forest` | translucent ink / paper | Rules and borders | — |
-| `error` / `success` | `#9b2f1b` / `#23613a` | Form states (always paired with text) | 6.5:1 / 6.5:1 |
+Jungle green, rice-paper white and temple bronze: Bali's rice terraces and gilded shrines. (Token names `night` and `sindoor` are kept from the original black-and-red palette.)
 
-Focus ring: 2 px `ochre` outline, 3 px offset (`ochre-bright` inside `.on-forest`).
+| Token | Value | Use |
+| --- | --- | --- |
+| `canvas` | `#fafaf7` | Page background |
+| `stone` | `#eceae4` | Alternate surface (`.tone-stone`) |
+| `ink` / `ink-muted` | `#1b241f` / `#56605a` | Text / secondary text (6.7:1 on canvas) |
+| `night` / `on-night` / `on-night-muted` | `#1f2e25` / `#f2efe6` / `#aab4a6` | Dark sections (`.tone-night`), footer, menu, lightbox |
+| `sindoor` / `sindoor-light` | `#8f5b22` / `#dcaa64` | The only accent: eyebrows, years, emphasis, newsletter band (`.tone-sindoor`). Light variant on night |
+| `rule`, `rule-strong`, `rule-night` | translucent | Hairlines |
+
+`.muted` and `.hairline` adapt automatically to the tone they sit in.
 
 ## Typography
 
-- **Newsreader** (variable, normal + italic): headlines, pull quotes, numerals, long-form essays.
-- **Hanken Grotesk** (variable): interface, body copy on practical pages, labels.
-- Self-hosted through `next/font` (Latin subset, `display: swap`).
+Two typefaces only, self-hosted with `next/font`:
 
-| Token | Size | Line height | Use |
-| --- | --- | --- | --- |
-| `text-display` | `clamp(2.75rem → 6.25rem)` | 0.98 | Home / teacher page hero |
-| `text-h1` | `clamp(2.375rem → 4.5rem)` | 1.02 | Interior page titles |
-| `text-h2` | `clamp(1.875rem → 3.125rem)` | 1.08 | Section headings |
-| `text-h3` | `clamp(1.375rem → 1.875rem)` | 1.18 | Sub-sections |
-| `text-lede` | `clamp(1.1875rem → 1.4375rem)` | 1.5 | Intros |
-| `text-body` | `1.0625rem` | 1.7 | Body |
-| `text-small` | `0.9375rem` | 1.55 | Meta, captions |
-| `.label` | `0.8125rem`, 600, +0.08em, uppercase | 1.3 | Section kickers only, at most one per section |
+- **Bodoni Moda** (variable, optical size axis): every heading, statements, years. Regular weight, never italic.
+- **Jost**: body copy, interface, essays.
 
-Reading widths: body 56–64ch; essays 66–68ch (`.prose-essay`, Newsreader at `clamp(1.125rem → 1.25rem)`, line height 1.72).
+Data rule: times, dates, prices and fees are set in Jost with `tabular-nums`; Bodoni's hairline dashes and numerals are not legible at data sizes.
 
-## Space and layout
+Scale: `text-hero`, `text-t1`, `text-t2`, `text-t3`, `text-statement`, `text-intro`, `text-copy`, `text-fine` (all fluid, 360 → 1440px). `.eyebrow` is a short sentence-case marker with a rule, used at most once per section; there are no all-caps labels.
 
-- Container: `.container-site`, max 88rem, side gutter `--gutter: clamp(1.25rem, 4.5vw, 3.5rem)`.
-- Section rhythm: `.section` (`clamp(4.5rem … 10rem)`), `.section-tight` (`clamp(3rem … 6rem)`).
-- 12-column grid at `lg`; compositions are deliberately offset (e.g. text 5 / image 6, sticky 4 / content 7). Layouts stack on small screens with a content-first order.
-- Header height `--header-h: 4.5rem`; sticky, with `scroll-padding-top` so anchors don't land under it.
-- Touch targets ≥ 44 px (`min-h-11` / `min-h-12`).
+## Layout
+
+- `.wrap`: max 90rem with `--edge` side gutter. Every block aligns to these two edges.
+- `.block-y` / `.block-y-sm`: section rhythm (`--space-block` 64 → 120px, `--space-block-sm` 48 → 80px). Heading-to-content gap is `mt-stack` (40 → 56px). Sections are content-height; never give a text section a `min-height`.
+- Paired cards (teachers, courses) use CSS subgrid rows so titles, dates, copy and actions line up across columns.
+- `.split` (`Split`, `PageIntro` with an image, `CourseIntro`): a photograph runs full-bleed to one screen edge; the text column's outer edge lines up exactly with `.wrap` content at every width. Photos fill their half with `object-cover`. On large screens the panel is as tall as its text (floor `clamp(28rem, 62svh, 42rem)`) and the photo fills it; if the text runs longer than a screen, the photo pins at one screen tall (`lg:sticky lg:max-h-svh`) so it is never stretched (page intros use a fixed height instead). On phones, intros show the title first, then a 4:5 photo.
+- Landscape-only photos (Allen) use `PageIntro` `mode: "inset"`: shown at their own ratio inside the grid, never over-cropped.
+- Video grids: an odd final video spans both columns.
+- The "On this page" bar is sticky and fades at the right edge when it scrolls sideways.
+- Galleries are flush grids with no gutters. Mosaics are built from one 4:3 cell (tall = 1×2, feature = 2×2) and ordered so rows always close.
+- Header: fixed three-column bar (menu, centred wordmark, schedule/contact); transparent over the home hero; hides on scroll down, returns on scroll up. Navigation is a full-screen `<dialog>` menu at all sizes.
 
 ## Components
 
-| Component | File | Notes |
+| Component | File |
+| --- | --- |
+| `SiteHeader`, `SiteMenu`, `SiteFooter` | `components/layout/*` |
+| `PageIntro`, `Split`, `SectionTitle`, `Jump`, `Closing`, `RuledRows` | `components/ui/sections.tsx` |
+| `Button` (`solid`, `outline`, `light`, `outline-light`), `CtaLink`, `AnyLink` | `components/ui/links.tsx` |
+| `Photo` (`ratio`: CSS ratio, `"fill"` or natural; `motion`: reveal / parallax / none) | `components/ui/Photo.tsx` |
+| `Gallery` (grid or mosaic + lightbox), `YouTube`, `VideoGrid` | `components/media/*` |
+| `CourseIntro`, `CourseAbout`, `SessionPair`, `WeeklyTimetable`, `FeeTable` | `components/courses/CourseParts.tsx` |
+
+## Motion (GSAP ScrollTrigger)
+
+All in `components/motion/Motion.tsx`; GSAP loads on demand, is scoped with `gsap.context()` and reverted on unmount. `prefers-reduced-motion: reduce` disables everything.
+
+| Effect | Where | Detail |
 | --- | --- | --- |
-| Header, desktop dropdowns, mobile menu | `components/layout/*` | Disclosure buttons (Enter/Space, Escape returns focus, click-outside, hover intent for mouse only). Mobile menu is a native `<dialog>` (focus containment, Escape) and closes on navigation |
-| Footer | `components/layout/SiteFooter.tsx` | Address, grouped links, email, socials, legal |
-| `ButtonLink` / `ArrowLink` / `AnyLink` | `components/ui/links.tsx` | One primary button style per context; external links get `rel="noopener noreferrer"` and a screen-reader "(opens in a new tab)" |
-| `SectionHeading`, `PageHeader` | `components/ui/headings.tsx` | Optional kicker + heading + intro |
-| `InPageNav`, `CtaBand`, `NumberedList` | `components/ui/blocks.tsx` | Anchor bar for long pages; closing call to action; labelled numbered guidelines |
-| `Photo` | `components/ui/Photo.tsx` | `next/image` wrapper using migrated dimensions; `ratio` + `position` for intentional crops |
-| `Gallery` | `components/media/Gallery.tsx` | Masonry or row grid + `<dialog>` lightbox |
-| `YouTube`, `VideoGrid` | `components/media/*` | Click-to-load, privacy-enhanced embeds |
-| `Newsletter` | `components/newsletter/*` | Mailmunch, lazy-loaded with fallback |
-| `CourseHero`, `SessionPair`, `WeeklyTimetable`, `FeeTable` | `components/courses/CourseParts.tsx` | Shared course page parts |
-| `ContactForm` | `app/contact/ContactForm.tsx` | `useActionState`; field-level errors with `aria-invalid` / `aria-describedby`; focus management |
+| `Reveal` | Text blocks, staggered lists | Fade + 48px rise, 1.2s `expo.out`, once at 86% |
+| `Frame` reveal | Photos | Clip opens from the bottom while the image settles from 1.2× |
+| `Frame` parallax | Split photos, quote band | Image drifts ±8% inside a frame it overscans by 12%, scrubbed |
+| `WordReveal` | Home statement, pull quote | Words brighten in turn, scrubbed |
+| `HeroDrift` | Home hero | Image sinks and enlarges slightly as the page scrolls |
+| `.rise` (CSS) | Page titles | Load-in before hydration |
 
-## Motion
-
-| Interaction | Duration | Easing |
-| --- | --- | --- |
-| Hover/focus colour, underline, arrow nudge | 150–220 ms | `--ease-out-soft` `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Dropdown chevron | 200 ms | ease |
-| Block reveal (fade + 22 px rise) | 700 ms, 80 ms stagger | `power2.out` |
-| Photo clip reveal | 1.1 s frame / 1.4 s image settle | `power3.out` / `power2.out` |
-
-Rules: nothing above the fold animates; elements already on screen at load are never hidden; `prefers-reduced-motion: reduce` disables all of it (and CSS transitions are shortened globally). GSAP and ScrollTrigger are dynamically imported, scoped with `gsap.context()` and reverted on unmount. No pinning, parallax or scroll hijacking.
+Elements already on screen at load are never hidden by scroll reveals.

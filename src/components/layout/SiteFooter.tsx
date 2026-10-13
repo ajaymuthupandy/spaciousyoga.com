@@ -8,74 +8,68 @@ export async function SiteFooter() {
   const { year } = await getBaliToday();
 
   return (
-    <footer className="on-forest bg-forest-deep text-on-forest">
-      <div className="container-site pt-20 pb-10 md:pt-24">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Image src="/brand/lotus.png" alt="" width={188} height={134} className="h-12 w-auto opacity-95" />
-            <p className="mt-6 font-display text-[1.75rem] leading-tight">{site.name}</p>
-            <p className="mt-3 max-w-[32ch] text-on-forest-soft">{site.tagline}</p>
-
-            <address className="mt-8 text-small not-italic leading-relaxed text-on-forest-soft">
-              <span className="block text-on-forest">{site.venue.name}</span>
-              {site.venue.street}
-              <br />
-              {site.venue.locality}, {site.venue.country}
-              <br />
-              <AnyLink href={site.venue.mapsUrl} className="mt-2 inline-block text-on-forest underline decoration-line-forest underline-offset-4 hover:decoration-on-forest">
-                Directions on Google Maps
-              </AnyLink>
-            </address>
+    <footer className="tone-night">
+      <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-8 lg:py-20">
+        <div className="md:col-span-4">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${site.name}, home`}>
+            <Image src="/brand/lotus.png" alt="" width={188} height={134} className="h-8 w-auto brightness-0 invert" />
+            <span className="text-[1.5rem] leading-none font-medium">{site.name}</span>
+          </Link>
+          <p className="muted mt-6 max-w-[30ch]">Daily Mysore style Ashtanga practice at {site.venue.name}, Ubud, Bali.</p>
+          <address className="muted mt-6 text-[1rem] leading-relaxed not-italic">
+            {site.venue.street}
+            <br />
+            {site.venue.locality}, {site.venue.country}
+          </address>
+          <div className="mt-5 flex flex-col items-start gap-1 text-[1rem]">
+            <AnyLink href={site.venue.mapsUrl} className="inline-flex min-h-10 items-center">
+              <span className="link-line">Directions on Google Maps</span>
+            </AnyLink>
+            <a href={`mailto:${site.email}`} className="inline-flex min-h-10 items-center break-all">
+              <span className="link-line">{site.email}</span>
+            </a>
           </div>
+        </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
-            {footerNav.map((group) => (
-              <div key={group.label}>
-                <h2 className="label text-ochre-bright">{group.label}</h2>
-                <ul className="mt-5 space-y-1">
-                  {group.items.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="inline-block py-1.5 text-on-forest-soft transition-colors duration-200 hover:text-on-forest"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            <div className="col-span-2 sm:col-span-3">
-              <h2 className="label text-ochre-bright">Write or follow</h2>
-              <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
-                <li>
-                  <a href={`mailto:${site.email}`} className="inline-block py-1.5 text-on-forest underline decoration-line-forest underline-offset-4 hover:decoration-on-forest">
-                    {site.email}
-                  </a>
-                </li>
-                {site.social.map((s) => (
-                  <li key={s.href}>
-                    <AnyLink href={s.href} className="inline-block py-1.5 text-on-forest-soft transition-colors hover:text-on-forest">
-                      {s.label}
-                    </AnyLink>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 md:col-span-8">
+          {footerNav.map((group) => (
+            <div key={group.label}>
+              <h2 className="font-sans text-[0.875rem] font-medium tracking-[0.12em] text-sindoor-light uppercase">{group.label}</h2>
+              <ul className="mt-4 space-y-1">
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="inline-flex min-h-10 items-center text-[1rem] leading-snug text-on-night-muted transition-colors duration-300 hover:text-on-night"
+                    >
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </div>
-          </nav>
-        </div>
+          ))}
+        </nav>
+      </div>
 
-        <div className="mt-20 flex flex-col gap-4 border-t border-line-forest pt-6 text-small text-on-forest-soft sm:flex-row sm:items-center sm:justify-between">
-          <p>
+      <div className="hairline border-t">
+        <div className="wrap flex flex-col gap-4 py-6 text-fine md:flex-row md:items-center md:justify-between">
+          <p className="muted">
             © 2013–{year} {site.name}
           </p>
-          <ul className="flex gap-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-1">
             {legalNav.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="inline-block py-1.5 hover:text-on-forest">
+                <Link href={l.href} className="muted inline-flex min-h-10 items-center transition-colors hover:text-on-night">
                   {l.label}
                 </Link>
+              </li>
+            ))}
+            {site.social.map((s) => (
+              <li key={s.href}>
+                <AnyLink href={s.href} className="muted inline-flex min-h-10 items-center transition-colors hover:text-on-night">
+                  {s.label}
+                </AnyLink>
               </li>
             ))}
           </ul>

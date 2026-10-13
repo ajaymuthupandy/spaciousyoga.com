@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { PlayIcon } from "@/components/ui/icons";
 
 /**
  * Click-to-load YouTube player. Only a thumbnail is fetched until the visitor
@@ -23,7 +22,7 @@ export function YouTube({
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className={`relative aspect-video overflow-hidden bg-forest-deep ${className}`}>
+    <div className={`relative aspect-video overflow-hidden bg-night ${className}`}>
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
@@ -45,10 +44,13 @@ export function YouTube({
             alt=""
             fill
             sizes={sizes}
-            className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
+            className="object-cover transition-transform duration-[1200ms] ease-glide group-hover:scale-[1.04]"
           />
-          <span className="relative flex size-16 items-center justify-center rounded-full bg-paper/95 text-forest shadow-[0_8px_30px_rgb(0_0_0/0.25)] transition-transform duration-200 ease-out-soft group-hover:scale-105 group-active:scale-95">
-            <PlayIcon size={22} className="translate-x-px" />
+          <span className="absolute inset-0 bg-night/25 transition-colors duration-500 group-hover:bg-night/10" />
+          <span className="relative flex size-[4.5rem] items-center justify-center rounded-full border border-white/80 text-white transition-[background-color,color,transform] duration-300 ease-glide group-hover:scale-105 group-hover:bg-white group-hover:text-ink">
+            <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true" focusable="false" className="translate-x-0.5">
+              <path d="M17 10 1 19V1z" fill="currentColor" />
+            </svg>
           </span>
         </button>
       )}
