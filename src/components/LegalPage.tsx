@@ -8,7 +8,7 @@ export function LegalPage({ slug }: { slug: "privacy-policy" | "site-notice" }) 
   const doc = (legal as Record<string, LegalDoc>)[slug];
   return (
     <>
-      <PageIntro eyebrow="Legal" title={doc.title} lede={<p className="text-fine">Last updated {formatDate(doc.modified)}</p>} />
+      <PageIntro title={doc.title} lede={<p className="text-fine">Last updated {formatDate(doc.modified)}</p>} />
       <div className="wrap block-y-sm">
         <div className="rich mx-auto max-w-[44rem]">
           {doc.blocks.map((b, i) =>

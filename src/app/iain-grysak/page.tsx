@@ -103,7 +103,6 @@ export default function IainGrysakPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Sharath Yoga Center Level 2 Authorized"
         title="Iain Grysak"
         lede={
           <p>
@@ -153,7 +152,7 @@ export default function IainGrysakPage() {
 
       <section aria-labelledby="journey-title" className="hairline border-t">
         <div className="wrap block-y">
-          <SectionTitle id="journey-title" eyebrow="1998 – 2016" title="A path through practice" />
+          <SectionTitle id="journey-title" title="A path through practice" />
           <ol className="hairline mt-16 border-t">
             {milestones.map((m) => (
               <li key={m.year} className="hairline grid gap-8 border-b py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
@@ -186,7 +185,7 @@ export default function IainGrysakPage() {
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-              <SectionTitle id="teaching-title" eyebrow="How Iain teaches" title="About Ashtanga Yoga as I practice and teach it" />
+              <SectionTitle id="teaching-title" title="About Ashtanga Yoga as I practice and teach it" />
             </div>
           </div>
           <Reveal className="rich muted lg:col-span-7 lg:col-start-6">

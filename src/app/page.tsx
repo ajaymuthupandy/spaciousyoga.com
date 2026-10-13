@@ -121,7 +121,6 @@ export default async function HomePage() {
         side="left"
         image={{ src: "2020/03/shala-2.jpg", alt: "Students in seated postures during Mysore practice in the shala" }}
       >
-        <p className="eyebrow mb-5">At {site.venue.name} in Ubud, Bali</p>
         <h2 id="ongoing-title" className="text-t2">
           Ongoing Mysore classes
         </h2>
@@ -150,7 +149,7 @@ export default async function HomePage() {
         tone="night"
         image={{ src: "2020/03/shala-1.jpg", alt: "Rows of students practising in the shala in the morning light", position: "50% 40%" }}
       >
-        <h2 id="mysore-title" className="eyebrow mb-6 font-sans">
+        <h2 id="mysore-title" className="text-t2 mb-8">
           The Mysore room
         </h2>
         <blockquote>
@@ -181,7 +180,7 @@ export default async function HomePage() {
 
       {/* Teachers: an even pair. Subgrid rows keep photo, name, bio and link level across both. */}
       <section aria-labelledby="teachers-title" className="wrap block-y">
-        <SectionTitle id="teachers-title" eyebrow="Teachers" title="Two Level 2 Authorized teachers, one room" />
+        <SectionTitle id="teachers-title" title="Two Level 2 Authorized teachers, one room" />
         <Reveal stagger className="mt-stack grid gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-0">
           {teachers.map((t) => (
             <article key={t.href} className="group grid content-start md:row-span-4 md:grid-rows-subgrid">
@@ -205,7 +204,7 @@ export default async function HomePage() {
       <section aria-labelledby="courses-title" className="tone-night">
         <div className="wrap block-y">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <SectionTitle id="courses-title" eyebrow="Special courses" title="Go deeper for a week or a month" className="lg:col-span-7" />
+            <SectionTitle id="courses-title" title="Go deeper for a week or a month" className="lg:col-span-7" />
             <p className="muted text-intro max-w-[40ch] lg:col-span-5">
               Both courses run alongside the daily Mysore practice and are open to all levels.
             </p>
@@ -254,7 +253,7 @@ export default async function HomePage() {
       {/* Writing */}
       <section aria-labelledby="writing-title" className="wrap block-y">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle id="writing-title" eyebrow="Writing" title="Essays from the practice" />
+          <SectionTitle id="writing-title" title="Essays from the practice" />
           <CtaLink href="/writing">All {posts.length} essays</CtaLink>
         </div>
         <Reveal stagger className="mt-stack grid gap-12 md:grid-cols-3 md:gap-8">
@@ -270,7 +269,6 @@ export default async function HomePage() {
           <Reveal className="lg:col-span-5 lg:pr-8">
             <SectionTitle
               id="video-title"
-              eyebrow="Practice videos"
               title="Real practice, unedited"
               intro={
                 <p>

@@ -259,28 +259,6 @@
     color: var(--color-on-night);
   }
 
-  /* Small sentence-case marker above a heading. Used rarely, never in all caps. */
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 0.875rem;
-    font-size: var(--text-fine);
-    line-height: 1.4;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--color-sindoor);
-  }
-  .eyebrow::before {
-    content: "";
-    width: 2rem;
-    height: 1px;
-    background: currentColor;
-    flex: none;
-  }
-  .tone-night .eyebrow {
-    color: var(--color-sindoor-light);
-  }
-
   /* Buttons: square, quiet, no icons. */
   .btn {
     display: inline-flex;
@@ -490,19 +468,6 @@
 .site-menu[open] .site-menu-item {
   animation: rise 900ms var(--ease-glide) both;
   animation-delay: calc(120ms + var(--i, 0) * 45ms);
-}
-
-/* Eyebrow rule draws across once the marker scrolls into view (class set by ScrollEffects). */
-.fx-eyebrow::before {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1s var(--ease-glide) 120ms;
-}
-.fx-eyebrow.justify-center::before {
-  transform-origin: center;
-}
-.fx-eyebrow.is-in::before {
-  transform: none;
 }
 
 /* Cards: the photograph eases in slightly on hover. */

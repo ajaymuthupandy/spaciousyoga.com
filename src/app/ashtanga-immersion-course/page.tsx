@@ -95,7 +95,6 @@ export default async function ImmersionCoursePage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <SectionTitle
             id="schedule-title"
-            eyebrow="Schedule details"
             title="Weekly schedule"
             intro={<p>Next course dates to be announced.</p>}
             className="lg:col-span-4"
@@ -171,7 +170,7 @@ export default async function ImmersionCoursePage() {
       <section aria-labelledby="tuition-title" className="hairline border-t">
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />
+            <SectionTitle id="tuition-title" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />
             <p className="muted mt-6 text-fine">Prices as last published. Please confirm current tuition with Iain when you register.</p>
           </div>
           <Reveal className="grid gap-12 sm:grid-cols-2 sm:gap-8 lg:col-span-7 lg:col-start-6">

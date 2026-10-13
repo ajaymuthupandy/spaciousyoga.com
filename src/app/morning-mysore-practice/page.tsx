@@ -53,7 +53,6 @@ export default function MorningMysorePracticePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Mysore practice"
         title="Morning Mysore Practice"
         lede="Mysore-style yoga is the backbone and heart of Ashtanga practice."
         image={{
@@ -100,7 +99,7 @@ export default function MorningMysorePracticePage() {
 
       <section id="benefits" aria-labelledby="benefits-title" className="hairline border-t">
         <div className="wrap block-y">
-          <SectionTitle id="benefits-title" eyebrow="Why daily practice" title="The benefits of learning Mysore-style" align="center" />
+          <SectionTitle id="benefits-title" title="The benefits of learning Mysore-style" align="center" />
           <WordReveal
             as="p"
             className="text-statement mx-auto mt-16 max-w-[28ch] text-center font-display"
@@ -190,7 +189,6 @@ export default function MorningMysorePracticePage() {
       <section id="guidelines" aria-labelledby="guidelines-title" className="wrap block-y">
         <SectionTitle
           id="guidelines-title"
-          eyebrow="Before you come"
           title="Practice guidelines"
           intro={<p>Please read these before your first morning in the shala.</p>}
         />

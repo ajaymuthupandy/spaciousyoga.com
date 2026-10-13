@@ -102,7 +102,6 @@ export default async function PranayamaCoursePage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <SectionTitle
             id="schedule-title"
-            eyebrow="Schedule details"
             title="Weekly schedule"
             intro={<p>Daily morning Mysore style practice is required for the duration of the pranayama course.</p>}
             className="lg:col-span-4"
@@ -179,7 +178,7 @@ export default async function PranayamaCoursePage() {
         </div>
         <Reveal className="split-text">
           <div className="max-w-[34rem]">
-            <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" intro={<p>A deposit of rp 1 000 000 is required with registration.</p>} />
+            <SectionTitle id="tuition-title" title="Tuition" intro={<p>A deposit of rp 1 000 000 is required with registration.</p>} />
             <div className="mt-12 space-y-12">
               <div>
                 <h3 className="text-t3">Morning Mysore pass holders</h3>

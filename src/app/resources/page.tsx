@@ -109,7 +109,6 @@ export default function ResourcesPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Resources"
         title="Resources & Ubud guide"
         lede="Helpful information for those planning to travel to Ubud for yoga practice, and the schools, teachers and tools Iain recommends."
       />

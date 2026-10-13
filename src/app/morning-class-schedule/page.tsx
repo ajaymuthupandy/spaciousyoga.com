@@ -44,7 +44,6 @@ export default async function MorningClassSchedulePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Schedule & tuition"
         title="Morning Class Schedule"
         lede="As of April 1, 2025, we have relocated to our new shala at Gayatri in Ubud. Iain and Allen are both currently teaching and we are open for daily Mysore style practice."
         image={{ src: "2020/03/iain-b.jpg", alt: "Iain Grysak standing in a doorway at the shala", position: "50% 30%" }}
@@ -61,7 +60,7 @@ export default async function MorningClassSchedulePage() {
 
       <section id="schedule" aria-labelledby="schedule-title" className="wrap block-y">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <SectionTitle id="schedule-title" eyebrow="Every week" title="Current teaching schedule" className="lg:col-span-4" />
+          <SectionTitle id="schedule-title" title="Current teaching schedule" className="lg:col-span-4" />
           <Reveal className="lg:col-span-8">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Weekly teaching schedule</caption>
@@ -101,7 +100,6 @@ export default async function MorningClassSchedulePage() {
       <section id="first-practice" aria-labelledby="first-title" className="tone-night">
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <Reveal className="lg:col-span-5">
-            <p className="eyebrow mb-6">Before you arrive</p>
             <h2 id="first-title" className="text-t2">
               Arranging your first practice
             </h2>
@@ -143,7 +141,6 @@ export default async function MorningClassSchedulePage() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <SectionTitle
             id="moon-title"
-            eyebrow="Rest days"
             title="Moon days"
             intro={<p>Full and new moon days are rest days: there is no class.</p>}
             className="lg:col-span-4"
@@ -196,7 +193,7 @@ export default async function MorningClassSchedulePage() {
 
       <section id="tuition" aria-labelledby="tuition-title" className="hairline border-t">
         <div className="wrap block-y">
-          <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" align="center" />
+          <SectionTitle id="tuition-title" title="Tuition" align="center" />
           {/* Cells share 1px rules drawn by the grid gap, so the price grid has no loose edges. */}
           <Reveal stagger className="mt-16 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {tuition.map((t) => (
@@ -237,7 +234,7 @@ export default async function MorningClassSchedulePage() {
         </div>
         <Reveal className="split-text">
           <div className="max-w-[34rem]">
-            <SectionTitle id="location-title" eyebrow="Ubud, Bali" title="Location" />
+            <SectionTitle id="location-title" title="Location" />
             <address className="mt-8 font-display text-t3 not-italic">
               Classes take place at {site.venue.name}, {site.venue.street}, {site.venue.locality}.
             </address>

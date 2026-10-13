@@ -25,7 +25,6 @@ export default function WritingPage() {
   return (
     <>
       <PageIntro
-        eyebrow={`${posts.length} essays, 2014 – ${lead.date.slice(0, 4)}`}
         title="Writing"
         lede="Reflections on practice, bandha and breath, embodiment and the non-human world, and trips to Mysore."
       >

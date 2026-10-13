@@ -7,8 +7,7 @@ import { inView, loadGsap, reducedMotion } from "./Motion";
 /**
  * Site-wide scroll choreography, re-run on every route:
  * - a thin bronze bar at the top of the screen tracks reading progress,
- * - section headings rise line by line from behind a mask,
- * - eyebrow rules draw across as they enter.
+ * - section headings rise line by line from behind a mask.
  * Headings that are already on screen at load are left as rendered.
  */
 export function ScrollEffects() {
@@ -27,7 +26,6 @@ export function ScrollEffects() {
         const main = document.getElementById("main");
         if (!main) return;
         const splits: InstanceType<typeof SplitText>[] = [];
-        const marked: HTMLElement[] = [];
 
         const ctx = gsap.context(() => {
           if (bar.current) {
@@ -56,25 +54,12 @@ export function ScrollEffects() {
               }),
             );
           });
-
-          main.querySelectorAll<HTMLElement>(".eyebrow").forEach((eyebrow) => {
-            if (inView(eyebrow)) return;
-            eyebrow.classList.add("fx-eyebrow");
-            marked.push(eyebrow);
-            ScrollTrigger.create({
-              trigger: eyebrow,
-              start: "top 90%",
-              once: true,
-              onEnter: () => eyebrow.classList.add("is-in"),
-            });
-          });
         });
         ScrollTrigger.refresh();
 
         cleanup = () => {
           ctx.revert();
           splits.forEach((s) => s.revert());
-          marked.forEach((el) => el.classList.remove("fx-eyebrow", "is-in"));
         };
       },
     );

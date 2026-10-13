@@ -15,7 +15,6 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Contact"
         title="Contact Iain Grysak"
         lede="For your first practice, course registration or any questions. If you’re arriving for Mysore practice, please write 12 to 48 hours beforehand."
       />

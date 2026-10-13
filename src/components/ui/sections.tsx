@@ -20,9 +20,8 @@ type IntroImg = Img & {
   mode?: "bleed" | "inset";
 };
 
-/** Section heading: optional eyebrow, an h2 and an optional intro. */
+/** Section heading: an h2 and an optional intro. */
 export function SectionTitle({
-  eyebrow,
   title,
   intro,
   id,
@@ -30,7 +29,6 @@ export function SectionTitle({
   align = "left",
   className = "",
 }: {
-  eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   id?: string;
@@ -41,7 +39,6 @@ export function SectionTitle({
   const center = align === "center";
   return (
     <div className={`${center ? "mx-auto text-center" : ""} ${className}`}>
-      {eyebrow && <p className={`eyebrow mb-5 ${center ? "justify-center" : ""}`}>{eyebrow}</p>}
       <Tag id={id} className={`text-t2 max-w-[24ch] ${center ? "mx-auto" : ""}`}>
         {title}
       </Tag>
@@ -55,13 +52,11 @@ export function SectionTitle({
  * one the title is set centred over a single hairline.
  */
 export function PageIntro({
-  eyebrow,
   title,
   lede,
   image,
   children,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   lede?: ReactNode;
   image?: IntroImg;
@@ -72,7 +67,6 @@ export function PageIntro({
       <header>
         <div className="wrap grid items-center gap-12 py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
-            {eyebrow && <p className="eyebrow rise mb-8">{eyebrow}</p>}
             <h1 className="rise text-t1" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
               {title}
             </h1>
@@ -98,11 +92,6 @@ export function PageIntro({
           <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
         <div className="split-text lg:justify-end">
-          {eyebrow && (
-            <p className="eyebrow rise mb-8" style={{ "--rise-delay": "80ms" } as React.CSSProperties}>
-              {eyebrow}
-            </p>
-          )}
           <h1 className="rise text-t1 max-w-[14ch]" style={{ "--rise-delay": "160ms" } as React.CSSProperties}>
             {title}
           </h1>
@@ -124,7 +113,6 @@ export function PageIntro({
   return (
     <header className="wrap text-center">
       <div className="hairline border-b pt-[var(--space-block-sm)] pb-[var(--space-block-sm)]">
-        {eyebrow && <p className="eyebrow rise mb-8 justify-center">{eyebrow}</p>}
         <h1 className="rise text-t1 mx-auto max-w-[16ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
           {title}
         </h1>

@@ -19,7 +19,6 @@ export default function PracticeVideosPage() {
   return (
     <>
       <PageIntro
-        eyebrow="Media"
         title="Practice Videos"
         lede="Clips from real practice sessions, shot in the early morning before teaching. Unedited and unrehearsed."
       >

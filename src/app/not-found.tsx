@@ -7,8 +7,7 @@ export const metadata: Metadata = { title: "Page not found", robots: { index: fa
 export default function NotFound() {
   return (
     <section className="wrap block-y text-center">
-      <p className="eyebrow justify-center">Page not found</p>
-      <h1 className="text-t1 mx-auto mt-8 max-w-[16ch]">This page has moved or no longer exists</h1>
+      <h1 className="text-t1 mx-auto max-w-[16ch]">This page has moved or no longer exists</h1>
       <p className="muted mx-auto mt-8 max-w-[52ch] text-intro">
         The site was rebuilt in 2026 and a few old addresses changed. These are the pages most people are looking for:
       </p>

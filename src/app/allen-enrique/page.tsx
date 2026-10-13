@@ -21,7 +21,6 @@ export default function AllenEnriquePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Teacher, Level 2 Authorized"
         title="Allen Enrique"
         lede={
           <p>
@@ -46,7 +45,7 @@ export default function AllenEnriquePage() {
 
       <section aria-labelledby="teaching-title" className="wrap block-y text-center">
         <Reveal>
-          <h2 id="teaching-title" className="eyebrow mb-10 justify-center font-sans">
+          <h2 id="teaching-title" className="text-t2 mb-10">
             Teaching
           </h2>
           <p className="text-statement mx-auto max-w-[24ch] font-display">

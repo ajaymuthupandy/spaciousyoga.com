@@ -23,7 +23,6 @@ export function CourseIntro({
         <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>
       <div className="split-text">
-        <p className="eyebrow rise mb-8">Special course, {course.length}</p>
         <h1 className="rise text-t2 max-w-[16ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
           {course.title}
         </h1>
@@ -38,6 +37,10 @@ export function CourseIntro({
         </div>
 
         <dl className="rise hairline mt-10 border-t" style={{ "--rise-delay": "300ms" } as React.CSSProperties}>
+          <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <dt className="muted text-fine sm:pt-0.5">Length</dt>
+            <dd className="font-medium">{course.length}</dd>
+          </div>
           <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
             <dt className="muted text-fine sm:pt-0.5">Next course dates</dt>
             <dd>

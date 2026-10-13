@@ -55,7 +55,6 @@ export default function AsanasAndMorePage() {
   return (
     <>
       <PageIntro
-        eyebrow="Media"
         title="Asanas and more…"
         lede="Postures from the Ashtanga series, alongside the landscapes of the Yukon and Bali. Select a photograph to see it larger."
       />

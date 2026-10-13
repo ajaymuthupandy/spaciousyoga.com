@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function InstructionalVideosPage() {
   return (
     <>
-      <PageIntro eyebrow="Media" title="Instructional Videos" lede={instructionalIntro} />
+      <PageIntro title="Instructional Videos" lede={instructionalIntro} />
 
       {!INSTRUCTIONAL_VIDEOS_AVAILABLE && (
         <div className="wrap pt-[var(--space-block-sm)]">
