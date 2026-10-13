@@ -29,7 +29,7 @@ export function ContactForm() {
 
   if (state.status === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="border-l border-success bg-stone px-8 py-10 outline-none">
+      <div ref={statusRef} tabIndex={-1} role="status" className="hairline border border-l-success px-8 py-10 outline-none">
         <p className="font-display text-t3">Thank you, your message has been sent.</p>
         <p className="muted mt-3">Iain will reply to the email address you gave.</p>
       </div>
@@ -46,7 +46,7 @@ export function ContactForm() {
   return (
     <form ref={formRef} action={action} noValidate className="space-y-8" aria-describedby="form-note">
       {(state.status === "unavailable" || state.status === "error") && (
-        <div ref={statusRef} tabIndex={-1} role="alert" className="border-l border-error bg-stone px-6 py-5 outline-none">
+        <div ref={statusRef} tabIndex={-1} role="alert" className="hairline border border-l-error px-6 py-5 outline-none">
           <p className="font-medium">
             {state.status === "unavailable"
               ? "The contact form isn’t able to send messages right now."

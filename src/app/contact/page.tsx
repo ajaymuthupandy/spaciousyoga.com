@@ -59,7 +59,7 @@ export default function ContactPage() {
             </ul>
           </section>
 
-          <AnyLink href={site.venue.mapsUrl} className="mt-10 block bg-white p-4 transition-opacity duration-300 hover:opacity-90 lg:mt-auto">
+          <AnyLink href={site.venue.mapsUrl} className="mt-10 block bg-canvas p-4 transition-opacity duration-300 hover:opacity-90 lg:mt-auto">
             <Photo
               src="2025/03/Gayatri-map-cropped.jpg"
               alt="Hand-drawn map: Gayatri sits on Jl. Monkey Forest, south of Ubud Market and Ubud Palace"

@@ -80,7 +80,7 @@ export function Gallery({
         {images.map((img, i) => {
           const t = tile(img);
           return (
-            <li key={img.src} className={`relative overflow-hidden bg-stone ${t.className}`} style={t.style}>
+            <li key={img.src} className={`relative overflow-hidden bg-ink/5 ${t.className}`} style={t.style}>
               <button
                 type="button"
                 onClick={() => setIndex(i)}

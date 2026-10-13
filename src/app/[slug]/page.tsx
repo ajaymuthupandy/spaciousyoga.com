@@ -43,7 +43,7 @@ function EssayImage({ src, alt, sizes, preload = false }: { src: string; alt: st
       height={img.height}
       sizes={sizes}
       preload={preload}
-      className="mx-auto block h-auto max-h-[80vh] w-auto max-w-full bg-stone"
+      className="mx-auto block h-auto max-h-[80vh] w-auto max-w-full bg-ink/5"
     />
   );
 }
@@ -152,7 +152,7 @@ export default async function PostPage({ params }: PageProps<"/[slug]">) {
       </div>
 
       <footer>
-        <nav aria-label="More essays" className="tone-stone grid md:grid-cols-2">
+        <nav aria-label="More essays" className="hairline grid border-t md:grid-cols-2">
           {older ? (
             <Link href={`/${older.slug}`} className="group hairline block border-b px-[var(--edge)] py-12 transition-colors duration-500 hover:bg-ink hover:text-canvas md:border-r md:border-b-0 md:py-16">
               <span className="muted block text-fine transition-colors group-hover:text-canvas/70">Earlier essay</span>

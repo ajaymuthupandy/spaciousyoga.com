@@ -98,7 +98,7 @@ export default function MorningMysorePracticePage() {
         </div>
       </section>
 
-      <section id="benefits" aria-labelledby="benefits-title" className="tone-stone">
+      <section id="benefits" aria-labelledby="benefits-title" className="hairline border-t">
         <div className="wrap block-y">
           <SectionTitle id="benefits-title" eyebrow="Why daily practice" title="The benefits of learning Mysore-style" align="center" />
           <WordReveal

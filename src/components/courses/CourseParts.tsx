@@ -18,7 +18,7 @@ export function CourseIntro({
 }) {
   const upcoming = upcomingOptions(course, today);
   return (
-    <header className="split split-right split-intro tone-stone">
+    <header className="split split-right split-intro">
       <div className="split-media">
         <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
       </div>

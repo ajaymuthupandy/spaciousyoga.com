@@ -40,7 +40,7 @@ export default function WritingPage() {
         </Reveal>
       </section>
 
-      <section aria-label="All essays by year" className="tone-stone">
+      <section aria-label="All essays by year" className="hairline border-t">
         <div className="wrap block-y-sm">
           {years.map((year) => (
             <div key={year} className="grid gap-2 pb-12 last:pb-0 lg:grid-cols-12 lg:gap-8">

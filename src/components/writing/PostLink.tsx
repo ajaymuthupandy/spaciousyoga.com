@@ -45,7 +45,7 @@ export function PostLink({
           {post.featuredImage ? (
             <Photo src={post.featuredImage.src} alt={post.featuredImage.alt} ratio="4 / 3" sizes={sizes} className="transition-transform duration-[1200ms] ease-glide group-hover:scale-[1.04]" />
           ) : (
-            <div className="tone-stone aspect-[4/3]" />
+            <div className="bg-ink/5 aspect-[4/3]" />
           )}
         </div>
         <div className="mt-6">
@@ -84,7 +84,7 @@ export function PostLink({
       {post.featuredImage ? (
         <Photo src={post.featuredImage.src} alt="" ratio="1 / 1" sizes="240px" motion="none" />
       ) : (
-        <div className="tone-stone aspect-square" />
+        <div className="bg-ink/5 aspect-square" />
       )}
     </article>
   );

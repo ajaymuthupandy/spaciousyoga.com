@@ -9,11 +9,12 @@ Jungle green, rice-paper white and temple bronze: Bali's rice terraces and gilde
 | Token | Value | Use |
 | --- | --- | --- |
 | `canvas` | `#fafaf7` | Page background |
-| `stone` | `#eceae4` | Alternate surface (`.tone-stone`) |
 | `ink` / `ink-muted` | `#1b241f` / `#56605a` | Text / secondary text (6.7:1 on canvas) |
 | `night` / `on-night` / `on-night-muted` | `#1f2e25` / `#f2efe6` / `#aab4a6` | Dark sections (`.tone-night`), footer, menu, lightbox |
-| `sindoor` / `sindoor-light` | `#8f5b22` / `#dcaa64` | The only accent: eyebrows, years, emphasis, newsletter band (`.tone-sindoor`). Light variant on night |
+| `sindoor` / `sindoor-light` | `#8f5b22` / `#dcaa64` | The only accent: eyebrows, years, emphasis. Never a background. Light variant on night |
 | `rule`, `rule-strong`, `rule-night` | translucent | Hairlines |
+
+The site uses exactly two surfaces: light `canvas` and dark `night` (`.tone-night`). Consecutive light sections are separated by a hairline (`hairline border-t`), not by a tinted band. Image placeholders use a faint `bg-ink/5`.
 
 `.muted` and `.hairline` adapt automatically to the tone they sit in.
 

@@ -166,7 +166,7 @@ export default async function PranayamaCoursePage() {
         </div>
       </section>
 
-      <section aria-labelledby="tuition-title" className="split split-left tone-stone">
+      <section aria-labelledby="tuition-title" className="split split-left hairline border-t">
         <div className="split-media">
           <Photo
             src="2020/03/ashtanga-pranayama-courses.jpg"

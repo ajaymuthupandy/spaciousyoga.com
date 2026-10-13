@@ -3,12 +3,11 @@ import { Reveal } from "@/components/motion/Motion";
 import { Button } from "./links";
 import { Photo } from "./Photo";
 
-export type Tone = "canvas" | "stone" | "night" | "sindoor";
+/** The site has two surfaces: light canvas and dark night green. */
+export type Tone = "canvas" | "night";
 const toneClass: Record<Tone, string> = {
   canvas: "",
-  stone: "tone-stone",
   night: "tone-night",
-  sindoor: "tone-sindoor",
 };
 
 type Img = { src: string; alt: string; position?: string };
@@ -70,7 +69,7 @@ export function PageIntro({
 }) {
   if (image?.mode === "inset") {
     return (
-      <header className="tone-stone">
+      <header>
         <div className="wrap grid items-center gap-12 py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             {eyebrow && <p className="eyebrow rise mb-8">{eyebrow}</p>}
@@ -94,7 +93,7 @@ export function PageIntro({
 
   if (image) {
     return (
-      <header className="split split-right split-intro tone-stone">
+      <header className="split split-right split-intro">
         <div className="split-media">
           <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
@@ -186,7 +185,7 @@ export function Split({
 /** "On this page" links for long pages; scrolls sideways on small screens. */
 export function Jump({ items, label = "On this page" }: { items: { id: string; label: string }[]; label?: string }) {
   return (
-    <nav aria-label={label} className="tone-stone hairline sticky top-0 z-30 border-b">
+    <nav aria-label={label} className="hairline sticky top-0 z-30 border-y bg-canvas">
       <div className="wrap scroll-fade flex items-center gap-8 overflow-x-auto [scrollbar-width:none]">
         <span className="muted hidden shrink-0 text-fine sm:block">{label}</span>
         <ul className="flex shrink-0 gap-7">
@@ -219,9 +218,9 @@ export function Closing({
   secondary?: Action;
   tone?: Tone;
 }) {
-  const dark = tone === "night" || tone === "sindoor";
+  const dark = tone === "night";
   return (
-    <section className={toneClass[tone]}>
+    <section className={dark ? toneClass[tone] : "hairline border-t"}>
       <Reveal className="wrap block-y text-center">
         <h2 className="text-t1 mx-auto max-w-[16ch]">{title}</h2>
         {children && <div className="muted mx-auto mt-8 max-w-[52ch] text-intro">{children}</div>}

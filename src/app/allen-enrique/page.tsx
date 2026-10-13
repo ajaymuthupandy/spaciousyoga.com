@@ -63,7 +63,7 @@ export default function AllenEnriquePage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="story-title" className="tone-stone">
+      <section aria-labelledby="story-title" className="hairline border-t">
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <h2 id="story-title" className="text-t2 max-w-[14ch] lg:sticky lg:top-[calc(var(--header-h)+3rem)]">

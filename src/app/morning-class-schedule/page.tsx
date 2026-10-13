@@ -194,13 +194,13 @@ export default async function MorningClassSchedulePage() {
         </div>
       </section>
 
-      <section id="tuition" aria-labelledby="tuition-title" className="tone-stone">
+      <section id="tuition" aria-labelledby="tuition-title" className="hairline border-t">
         <div className="wrap block-y">
           <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" align="center" />
           {/* Cells share 1px rules drawn by the grid gap, so the price grid has no loose edges. */}
           <Reveal stagger className="mt-16 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
             {tuition.map((t) => (
-              <div key={t.period} className="flex flex-col justify-between gap-10 bg-stone p-8 lg:min-h-[15rem]">
+              <div key={t.period} className="flex flex-col justify-between gap-10 bg-canvas p-8 lg:min-h-[15rem]">
                 <p className="font-medium">
                   {t.period}
                   {"footnote" in t && <span aria-hidden="true">*</span>}
@@ -225,8 +225,8 @@ export default async function MorningClassSchedulePage() {
         </div>
       </section>
 
-      <section id="location" aria-labelledby="location-title" className="split split-left">
-        <div className="split-media flex items-center justify-center bg-white p-[var(--edge)] max-lg:aspect-auto">
+      <section id="location" aria-labelledby="location-title" className="split split-left hairline border-t">
+        <div className="split-media flex items-center justify-center bg-canvas p-[var(--edge)] max-lg:aspect-auto">
           <AnyLink href={site.venue.mapsUrl} className="block w-full max-w-[23rem] transition-opacity duration-300 hover:opacity-85">
             <Photo
               src="2025/03/Gayatri-map-cropped.jpg"

@@ -168,7 +168,7 @@ export default async function ImmersionCoursePage() {
         </div>
       </section>
 
-      <section aria-labelledby="tuition-title" className="tone-stone">
+      <section aria-labelledby="tuition-title" className="hairline border-t">
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <SectionTitle id="tuition-title" eyebrow="Indonesian rupiah" title="Tuition" intro={<p>Deposit with registration: rp 2 650 000</p>} />

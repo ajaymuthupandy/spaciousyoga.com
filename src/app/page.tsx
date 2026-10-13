@@ -101,11 +101,6 @@ export default async function HomePage() {
             </div>
           </div>
         </HeroContent>
-        {/* Scroll cue, paced like a slow breath */}
-        <div aria-hidden="true" className="rise absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white/70 lg:flex" style={{ "--rise-delay": "900ms" } as React.CSSProperties}>
-          <span className="text-fine tracking-[0.08em]">Scroll</span>
-          <span className="breath-line block h-12 w-px bg-white/70" />
-        </div>
       </section>
 
       {/* Statement */}
@@ -124,7 +119,6 @@ export default async function HomePage() {
       <Split
         labelledBy="ongoing-title"
         side="left"
-        tone="stone"
         image={{ src: "2020/03/shala-2.jpg", alt: "Students in seated postures during Mysore practice in the shala" }}
       >
         <p className="eyebrow mb-5">At {site.venue.name} in Ubud, Bali</p>
@@ -271,7 +265,7 @@ export default async function HomePage() {
       </section>
 
       {/* Practice video */}
-      <section aria-labelledby="video-title" className="tone-stone">
+      <section aria-labelledby="video-title" className="hairline border-t">
         <div className="wrap block-y grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
           <Reveal className="lg:col-span-5 lg:pr-8">
             <SectionTitle

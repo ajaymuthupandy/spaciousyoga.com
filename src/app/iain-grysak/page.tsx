@@ -151,7 +151,7 @@ export default function IainGrysakPage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="journey-title" className="tone-stone">
+      <section aria-labelledby="journey-title" className="hairline border-t">
         <div className="wrap block-y">
           <SectionTitle id="journey-title" eyebrow="1998 – 2016" title="A path through practice" />
           <ol className="hairline mt-16 border-t">
@@ -227,7 +227,7 @@ export default function IainGrysakPage() {
       <Gallery images={asanas} label="Photographs of Iain’s practice" mosaic />
 
       <Closing
-        tone="stone"
+        tone="canvas"
         title="Practice with Iain in Ubud"
         primary={{ href: "/morning-class-schedule", label: "Schedule & tuition" }}
         secondary={{ href: `mailto:${site.email}`, label: "Email Iain" }}

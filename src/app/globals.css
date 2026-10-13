@@ -3,13 +3,13 @@
 /*
  * Spacious Yoga, 2026 redesign. See docs/design-system.md.
  * Jungle green, rice-paper white and temple bronze: Bali's terraces and gilded shrines.
+ * Two surfaces only: light canvas and dark night green. Bronze is an accent, never a background.
  * (Token names night/sindoor are kept from the first palette.)
  * Typography follows the original spaciousyoga.com: Fira Sans throughout (headings 500),
  * Fira Sans Condensed for navigation. Sizes: body 18/1.67, h1 48, h2 38, h3 28, h4 22.
  */
 @theme {
   --color-canvas: #fafaf7;
-  --color-stone: #eceae4;
   --color-ink: #1b241f;
   --color-ink-muted: #56605a;
   --color-night: #1f2e25;
@@ -110,8 +110,7 @@
     outline-offset: 3px;
   }
 
-  .tone-night :focus-visible,
-  .tone-sindoor :focus-visible {
+  .tone-night :focus-visible {
     outline-color: var(--color-on-night);
   }
 
@@ -248,29 +247,16 @@
   .tone-night .muted {
     color: var(--color-on-night-muted);
   }
-  .tone-sindoor .muted {
-    color: rgb(255 255 255 / 0.84);
-  }
   .hairline {
     border-color: var(--color-rule);
   }
-  .tone-night .hairline,
-  .tone-sindoor .hairline {
+  .tone-night .hairline {
     border-color: var(--color-rule-night);
   }
 
   .tone-night {
     background: var(--color-night);
     color: var(--color-on-night);
-  }
-
-  .tone-stone {
-    background: var(--color-stone);
-  }
-
-  .tone-sindoor {
-    background: var(--color-sindoor);
-    color: #fff;
   }
 
   /* Small sentence-case marker above a heading. Used rarely, never in all caps. */
@@ -293,9 +279,6 @@
   }
   .tone-night .eyebrow {
     color: var(--color-sindoor-light);
-  }
-  .tone-sindoor .eyebrow {
-    color: #fff;
   }
 
   /* Buttons: square, quiet, no icons. */
@@ -368,8 +351,7 @@
       100% 1px,
       100% 1px;
   }
-  .tone-night .link-line,
-  .tone-sindoor .link-line {
+  .tone-night .link-line {
     --line-rest: rgb(242 239 230 / 0.35);
   }
 
@@ -521,22 +503,6 @@
 }
 .fx-eyebrow.is-in::before {
   transform: none;
-}
-
-/* Hero scroll cue: a line that fills and empties at the pace of a slow ujjayi breath. */
-@keyframes breath {
-  0%,
-  100% {
-    transform: scaleY(0.2);
-    transform-origin: top;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-}
-.breath-line {
-  animation: breath 8s ease-in-out infinite;
 }
 
 /* Cards: the photograph eases in slightly on hover. */

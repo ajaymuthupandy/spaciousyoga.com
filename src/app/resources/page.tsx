@@ -33,9 +33,9 @@ function LinkItem({ link, as: H }: { link: ResourceLink; as: "h3" | "h4" }) {
 }
 
 /** Two short topics side by side, so a one-link topic doesn't fill a whole band. */
-function TopicPair({ topics, tinted }: { topics: ResourceTopic[]; tinted?: boolean }) {
+function TopicPair({ topics, divided }: { topics: ResourceTopic[]; divided?: boolean }) {
   return (
-    <div className={tinted ? "tone-stone" : ""}>
+    <div className={divided ? "hairline border-t" : ""}>
       <div className="wrap block-y-sm grid gap-14 lg:grid-cols-2 lg:gap-8">
         {topics.map((topic) => (
           <Reveal as="section" key={topic.id} id={topic.id} aria-labelledby={`${topic.id}-title`} className="lg:pr-8">
@@ -52,9 +52,9 @@ function TopicPair({ topics, tinted }: { topics: ResourceTopic[]; tinted?: boole
   );
 }
 
-function Topic({ topic, tinted }: { topic: ResourceTopic; tinted?: boolean }) {
+function Topic({ topic, divided }: { topic: ResourceTopic; divided?: boolean }) {
   return (
-    <section id={topic.id} aria-labelledby={`${topic.id}-title`} className={tinted ? "tone-stone" : ""}>
+    <section id={topic.id} aria-labelledby={`${topic.id}-title`} className={divided ? "hairline border-t" : ""}>
       <div className="wrap block-y-sm grid gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
@@ -115,11 +115,11 @@ export default function ResourcesPage() {
       />
       <Jump items={topics.map((t) => ({ id: t.id, label: t.title }))} label="Topics" />
       <Topic topic={ubudGuide} />
-      <TopicPair topics={otherTopics.filter((t) => t.id === "yoga" || t.id === "meditation")} tinted />
+      <TopicPair topics={otherTopics.filter((t) => t.id === "yoga" || t.id === "meditation")} divided />
       {otherTopics
         .filter((t) => t.id !== "yoga" && t.id !== "meditation")
-        .map((t, i) => (
-          <Topic key={t.id} topic={t} tinted={i % 2 === 1} />
+        .map((t) => (
+          <Topic key={t.id} topic={t} divided />
         ))}
       <div className="wrap">
         <p className="hairline muted border-t py-10 text-fine">

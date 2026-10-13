@@ -20,7 +20,7 @@ export default function InstructionalVideosPage() {
 
       {!INSTRUCTIONAL_VIDEOS_AVAILABLE && (
         <div className="wrap pt-[var(--space-block-sm)]">
-          <div role="note" className="tone-stone mx-auto max-w-[48rem] border-l border-sindoor px-8 py-7">
+          <div role="note" className="hairline mx-auto max-w-[48rem] border border-l-sindoor px-8 py-7">
             <p className="font-medium">These videos are currently unavailable on YouTube.</p>
             <p className="muted mt-2">
               The recordings listed below have been removed from or made private on YouTube, so they can’t be played here at
@@ -65,7 +65,7 @@ export default function InstructionalVideosPage() {
       </div>
 
       <Closing
-        tone="stone"
+        tone="canvas"
         title="Learn postures in the Mysore room"
         primary={{ href: "/morning-mysore-practice", label: "Morning Mysore practice" }}
         secondary={{ href: "/practice-videos", label: "Practice videos" }}

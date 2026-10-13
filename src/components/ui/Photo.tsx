@@ -45,7 +45,7 @@ export function Photo({
     return (
       <Frame
         motion={motion}
-        className={`bg-stone ${fill ? "h-full w-full" : ""} ${className}`}
+        className={`bg-ink/5 ${fill ? "h-full w-full" : ""} ${className}`}
         style={fill ? undefined : { aspectRatio: ratio }}
       >
         <Image
@@ -63,7 +63,7 @@ export function Photo({
   }
 
   return (
-    <Frame motion={motion === "parallax" ? "reveal" : motion} className={`bg-stone ${className}`} style={{ aspectRatio: `${img.width} / ${img.height}` }}>
+    <Frame motion={motion === "parallax" ? "reveal" : motion} className={`bg-ink/5 ${className}`} style={{ aspectRatio: `${img.width} / ${img.height}` }}>
       <Image src={img.src} alt={alt} fill sizes={sizes} preload={preload} quality={quality} className="object-cover" />
     </Frame>
   );

@@ -34,7 +34,7 @@ export default function PracticeVideosPage() {
           key={collection.title}
           id={slug(collection.title)}
           aria-labelledby={`${slug(collection.title)}-title`}
-          className={i % 2 ? "tone-stone" : ""}
+          className={i > 0 ? "hairline border-t" : ""}
         >
           <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-4">
