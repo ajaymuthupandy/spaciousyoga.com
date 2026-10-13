@@ -1,12 +1,11 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/motion/Motion";
-import { CtaLink } from "@/components/ui/links";
-import { Photo } from "@/components/ui/Photo";
-import { SectionTitle } from "@/components/ui/sections";
+import { Button, CtaLink } from "@/components/ui/links";
+import { PageIntro, SectionTitle } from "@/components/ui/sections";
 import { upcomingOptions, type Course } from "@/content/courses";
 import { mailto, site } from "@/lib/site";
 
-/** Course opening: full-bleed photograph, title, and the dates with the way to register. */
+/** Course opening: the shared night-band intro, with the dates and the way to register. */
 export function CourseIntro({
   course,
   today,
@@ -18,60 +17,49 @@ export function CourseIntro({
 }) {
   const upcoming = upcomingOptions(course, today);
   return (
-    <header className="split split-right split-intro">
-      <div className="split-media">
-        <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
+    <PageIntro title={course.title} lede={<p>{course.subtitle}</p>} image={image}>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href={mailto(site.email, `${course.title}: registration`)} variant="light" className="max-sm:w-full">
+          Email Iain to register
+        </Button>
+        <span className="muted text-fine break-all">{site.email}</span>
       </div>
-      <div className="split-text">
-        <h1 className="rise text-t2 max-w-[16ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
-          {course.title}
-        </h1>
-        <p className="rise muted mt-5 max-w-[42ch] text-intro" style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
-          {course.subtitle}
-        </p>
-        <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--rise-delay": "240ms" } as React.CSSProperties}>
-          <a href={mailto(site.email, `${course.title}: registration`)} className="btn btn-solid max-sm:w-full">
-            Email Iain to register
-          </a>
-          <span className="muted text-fine break-all">{site.email}</span>
-        </div>
 
-        <dl className="rise hairline mt-10 border-t" style={{ "--rise-delay": "300ms" } as React.CSSProperties}>
-          <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-            <dt className="muted text-fine sm:pt-0.5">Length</dt>
-            <dd className="font-medium">{course.length}</dd>
-          </div>
-          <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-            <dt className="muted text-fine sm:pt-0.5">Next course dates</dt>
-            <dd>
-              {upcoming.length ? (
-                <ul className="space-y-1">
-                  {upcoming.map((o) => (
-                    <li key={o.label} className="tabular-nums">
-                      <span className="font-medium">{o.dates}</span> <span className="muted">({o.label.toLowerCase()})</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <span className="font-medium">To be announced</span>
-              )}
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </header>
+      <dl className="hairline mt-10 border-t">
+        <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+          <dt className="muted text-fine sm:pt-0.5">Length</dt>
+          <dd className="font-medium">{course.length}</dd>
+        </div>
+        <div className="hairline grid gap-1 border-b py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
+          <dt className="muted text-fine sm:pt-0.5">Next course dates</dt>
+          <dd>
+            {upcoming.length ? (
+              <ul className="space-y-1">
+                {upcoming.map((o) => (
+                  <li key={o.label} className="tabular-nums">
+                    <span className="font-medium">{o.dates}</span> <span className="muted">({o.label.toLowerCase()})</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="font-medium">To be announced</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+    </PageIntro>
   );
 }
 
-/** The course description, set as a single centred reading column. */
+/** The course description: heading on the left, reading column on the right, as across the site. */
 export function CourseAbout({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="about-title" className="wrap block-y">
-      <Reveal className="mx-auto max-w-[44rem]">
-        <h2 id="about-title" className="text-t2 text-center">
-          About the course
-        </h2>
-        <div className="rich mt-12 [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">{children}</div>
+    <section aria-labelledby="about-title" className="wrap block-y grid gap-y-stack lg:grid-cols-12 lg:gap-x-8">
+      <div className="lg:col-span-4">
+        <SectionTitle id="about-title" title="About the course" className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]" />
+      </div>
+      <Reveal className="rich max-w-[44rem] lg:col-span-7 lg:col-start-6 [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">
+        {children}
       </Reveal>
     </section>
   );

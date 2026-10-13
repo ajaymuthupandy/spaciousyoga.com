@@ -114,12 +114,14 @@ export default function IainGrysakPage() {
         image={{ src: "2020/03/Padmasana-inhlae.jpg", alt: "Iain Grysak seated in Padmasana, inhaling", position: "50% 45%" }}
       />
 
-      <section aria-labelledby="approach-title" className="wrap block-y">
-        <Reveal className="mx-auto max-w-[44rem]">
-          <h2 id="approach-title" className="text-t2 text-center">
+      <section aria-labelledby="approach-title" className="wrap block-y grid gap-y-stack lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-4">
+          <h2 id="approach-title" className="text-t2 lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
             Practice & teaching
           </h2>
-          <div className="rich mt-12 [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">
+        </div>
+        <Reveal className="lg:col-span-7 lg:col-start-6">
+          <div className="rich max-w-[44rem] [&>p:first-child]:font-display [&>p:first-child]:text-t3 [&>p:first-child]:leading-snug">
             <p>
               My present yoga teaching mirrors my practice of the traditional Ashtanga method. I teach the Mysore style
               method, because my own experience is that this is what really works.

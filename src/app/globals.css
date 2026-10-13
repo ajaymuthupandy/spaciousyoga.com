@@ -471,6 +471,28 @@
   }
 }
 
+/*
+ * Header over a page's dark opening (data-hero): transparent with light type
+ * until the visitor scrolls past it. Unlayered so it overrides the header's
+ * solid utilities; .is-past-hero is set by SiteHeader on scroll.
+ */
+body:has([data-hero]) .site-header:not(.is-past-hero) {
+  background-color: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+body:has([data-hero]) .site-header:not(.is-past-hero) .site-logo {
+  filter: brightness(0) invert(1);
+}
+body:has([data-hero]) .site-header:not(.is-past-hero) .site-contact {
+  border-color: rgb(255 255 255 / 0.6);
+}
+body:has([data-hero]) .site-header:not(.is-past-hero) .site-contact:hover {
+  border-color: #fff;
+  background-color: #fff;
+  color: var(--color-ink);
+}
+
 /* Lenis inertial scrolling (see SmoothScroll). */
 html.lenis,
 html.lenis body {

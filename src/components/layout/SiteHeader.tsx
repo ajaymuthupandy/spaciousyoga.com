@@ -9,8 +9,10 @@ import { SiteMenu } from "./SiteMenu";
 
 /**
  * Fixed three-column bar: menu on the left, wordmark exactly centred, contact on
- * the right. Over the home page photograph it is transparent with light type;
- * everywhere else it is solid. It tucks away while reading down the page and
+ * the right. Over a page's dark opening (any element marked data-hero: the home
+ * photograph, the interior night bands) it is transparent with light type;
+ * everywhere else it is solid. The light state is set in CSS with :has(), so it
+ * is right on the first paint, before hydration. It tucks away while reading down the page and
  * returns as soon as the visitor scrolls back up.
  */
 export function SiteHeader() {
@@ -18,7 +20,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [hidden, setHidden] = useState(false);
-  const [viewportH, setViewportH] = useState(800);
+  const [pastHero, setPastHero] = useState(false);
   const last = useRef(0);
 
   useEffect(() => {
@@ -27,7 +29,8 @@ export function SiteHeader() {
       frame = 0;
       const y = window.scrollY;
       setScrollY(y);
-      setViewportH(window.innerHeight);
+      const hero = document.querySelector<HTMLElement>("[data-hero]");
+      setPastHero(hero ? y > hero.offsetTop + hero.offsetHeight - 80 : true);
       setHidden(y > 240 && y > last.current + 4 ? true : y < last.current - 4 ? false : (h) => h);
       last.current = y;
     };
@@ -42,20 +45,15 @@ export function SiteHeader() {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
-  const overHero = pathname === "/" && scrollY < viewportH - 80;
   const tucked = hidden && !menuOpen;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[transform,background-color,color,border-color] duration-500 ease-glide ${
+      className={`site-header fixed inset-x-0 top-0 z-40 transition-[transform,background-color,color,border-color] duration-500 ease-glide ${
         tucked ? "-translate-y-full" : "translate-y-0"
-      } ${
-        overHero
-          ? "border-b border-transparent bg-transparent text-white"
-          : `border-b bg-canvas text-ink ${scrollY > 8 ? "border-rule" : "border-transparent"}`
-      }`}
+      } ${pastHero ? "is-past-hero" : ""} border-b bg-canvas text-ink ${scrollY > 8 ? "border-rule" : "border-transparent"}`}
     >
       <div className="wrap grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
         <div>
@@ -81,7 +79,7 @@ export function SiteHeader() {
             width={188}
             height={134}
             preload
-            className={`h-7 w-auto brightness-0 transition-[filter] duration-500 ${overHero ? "invert" : ""}`}
+            className="site-logo h-7 w-auto brightness-0 transition-[filter] duration-500"
           />
           <span className="font-display text-[1.25rem] leading-none font-medium sm:text-[1.5rem]">Spacious Yoga</span>
         </Link>
@@ -97,11 +95,7 @@ export function SiteHeader() {
           <Link
             href="/contact"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`hidden min-h-11 items-center border px-5 font-nav text-[1.0625rem] font-semibold sm:text-[1.1875rem] tracking-[0.03em] transition-colors duration-300 sm:inline-flex ${
-              overHero
-                ? "border-white/60 hover:border-white hover:bg-white hover:text-ink"
-                : "border-ink hover:bg-ink hover:text-canvas"
-            }`}
+            className="site-contact hidden min-h-11 items-center border border-ink px-5 font-nav text-[1.0625rem] font-semibold sm:text-[1.1875rem] tracking-[0.03em] transition-colors duration-300 hover:bg-ink hover:text-canvas sm:inline-flex"
           >
             Contact
           </Link>

@@ -28,7 +28,7 @@ export default function AllenEnriquePage() {
             and she helps each individual practitioner realize their full potential to move in a safe and empowered way.
           </p>
         }
-        image={{ src: "2020/05/Allen-Kukkutasana-b.jpg", alt: "Allen Enrique smiling in Kukkutasana on a rock by the sea", mode: "inset" }}
+        image={{ src: "2020/05/Allen-Kukkutasana-b.jpg", alt: "Allen Enrique smiling in Kukkutasana on a rock by the sea" }}
       />
 
       {/* Three facts share 1px rules drawn by the grid gap */}
@@ -43,15 +43,17 @@ export default function AllenEnriquePage() {
         </Reveal>
       </section>
 
-      <section aria-labelledby="teaching-title" className="wrap block-y text-center">
-        <Reveal>
-          <h2 id="teaching-title" className="text-t2 mb-10">
+      <section aria-labelledby="teaching-title" className="wrap block-y grid gap-y-stack lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-4">
+          <h2 id="teaching-title" className="text-t2">
             Teaching
           </h2>
-          <p className="text-statement mx-auto max-w-[24ch] font-display">
+        </div>
+        <Reveal className="lg:col-span-7 lg:col-start-6">
+          <p className="text-statement max-w-[28ch] font-display">
             Allen is currently teaching Mysore style practice alongside Iain at Gayatri in Ubud.
           </p>
-          <p className="muted mx-auto mt-10 max-w-[56ch]">
+          <p className="muted mt-8 max-w-[56ch]">
             Allen also teaches ongoing online classes at 6:30 am Bali time, on Tuesday, Thursday, Friday and Saturday each
             week. She is also available for private and small group sessions at other times. Please contact her at{" "}
             <a href={mailto(site.allenEmail)} className="link-line text-ink">

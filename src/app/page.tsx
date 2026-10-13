@@ -67,7 +67,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero: the panorama that gave the site its name, full screen beneath the header */}
-      <section aria-labelledby="hero-title" className="tone-night relative -mt-[var(--header-h)] h-[100svh] min-h-[38rem] overflow-hidden">
+      <section data-hero aria-labelledby="hero-title" className="tone-night relative -mt-[var(--header-h)] h-[100svh] min-h-[38rem] overflow-hidden">
         <HeroDrift>
           <Image
             src={heroImage.src}

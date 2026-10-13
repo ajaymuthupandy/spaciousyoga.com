@@ -61,7 +61,7 @@ export default async function MorningClassSchedulePage() {
       <section id="schedule" aria-labelledby="schedule-title" className="wrap block-y">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <SectionTitle id="schedule-title" title="Current teaching schedule" className="lg:col-span-4" />
-          <Reveal className="lg:col-span-8">
+          <Reveal className="lg:col-span-7 lg:col-start-6">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Weekly teaching schedule</caption>
               <thead className="sr-only">
@@ -99,7 +99,7 @@ export default async function MorningClassSchedulePage() {
 
       <section id="first-practice" aria-labelledby="first-title" className="tone-night">
         <div className="wrap block-y grid gap-12 lg:grid-cols-12 lg:gap-8">
-          <Reveal className="lg:col-span-5">
+          <Reveal className="lg:col-span-4">
             <h2 id="first-title" className="text-t2">
               Arranging your first practice
             </h2>
@@ -108,7 +108,7 @@ export default async function MorningClassSchedulePage() {
               let you know what time to arrive on your first day.
             </p>
           </Reveal>
-          <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
+          <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
             <p className="text-fine font-medium">When you write, please include</p>
             <ol className="hairline mt-4 border-t">
               {firstPracticeChecklist.map((item, i) => (
@@ -145,7 +145,7 @@ export default async function MorningClassSchedulePage() {
             intro={<p>Full and new moon days are rest days: there is no class.</p>}
             className="lg:col-span-4"
           />
-          <Reveal className="lg:col-span-8">
+          <Reveal className="lg:col-span-7 lg:col-start-6">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">Full and new moon rest days, July 2026 to February 2027</caption>
               <thead>
@@ -192,7 +192,7 @@ export default async function MorningClassSchedulePage() {
       </section>
 
       <section id="tuition" aria-labelledby="tuition-title" className="wrap block-y">
-        <SectionTitle id="tuition-title" title="Tuition" align="center" />
+        <SectionTitle id="tuition-title" title="Tuition" />
         {/* Cells share 1px rules drawn by the grid gap, so the price grid has no loose edges. */}
         <Reveal stagger className="mt-stack grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
           {tuition.map((t) => (
@@ -208,7 +208,7 @@ export default async function MorningClassSchedulePage() {
             </div>
           ))}
         </Reveal>
-        <ul className="muted mx-auto mt-12 grid max-w-[60rem] gap-x-10 gap-y-3 md:grid-cols-2">
+        <ul className="muted mt-10 grid gap-x-8 gap-y-3 md:grid-cols-2">
           {tuitionNotes.map((note, i) => (
             <li key={note} className="flex gap-3">
               <span aria-hidden="true" className="w-3 shrink-0 text-sindoor">
@@ -221,8 +221,8 @@ export default async function MorningClassSchedulePage() {
       </section>
 
       <section id="location" aria-labelledby="location-title" className="wrap block-y grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
-        <div className="lg:col-span-5">
-          <AnyLink href={site.venue.mapsUrl} className="mx-auto block w-full max-w-[23rem] transition-opacity duration-300 hover:opacity-85">
+        <div className="lg:col-span-4">
+          <AnyLink href={site.venue.mapsUrl} className="block w-full max-w-[23rem] transition-opacity duration-300 hover:opacity-85">
             <Photo
               src="2025/03/Gayatri-map-cropped.jpg"
               alt="Hand-drawn map: Gayatri sits on Jl. Monkey Forest, south of Ubud Market and Ubud Palace"
@@ -230,7 +230,7 @@ export default async function MorningClassSchedulePage() {
             />
           </AnyLink>
         </div>
-        <Reveal className="lg:col-span-6 lg:col-start-7">
+        <Reveal className="lg:col-span-7 lg:col-start-6">
           <SectionTitle id="location-title" title="Location" />
           <address className="mt-8 max-w-[34rem] font-display text-t3 not-italic">
             Classes take place at {site.venue.name}, {site.venue.street}, {site.venue.locality}.

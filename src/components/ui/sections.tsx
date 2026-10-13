@@ -11,14 +11,6 @@ const toneClass: Record<Tone, string> = {
 };
 
 type Img = { src: string; alt: string; position?: string };
-type IntroImg = Img & {
-  /**
-   * "bleed" (default) runs a portrait photo to the screen edge. "inset" keeps a
-   * landscape photo at its own proportions inside the grid, so it is never
-   * over-cropped or enlarged past its source size.
-   */
-  mode?: "bleed" | "inset";
-};
 
 /** Section heading: an h2 and an optional intro. */
 export function SectionTitle({
@@ -47,9 +39,14 @@ export function SectionTitle({
   );
 }
 
+const rise = (ms: number) => ({ "--rise-delay": `${ms}ms` }) as React.CSSProperties;
+
 /**
- * Opening of an interior page. With an image it is a full-bleed split; without
- * one the title is set centred over a single hairline.
+ * Opening of an interior page, on the night band like the home page hero and
+ * "Mysore room". It runs up under the header, which turns light over it
+ * (data-hero). With a photo, the text takes five columns and the photo seven,
+ * kept inside the grid so the 750px source photos stay sharp. Without one, the
+ * title and lede sit on the hero's 7 / 5 split.
  */
 export function PageIntro({
   title,
@@ -59,74 +56,59 @@ export function PageIntro({
 }: {
   title: ReactNode;
   lede?: ReactNode;
-  image?: IntroImg;
+  image?: Img;
   children?: ReactNode;
 }) {
-  if (image?.mode === "inset") {
-    return (
-      <header>
-        <div className="wrap grid items-center gap-12 py-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <h1 className="rise text-t1" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
+  return (
+    <header data-hero className="tone-night -mt-[var(--header-h)] pt-[var(--header-h)]">
+      {image ? (
+        <div className="wrap grid gap-10 pt-[var(--space-block-sm)] pb-[var(--space-block)] lg:grid-cols-12 lg:items-center lg:gap-8">
+          <div className="lg:col-span-5 lg:pr-8">
+            <h1 className="rise text-t1 max-w-[16ch]" style={rise(120)}>
               {title}
             </h1>
             {lede && (
-              <div className="rise muted mt-8 max-w-[46ch] text-intro" style={{ "--rise-delay": "200ms" } as React.CSSProperties}>
+              <div className="rise muted mt-6 max-w-[44ch] text-intro" style={rise(220)}>
                 {lede}
               </div>
             )}
-            {children}
+            {children && (
+              <div className="rise" style={rise(320)}>
+                {children}
+              </div>
+            )}
           </div>
-          <div className="lg:col-span-7">
-            <Photo src={image.src} alt={image.alt} motion="none" preload sizes="(min-width: 1440px) 750px, (min-width: 1024px) 55vw, 100vw" />
+          <div className="rise lg:col-span-7" style={rise(60)}>
+            <Photo
+              src={image.src}
+              alt={image.alt}
+              ratio="4 / 3"
+              position={image.position}
+              motion="none"
+              preload
+              sizes="(min-width: 1440px) 740px, (min-width: 1024px) 52vw, 100vw"
+            />
           </div>
         </div>
-      </header>
-    );
-  }
-
-  if (image) {
-    return (
-      <header className="split split-right split-intro">
-        <div className="split-media">
-          <Photo src={image.src} alt={image.alt} ratio="fill" position={image.position} motion="none" preload sizes="(min-width: 1024px) 50vw, 100vw" />
-        </div>
-        <div className="split-text lg:justify-end">
-          <h1 className="rise text-t1 max-w-[14ch]" style={{ "--rise-delay": "160ms" } as React.CSSProperties}>
+      ) : (
+        <div className="wrap grid gap-8 pt-[clamp(3.5rem,2rem+6vw,8rem)] pb-[var(--space-block)] lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h1 className="rise text-hero lg:col-span-7" style={rise(120)}>
             {title}
           </h1>
-          {lede && (
-            <div className="rise muted mt-8 max-w-[46ch] text-intro" style={{ "--rise-delay": "260ms" } as React.CSSProperties}>
-              {lede}
-            </div>
-          )}
-          {children && (
-            <div className="rise" style={{ "--rise-delay": "340ms" } as React.CSSProperties}>
-              {children}
-            </div>
-          )}
+          <div className="lg:col-span-5 lg:pb-3">
+            {lede && (
+              <div className="rise muted max-w-[40ch]" style={rise(260)}>
+                {lede}
+              </div>
+            )}
+            {children && (
+              <div className="rise" style={rise(340)}>
+                {children}
+              </div>
+            )}
+          </div>
         </div>
-      </header>
-    );
-  }
-
-  return (
-    <header className="wrap text-center">
-      <div className="hairline border-b pt-[var(--space-block-sm)] pb-[var(--space-block-sm)]">
-        <h1 className="rise text-t1 mx-auto max-w-[16ch]" style={{ "--rise-delay": "100ms" } as React.CSSProperties}>
-          {title}
-        </h1>
-        {lede && (
-          <div className="rise muted mx-auto mt-8 max-w-[52ch] text-intro" style={{ "--rise-delay": "200ms" } as React.CSSProperties}>
-            {lede}
-          </div>
-        )}
-        {children && (
-          <div className="rise" style={{ "--rise-delay": "280ms" } as React.CSSProperties}>
-            {children}
-          </div>
-        )}
-      </div>
+      )}
     </header>
   );
 }
@@ -192,7 +174,10 @@ export function Jump({ items, label = "On this page" }: { items: { id: string; l
 
 type Action = { href: string; label: string };
 
-/** Closing call to action at the end of a page, set centred. */
+/**
+ * Closing call to action at the end of a page, set like the home page's course
+ * band: the title on seven columns, the note and buttons on the other five.
+ */
 export function Closing({
   title,
   children,
@@ -208,19 +193,21 @@ export function Closing({
 }) {
   const dark = tone === "night";
   return (
-    <section className={dark ? toneClass[tone] : "wrap block-y text-center"}>
-      <Reveal className={dark ? "wrap block-y text-center" : ""}>
-        <h2 className="text-t1 mx-auto max-w-[16ch]">{title}</h2>
-        {children && <div className="muted mx-auto mt-8 max-w-[52ch] text-intro">{children}</div>}
-        <div className="mt-12 flex flex-wrap justify-center gap-4">
-          <Button href={primary.href} variant={dark ? "light" : "solid"}>
-            {primary.label}
-          </Button>
-          {secondary && (
-            <Button href={secondary.href} variant={dark ? "outline-light" : "outline"}>
-              {secondary.label}
+    <section className={dark ? toneClass[tone] : "wrap block-y"}>
+      <Reveal className={`grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8 ${dark ? "wrap block-y" : ""}`}>
+        <h2 className="text-t1 max-w-[16ch] lg:col-span-7">{title}</h2>
+        <div className="lg:col-span-5 lg:pb-2">
+          {children && <div className="muted max-w-[44ch]">{children}</div>}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={primary.href} variant={dark ? "light" : "solid"} className="max-sm:w-full">
+              {primary.label}
             </Button>
-          )}
+            {secondary && (
+              <Button href={secondary.href} variant={dark ? "outline-light" : "outline"} className="max-sm:w-full">
+                {secondary.label}
+              </Button>
+            )}
+          </div>
         </div>
       </Reveal>
     </section>
