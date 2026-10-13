@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { YouTube } from "@/components/media/YouTube";
-import { Frame, HeroContent, HeroDrift, Reveal, ScrollMarquee, WordReveal } from "@/components/motion/Motion";
+import { Frame, HeroContent, HeroDrift, Reveal, ScrollMarquee, ScrubScale, WordReveal } from "@/components/motion/Motion";
 import { Newsletter } from "@/components/newsletter/Newsletter";
 import { Button, CtaLink } from "@/components/ui/links";
 import { Photo } from "@/components/ui/Photo";
@@ -100,6 +100,7 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
+          <span aria-hidden="true" className="scroll-cue absolute bottom-0 left-1/2 hidden h-12 w-px overflow-hidden bg-white/25 text-white/90 lg:block" />
         </HeroContent>
       </section>
 
@@ -145,14 +146,14 @@ export default async function HomePage() {
           As of April 1, 2025, we have relocated to our new shala at Gayatri in Ubud, Bali. Iain and Allen are both
           currently teaching. All schedule, pricing and registration details are on the schedule page.
         </p>
-        <dl className="hairline mt-8 border-t">
+        <Reveal as="dl" stagger delay={0.15} className="hairline mt-8 border-t">
           {practiceFacts.map((f) => (
             <div key={f.term} className="hairline grid gap-1 border-b py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
               <dt className="text-fine font-medium">{f.term}</dt>
               <dd className="muted">{f.detail}</dd>
             </div>
           ))}
-        </dl>
+        </Reveal>
         <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Button href="/morning-class-schedule">Schedule, tuition & first day</Button>
           <CtaLink href={site.venue.mapsUrl}>Find Gayatri</CtaLink>
@@ -200,8 +201,8 @@ export default async function HomePage() {
         <SectionTitle id="teachers-title" title="Two Level 2 Authorized teachers, one room" />
         <Reveal stagger className="mt-stack grid gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-0">
           {teachers.map((t) => (
-            <article key={t.href} className="group grid content-start md:row-span-4 md:grid-rows-subgrid">
-              <div className="overflow-hidden">
+            <article key={t.href} data-tilt className="group grid content-start md:row-span-4 md:grid-rows-subgrid">
+              <div data-tilt-media className="overflow-hidden">
                 <Photo src={t.photo} alt={t.alt} ratio="4 / 3" sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" className="zoom-on-hover" />
               </div>
               <div className="mt-6">
@@ -231,8 +232,8 @@ export default async function HomePage() {
               const upcoming = upcomingOptions(course, today);
               const img = courseImages[course.slug];
               return (
-                <article key={course.slug} className="group grid content-start md:row-span-5 md:grid-rows-subgrid">
-                  <div className="overflow-hidden">
+                <article key={course.slug} data-tilt className="group grid content-start md:row-span-5 md:grid-rows-subgrid">
+                  <div data-tilt-media className="overflow-hidden">
                     <Photo src={img.src} alt={img.alt} ratio="4 / 3" position={img.position} sizes="(min-width: 1440px) 640px, (min-width: 768px) 46vw, 100vw" className="zoom-on-hover" />
                   </div>
                   <div className="mt-6">
@@ -281,8 +282,9 @@ export default async function HomePage() {
       </section>
 
       {/* Practice video */}
-      <section aria-labelledby="video-title" className="hairline border-t">
-        <div className="wrap block-y grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
+      {/* Follows the essays on the same canvas, so it shares their gap rather than adding its own. */}
+      <section aria-labelledby="video-title" className="wrap block-y pb-[var(--space-block-sm)]">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
           <Reveal className="lg:col-span-5 lg:pr-8">
             <SectionTitle
               id="video-title"
@@ -298,10 +300,10 @@ export default async function HomePage() {
               Watch the practice videos
             </CtaLink>
           </Reveal>
-          <Reveal className="lg:col-span-7" delay={0.1}>
+          <ScrubScale className="origin-center lg:col-span-7">
             <YouTube id="0z3bprtynTs" title="Surya Namaskar B with trini handstand (Bali 2016)" sizes="(min-width: 1440px) 780px, (min-width: 1024px) 55vw, 100vw" />
             <p className="muted mt-3 text-fine">Surya Namaskar B with trini handstand, Bali 2016</p>
-          </Reveal>
+          </ScrubScale>
         </div>
       </section>
 

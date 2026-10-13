@@ -61,9 +61,9 @@
 
 :root {
   --edge: clamp(1.25rem, 5vw, 4.5rem);
-  /* Section rhythm: 56px on phones, 88px on wide screens. */
-  --space-block: clamp(3.5rem, 2.5rem + 2.5vw, 5.5rem);
-  --space-block-sm: clamp(2.5rem, 2rem + 1.5vw, 4rem);
+  /* Section rhythm: 48px on phones, 76px on wide screens. */
+  --space-block: clamp(3rem, 2.2rem + 2vw, 4.75rem);
+  --space-block-sm: clamp(2.25rem, 1.8rem + 1.25vw, 3.5rem);
   --header-h: 4.75rem;
   color-scheme: light;
 }
@@ -142,7 +142,7 @@
   }
 
   /* Two plain sections in a row share one gap instead of stacking two. */
-  :where(section.block-y:not([class*="tone-"])) + :where(section.block-y:not([class*="tone-"])) {
+  section.block-y:not([class*="tone-"]) + section.block-y:not([class*="tone-"]) {
     padding-top: 0;
   }
 
@@ -450,6 +450,39 @@
   .copy strong {
     font-weight: 600;
   }
+}
+
+/* Lenis inertial scrolling (see SmoothScroll). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hero scroll cue: a bead of light running down a hairline. */
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(250%);
+  }
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40%;
+  background: currentColor;
+  animation: cue 2.4s var(--ease-swing) infinite;
 }
 
 /* Load-in for the opening lines of the home page hero (CSS only, so it runs before hydration). */

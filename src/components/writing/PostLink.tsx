@@ -40,8 +40,8 @@ export function PostLink({
 
   if (variant === "card") {
     return (
-      <article className="group relative flex h-full flex-col">
-        <div className="overflow-hidden">
+      <article data-tilt className="group relative flex h-full flex-col">
+        <div data-tilt-media className="overflow-hidden">
           {post.featuredImage ? (
             <Photo src={post.featuredImage.src} alt={post.featuredImage.alt} ratio="4 / 3" sizes={sizes} className="transition-transform duration-[1200ms] ease-glide group-hover:scale-[1.04]" />
           ) : (

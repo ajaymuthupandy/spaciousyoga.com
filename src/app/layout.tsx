@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Fira_Sans, Fira_Sans_Condensed } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { Interactions } from "@/components/motion/Interactions";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -75,7 +77,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <SiteFooter />
+        <SmoothScroll />
         <ScrollEffects />
+        <Interactions />
         <script
           type="application/ld+json"
           // Static, trusted object built above.

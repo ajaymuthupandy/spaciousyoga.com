@@ -24,7 +24,7 @@ export const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: r
  * Content is always rendered visible on the server; animation only starts once
  * GSAP has loaded, so nothing is lost if scripts fail or motion is reduced.
  */
-function useGsap<T extends HTMLElement>(setup: (gsap: Gsap, el: T) => void, deps: unknown[] = []) {
+function useGsap<T extends HTMLElement>(setup: (gsap: Gsap, el: T) => void | (() => void), deps: unknown[] = []) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -33,8 +33,14 @@ function useGsap<T extends HTMLElement>(setup: (gsap: Gsap, el: T) => void, deps
     let cancelled = false;
     loadGsap().then((gsap) => {
       if (cancelled || !ref.current) return;
-      const ctx = gsap.context(() => setup(gsap, el), el);
-      revert = () => ctx.revert();
+      let teardown: void | (() => void);
+      const ctx = gsap.context(() => {
+        teardown = setup(gsap, el);
+      }, el);
+      revert = () => {
+        teardown?.();
+        ctx.revert();
+      };
     });
     return () => {
       cancelled = true;
@@ -75,13 +81,14 @@ export function Reveal({
       const targets = stagger ? Array.from(el.children) : [el];
       gsap.from(targets, {
         autoAlpha: 0,
-        y: 32,
-        duration: 1,
+        y: 28,
+        duration: 1.1,
         delay,
         ease: "expo.out",
-        stagger: stagger ? 0.12 : 0,
+        stagger: stagger ? 0.1 : 0,
         clearProps: "transform,opacity,visibility",
-        scrollTrigger: { trigger: el, start: "top 86%", once: true },
+        // Starts just as the block enters, so content is never left as an empty band on screen.
+        scrollTrigger: { trigger: el, start: "top 94%", once: true },
       });
     },
     [stagger, delay],
@@ -176,8 +183,9 @@ export function WordReveal({ text, as: Tag = "p", className }: { text: string; a
 
 /**
  * A full-screen hero image that sinks and slowly enlarges as the page scrolls
- * past it. It starts at rest (matching the server render), and the exposed top
- * edge always stays above the viewport, so no gap ever shows.
+ * past it, and drifts a little after the pointer. It starts at rest (matching
+ * the server render); the inner layer overscans by 5% so its edges never show,
+ * and the exposed top edge always stays above the viewport, so no gap shows.
  */
 export function HeroDrift({ children, className = "" }: { children: ReactNode; className?: string }) {
   const ref = useGsap<HTMLDivElement>((gsap, el) => {
@@ -191,10 +199,30 @@ export function HeroDrift({ children, className = "" }: { children: ReactNode; c
         scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom top", scrub: true },
       },
     );
+    const layer = el.firstElementChild as HTMLElement | null;
+    const section = el.parentElement;
+    if (!layer || !section || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const x = gsap.quickTo(layer, "xPercent", { duration: 1.6, ease: "power3.out" });
+    const y = gsap.quickTo(layer, "yPercent", { duration: 1.6, ease: "power3.out" });
+    const move = (e: PointerEvent) => {
+      const r = section.getBoundingClientRect();
+      x(((e.clientX - r.left) / r.width - 0.5) * -3);
+      y(((e.clientY - r.top) / r.height - 0.5) * -3);
+    };
+    const leave = () => {
+      x(0);
+      y(0);
+    };
+    section.addEventListener("pointermove", move);
+    section.addEventListener("pointerleave", leave);
+    return () => {
+      section.removeEventListener("pointermove", move);
+      section.removeEventListener("pointerleave", leave);
+    };
   });
   return (
     <div ref={ref} className={`absolute inset-0 origin-top ${className}`}>
-      {children}
+      <div className="absolute inset-0 scale-[1.05]">{children}</div>
     </div>
   );
 }
@@ -217,23 +245,59 @@ export function HeroContent({ children, className = "" }: { children: ReactNode;
 }
 
 /**
- * A band of words that slides sideways as the page scrolls, faster with a
- * quicker scroll. Decorative, so it is hidden from assistive technology.
+ * A band of words that drifts sideways on its own, races ahead with a quick
+ * scroll and turns round when the visitor scrolls back up. Hovering slows it
+ * to a crawl. Decorative, so it is hidden from assistive technology.
  */
 export function ScrollMarquee({ words, className = "" }: { words: string[]; className?: string }) {
   const ref = useGsap<HTMLDivElement>((gsap, el) => {
     const track = el.firstElementChild as HTMLElement | null;
     if (!track) return;
-    gsap.fromTo(
-      track,
-      { xPercent: 0 },
-      { xPercent: -25, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.8 } },
+    // The track holds four identical runs, so shifting it by a quarter loops seamlessly.
+    const wrap = gsap.utils.wrap(-25, 0);
+    let pos = 0;
+    let dir = -1;
+    let boost = 0;
+    let hover = 1;
+    let visible = false;
+    const setX = gsap.quickSetter(track, "xPercent");
+    const tick = (_t: number, dt: number) => {
+      if (!visible) return;
+      boost *= 0.92;
+      pos = wrap(pos + dir * (0.01 + boost) * hover * dt * 0.06);
+      setX(pos);
+    };
+    gsap.ticker.add(tick);
+    // An empty tween carries the trigger, so the context reverts it on unmount.
+    gsap.to(
+      {},
+      {
+        scrollTrigger: {
+          trigger: el,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (self) => (visible = self.isActive),
+          onUpdate: (self) => {
+            dir = self.direction === 1 ? -1 : 1;
+            boost = Math.min(Math.abs(self.getVelocity()) / 30000, 0.08);
+          },
+        },
+      },
     );
+    const slow = () => gsap.to({ v: hover }, { v: 0.2, duration: 0.6, onUpdate() { hover = this.targets()[0].v; } });
+    const resume = () => gsap.to({ v: hover }, { v: 1, duration: 0.6, onUpdate() { hover = this.targets()[0].v; } });
+    el.addEventListener("pointerenter", slow);
+    el.addEventListener("pointerleave", resume);
+    return () => {
+      gsap.ticker.remove(tick);
+      el.removeEventListener("pointerenter", slow);
+      el.removeEventListener("pointerleave", resume);
+    };
   });
   const run = [...words, ...words, ...words, ...words];
   return (
     <div ref={ref} aria-hidden="true" className={`overflow-hidden ${className}`}>
-      <div className="flex w-max items-center whitespace-nowrap">
+      <div className="flex w-max items-center whitespace-nowrap will-change-transform">
         {run.map((w, i) => (
           <span key={i} className="flex items-center">
             <span>{w}</span>
@@ -241,6 +305,25 @@ export function ScrollMarquee({ words, className = "" }: { words: string[]; clas
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Media that grows from slightly inset to full size as it scrolls up to the
+ * middle of the screen, so it arrives rather than simply appearing.
+ */
+export function ScrubScale({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useGsap<HTMLDivElement>((gsap, el) => {
+    gsap.fromTo(
+      el,
+      { scale: 0.86, autoAlpha: 0.4 },
+      { scale: 1, autoAlpha: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "center 60%", scrub: 0.5 } },
+    );
+  });
+  return (
+    <div ref={ref} className={className}>
+      {children}
     </div>
   );
 }
