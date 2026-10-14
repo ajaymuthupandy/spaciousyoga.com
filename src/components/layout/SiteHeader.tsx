@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { menuGroups, site } from "@/lib/site";
+import { DesktopNav } from "./DesktopNav";
 import { SiteMenu } from "./SiteMenu";
 
 /**
@@ -56,7 +57,7 @@ export function SiteHeader() {
       } ${pastHero ? "is-past-hero" : ""} border-b bg-canvas text-ink ${scrollY > 8 ? "border-rule" : "border-transparent"}`}
     >
       <div className="wrap grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
-        <div>
+        <div className="flex items-center gap-8">
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -68,8 +69,10 @@ export function SiteHeader() {
               <span className="h-px w-6 bg-current transition-[width] duration-300 ease-glide" />
               <span className="h-px w-4 bg-current transition-[width] duration-300 ease-glide group-hover:w-6" />
             </span>
-            <span className="max-sm:sr-only">Menu</span>
+            <span className="max-sm:sr-only min-[80rem]:sr-only">Menu</span>
           </button>
+          {/* Contact already sits on the right, so the "Visit" group stays in the full menu. */}
+          <DesktopNav groups={menuGroups.filter((g) => g.label !== "Visit")} pathname={pathname} />
         </div>
 
         <Link href="/" className="flex min-h-11 items-center gap-3 px-1" aria-label={`${site.name}, home`}>

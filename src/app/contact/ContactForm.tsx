@@ -12,7 +12,11 @@ const fields: { name: ContactField; label: string; type?: string; required: bool
   { name: "subject", label: "Subject", required: false, hint: "Optional, e.g. “First practice on 3 November”" },
 ];
 
-export function ContactForm() {
+/**
+ * subject presets the subject field; messagePlaceholder suggests what to write
+ * (the home page uses both to ask for the first-practice details).
+ */
+export function ContactForm({ subject, messagePlaceholder }: { subject?: string; messagePlaceholder?: string } = {}) {
   const [state, action, pending] = useActionState(sendContactMessage, initial);
   const statusRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -39,7 +43,7 @@ export function ContactForm() {
   const v = state.values ?? {};
   const fallbackHref = mailto(site.email, v.subject || `Message from ${v.name ?? "the website"}`, v.message);
   const inputClass = (invalid: boolean) =>
-    `mt-2 block w-full border-0 border-b bg-transparent px-0 py-3 text-[1.0625rem] text-ink transition-colors duration-300 focus:border-ink focus:shadow-[0_1px_0_0_var(--color-ink)] focus:outline-none ${
+    `mt-2 block w-full border-0 border-b bg-transparent px-0 py-3 text-[1.0625rem] text-ink placeholder:text-ink-muted/70 transition-colors duration-300 focus:border-ink focus:shadow-[0_1px_0_0_var(--color-ink)] focus:outline-none ${
       invalid ? "border-error" : "border-rule-strong hover:border-ink"
     }`;
 
@@ -81,7 +85,7 @@ export function ContactForm() {
                 type={f.type ?? "text"}
                 required={f.required}
                 autoComplete={f.autoComplete}
-                defaultValue={v[f.name]}
+                defaultValue={v[f.name] ?? (f.name === "subject" ? subject : undefined)}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={[error && `contact-${f.name}-error`, f.hint && `contact-${f.name}-hint`].filter(Boolean).join(" ") || undefined}
                 className={inputClass(Boolean(error))}
@@ -111,6 +115,7 @@ export function ContactForm() {
           rows={7}
           required
           defaultValue={v.message}
+          placeholder={messagePlaceholder}
           aria-invalid={state.errors?.message ? true : undefined}
           aria-describedby={state.errors?.message ? "contact-message-error" : undefined}
           className={`${inputClass(Boolean(state.errors?.message))} resize-y`}

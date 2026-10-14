@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { Interactions } from "@/components/motion/Interactions";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { NewsletterPopup } from "@/components/newsletter/NewsletterPopup";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -80,6 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SmoothScroll />
         <ScrollEffects />
         <Interactions />
+        <NewsletterPopup />
         <script
           type="application/ld+json"
           // Static, trusted object built above.

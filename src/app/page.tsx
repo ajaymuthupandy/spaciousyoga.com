@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ContactForm } from "@/app/contact/ContactForm";
 import { YouTube } from "@/components/media/YouTube";
 import { Frame, HeroContent, HeroDrift, Reveal, ScrollMarquee, ScrubScale, WordReveal } from "@/components/motion/Motion";
 import { Newsletter } from "@/components/newsletter/Newsletter";
@@ -23,6 +24,26 @@ const practiceFacts = [
   { term: "Sunday – Thursday", detail: "Mysore style practice begins at 6:30 am" },
   { term: "Friday", detail: "Led Primary Series at 6:30 am" },
   { term: "Saturday, full & new moon", detail: "Rest days" },
+];
+
+/** Published facts only: from Iain's and Allen's pages and the schedule. */
+const credentials = [
+  { value: "Level 2", label: "Authorized by the Sharath Yoga Center, Mysore" },
+  { value: "Since 1999", label: "Iain has been teaching yoga" },
+  { value: "Since 2003", label: "Daily Mysore style practice" },
+  { value: "6 mornings", label: "A week, from 6:30 am at Gayatri, Ubud" },
+];
+
+const firstSteps = [
+  {
+    title: "Write 12 to 48 hours ahead",
+    body: "Tell Iain your starting date, how long you plan to practise with us, and your usual practice (which posture or series).",
+  },
+  { title: "Iain replies", body: "He will let you know what time to arrive on your first morning." },
+  {
+    title: "Practise at Gayatri",
+    body: "Tuition is paid in cash, in Indonesian Rupiah, at the beginning of your first class.",
+  },
 ];
 
 const heroImage = wpImage("2015/02/home-3.jpg");
@@ -94,14 +115,31 @@ export default async function HomePage() {
                 <Button href="/morning-class-schedule" variant="light" className="max-sm:w-full">
                   Schedule & tuition
                 </Button>
-                <Button href="/morning-mysore-practice" variant="outline-light" className="max-sm:w-full">
-                  What is Mysore style?
+                <Button href="#plan" variant="outline-light" className="max-sm:w-full">
+                  Plan your first practice
                 </Button>
               </div>
             </div>
           </div>
           <span aria-hidden="true" className="scroll-cue absolute bottom-0 left-1/2 hidden h-12 w-px overflow-hidden bg-white/25 text-white/90 lg:block" />
         </HeroContent>
+      </section>
+
+      {/* Credentials at a glance, straight under the hero */}
+      <section aria-label="At a glance" className="hairline border-b">
+        <Reveal as="dl" stagger className="wrap grid grid-cols-2 lg:grid-cols-4">
+          {credentials.map((c, i) => (
+            <div
+              key={c.label}
+              className={`hairline flex flex-col-reverse justify-end gap-2 py-8 lg:py-10 ${i % 2 ? "border-l pl-6 lg:pl-8" : "pr-6 lg:pr-8"} ${
+                i > 1 ? "max-lg:border-t" : ""
+              } ${i === 2 ? "lg:border-l lg:pl-8" : ""}`}
+            >
+              <dt className="muted text-fine">{c.label}</dt>
+              <dd className="font-display text-t3">{c.value}</dd>
+            </div>
+          ))}
+        </Reveal>
       </section>
 
       {/* Statement, set against a sunlit wall and garden that fades into the canvas */}
@@ -320,6 +358,51 @@ export default async function HomePage() {
             <YouTube id="0z3bprtynTs" title="Surya Namaskar B with trini handstand (Bali 2016)" sizes="(min-width: 1440px) 780px, (min-width: 1024px) 55vw, 100vw" />
             <p className="muted mt-3 text-fine">Surya Namaskar B with trini handstand, Bali 2016</p>
           </ScrubScale>
+        </div>
+      </section>
+
+      {/* First practice: the steps and the shala beside a message form, so a visit can be arranged without leaving the page. */}
+      <section id="plan" aria-labelledby="plan-title" className="wrap block-y">
+        <div className="hairline grid gap-14 border-t pt-[var(--space-block-sm)] lg:grid-cols-12 lg:gap-8">
+          <Reveal className="lg:col-span-5 lg:pr-8">
+            <SectionTitle
+              id="plan-title"
+              title="Plan your first practice"
+              intro={<p>New to the room, or returning after a while? Send a short note and Iain will reply personally.</p>}
+            />
+            <ol className="hairline mt-10 border-t">
+              {firstSteps.map((step, i) => (
+                <li key={step.title} className="hairline grid grid-cols-[2.5rem_1fr] border-b py-5">
+                  <span aria-hidden="true" className="font-display text-t3 text-sindoor">
+                    {i + 1}.
+                  </span>
+                  <div>
+                    <h3 className="font-display text-t3">{step.title}</h3>
+                    <p className="muted mt-1">{step.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10">
+              <p className="muted text-fine">The shala</p>
+              <address className="mt-2 not-italic">
+                {site.venue.name}, {site.venue.street}
+                <br />
+                {site.venue.locality}, {site.venue.country}
+              </address>
+              <div className="mt-4 flex flex-wrap gap-x-8 gap-y-1">
+                <CtaLink href={site.venue.mapsUrl}>Directions</CtaLink>
+                <CtaLink href="/morning-class-schedule">Schedule & tuition</CtaLink>
+                <CtaLink href="/resources">Ubud guide</CtaLink>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal className="lg:col-span-6 lg:col-start-7">
+            <ContactForm
+              subject="First practice"
+              messagePlaceholder="My starting date, how long I plan to practise, and my usual practice (posture or series)."
+            />
+          </Reveal>
         </div>
       </section>
 
